@@ -6,8 +6,8 @@ import uuid
 from pathlib import Path
 from datetime import datetime
 
-from ..models import Post, PostCreate, PostUpdate, Comment, User, UserResponse
-from ..auth import get_current_user, security
+from models import Post, PostCreate, PostUpdate, Comment, User, UserResponse
+from auth import get_current_user, security
 
 router = APIRouter(prefix="/social", tags=["social"])
 
