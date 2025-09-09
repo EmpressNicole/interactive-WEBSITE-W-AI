@@ -2,13 +2,18 @@ import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
+import { Textarea } from './ui/textarea';
 import { Badge } from './ui/badge';
-import { MessageCircle, Users, Pin, Search, Plus, Flame, Heart, Crown } from 'lucide-react';
+import { MessageCircle, Users, Pin, Search, Plus, Flame, Heart, Crown, Send, Eye } from 'lucide-react';
 import { mockForumTopics } from '../mockData';
 
 const ForumPage = ({ theme = 'light' }) => {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [showNewTopic, setShowNewTopic] = useState(false);
+  const [newTopicTitle, setNewTopicTitle] = useState('');
+  const [newTopicContent, setNewTopicContent] = useState('');
+  const [topics, setTopics] = useState(mockForumTopics);
 
   const categories = [
     { name: 'All', icon: Users, color: 'amber' },
@@ -19,11 +24,29 @@ const ForumPage = ({ theme = 'light' }) => {
     { name: 'Spirituality', icon: Crown, color: 'gold' }
   ];
 
-  const filteredTopics = mockForumTopics.filter(topic => 
+  const filteredTopics = topics.filter(topic => 
     (selectedCategory === 'All' || topic.category === selectedCategory) &&
     (topic.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
      topic.author.toLowerCase().includes(searchQuery.toLowerCase()))
   );
+
+  const handleCreateTopic = () => {
+    if (newTopicTitle.trim() && newTopicContent.trim()) {
+      const newTopic = {
+        id: topics.length + 1,
+        title: newTopicTitle,
+        category: selectedCategory === 'All' ? 'General' : selectedCategory,
+        author: 'current_user',
+        replies: 0,
+        lastActivity: 'Just now',
+        isPinned: false
+      };
+      setTopics([newTopic, ...topics]);
+      setNewTopicTitle('');
+      setNewTopicContent('');
+      setShowNewTopic(false);
+    }
+  };
 
   return (
     <div className="space-y-8">
@@ -42,9 +65,12 @@ const ForumPage = ({ theme = 'light' }) => {
           </h1>
           <p className="text-xl text-white/90 max-w-3xl mx-auto leading-relaxed drop-shadow-lg">
             Connect, share wisdom, and support each other on our divine feminine journey. 
-            This is our sacred space for authentic conversations.
+            This is our sacred space for authentic conversations and deep sisterhood.
           </p>
-          <Button className="bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-600 hover:to-amber-600 text-white text-lg px-8 py-3">
+          <Button 
+            onClick={() => setShowNewTopic(true)}
+            className="bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-600 hover:to-amber-600 text-white text-lg px-8 py-3"
+          >
             <Plus className="h-5 w-5 mr-2" />
             Start New Topic
           </Button>
@@ -93,6 +119,50 @@ const ForumPage = ({ theme = 'light' }) => {
               })}
             </CardContent>
           </Card>
+
+          {/* Forum Stats */}
+          <Card className={`${theme === 'light' 
+            ? 'bg-white border-purple-200 shadow-xl mt-6' 
+            : 'bg-gradient-to-br from-indigo-800/80 to-purple-800/80 text-white border-gold-300/30 mt-6'
+          } relative overflow-hidden`}>
+            <div 
+              className="absolute inset-0 opacity-5 bg-cover bg-center"
+              style={{
+                backgroundImage: `url('https://images.unsplash.com/photo-1588527962980-72746d95973e')`,
+              }}
+            ></div>
+            <CardHeader className="relative">
+              <CardTitle className={`${theme === 'light' ? 'text-purple-800' : 'text-gold-200'}`}>
+                Community Stats
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4 relative">
+              <div className="text-center">
+                <div className={`text-2xl font-bold ${theme === 'light' ? 'text-purple-700' : 'text-gold-200'}`}>
+                  1,247
+                </div>
+                <p className={`text-sm ${theme === 'light' ? 'text-gray-600' : 'text-purple-200'}`}>
+                  Sacred Sisters
+                </p>
+              </div>
+              <div className="text-center">
+                <div className={`text-2xl font-bold ${theme === 'light' ? 'text-purple-700' : 'text-gold-200'}`}>
+                  89
+                </div>
+                <p className={`text-sm ${theme === 'light' ? 'text-gray-600' : 'text-purple-200'}`}>
+                  Active Topics
+                </p>
+              </div>
+              <div className="text-center">
+                <div className={`text-2xl font-bold ${theme === 'light' ? 'text-purple-700' : 'text-gold-200'}`}>
+                  2,156
+                </div>
+                <p className={`text-sm ${theme === 'light' ? 'text-gray-600' : 'text-purple-200'}`}>
+                  Posts Today
+                </p>
+              </div>
+            </CardContent>
+          </Card>
         </div>
 
         {/* Main Forum Content */}
@@ -119,6 +189,66 @@ const ForumPage = ({ theme = 'light' }) => {
               </div>
             </CardContent>
           </Card>
+
+          {/* New Topic Form */}
+          {showNewTopic && (
+            <Card className={`${theme === 'light' 
+              ? 'bg-white border-green-200 shadow-xl' 
+              : 'bg-gradient-to-br from-green-800/80 to-teal-800/80 text-white border-gold-300/30'
+            } relative overflow-hidden`}>
+              <div 
+                className="absolute inset-0 opacity-5 bg-cover bg-center"
+                style={{
+                  backgroundImage: `url('https://images.unsplash.com/photo-1634052139259-b287252fdec8')`,
+                }}
+              ></div>
+              <CardHeader className="relative">
+                <CardTitle className={`${theme === 'light' ? 'text-green-800' : 'text-gold-200'}`}>
+                  Start New Discussion
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4 relative">
+                <Input
+                  placeholder="What would you like to discuss?"
+                  value={newTopicTitle}
+                  onChange={(e) => setNewTopicTitle(e.target.value)}
+                  className={theme === 'light' 
+                    ? 'border-green-200 focus:border-green-400' 
+                    : 'border-gold-300/30 bg-green-900/50 text-white placeholder-teal-300'
+                  }
+                />
+                <Textarea
+                  placeholder="Share your thoughts, questions, or experiences..."
+                  value={newTopicContent}
+                  onChange={(e) => setNewTopicContent(e.target.value)}
+                  rows={4}
+                  className={theme === 'light' 
+                    ? 'border-green-200 focus:border-green-400' 
+                    : 'border-gold-300/30 bg-green-900/50 text-white placeholder-teal-300'
+                  }
+                />
+                <div className="flex gap-2">
+                  <Button 
+                    onClick={handleCreateTopic}
+                    className="bg-gradient-to-r from-green-500 to-teal-500 hover:from-green-600 hover:to-teal-600 text-white"
+                  >
+                    <Send className="h-4 w-4 mr-2" />
+                    Post Topic
+                  </Button>
+                  <Button 
+                    onClick={() => setShowNewTopic(false)}
+                    variant="outline"
+                    className={theme === 'light' 
+                      ? 'border-gray-300 text-gray-700 hover:bg-gray-50' 
+                      : 'border-gold-300/50 text-gold-200 hover:bg-gold-500/20'
+                    }
+                  >
+                    Cancel
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          )}
 
           {/* Forum Topics */}
           <div className="space-y-4">
@@ -167,6 +297,12 @@ const ForumPage = ({ theme = 'light' }) => {
                           <MessageCircle className="h-4 w-4" />
                           {topic.replies} replies
                         </span>
+                        <span className={`flex items-center gap-1 ${
+                          theme === 'light' ? 'text-gray-500' : 'text-pink-300'
+                        }`}>
+                          <Eye className="h-4 w-4" />
+                          {Math.floor(Math.random() * 500) + 50} views
+                        </span>
                         <span className={theme === 'light' ? 'text-gray-500' : 'text-pink-300'}>
                           {topic.lastActivity}
                         </span>
@@ -187,7 +323,7 @@ const ForumPage = ({ theme = 'light' }) => {
                 : 'border-gold-300 text-gold-200 hover:bg-gold-500/20'
               }
             >
-              Load More Topics
+              Load More Discussions
             </Button>
           </div>
         </div>

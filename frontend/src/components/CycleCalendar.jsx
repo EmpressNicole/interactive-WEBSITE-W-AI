@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
-import { Calendar, ChevronLeft, ChevronRight, Circle, Droplets, Sparkles, Sun } from 'lucide-react';
+import { Input } from './ui/input';
+import { Calendar, ChevronLeft, ChevronRight, Circle, Droplets, Sparkles, Sun, Edit } from 'lucide-react';
 
 const CycleCalendar = ({ theme = 'light', userCycleData, onCycleUpdate }) => {
   const [currentDate, setCurrentDate] = useState(new Date());
@@ -13,6 +14,7 @@ const CycleCalendar = ({ theme = 'light', userCycleData, onCycleUpdate }) => {
     periodLength: 5,
     currentDay: 1
   });
+  const [isEditing, setIsEditing] = useState(false);
 
   // Calculate cycle phases
   const getCyclePhase = (dayInCycle) => {
@@ -87,6 +89,24 @@ const CycleCalendar = ({ theme = 'light', userCycleData, onCycleUpdate }) => {
     if (onCycleUpdate) onCycleUpdate(newCycleData);
   };
 
+  const updateCycleLength = (newLength) => {
+    const newCycleData = {
+      ...cycleData,
+      cycleLength: parseInt(newLength)
+    };
+    setCycleData(newCycleData);
+    if (onCycleUpdate) onCycleUpdate(newCycleData);
+  };
+
+  const updatePeriodLength = (newLength) => {
+    const newCycleData = {
+      ...cycleData,
+      periodLength: parseInt(newLength)
+    };
+    setCycleData(newCycleData);
+    if (onCycleUpdate) onCycleUpdate(newCycleData);
+  };
+
   const calendarDays = getCalendarDays();
   const todaysCycleDay = getDayInCycle(new Date());
   const todaysPhase = getCyclePhase(todaysCycleDay);
@@ -95,6 +115,26 @@ const CycleCalendar = ({ theme = 'light', userCycleData, onCycleUpdate }) => {
 
   return (
     <div className="space-y-6">
+      {/* Hero Section */}
+      <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+        <div 
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage: `url('https://images.unsplash.com/photo-1612659513025-fe37f67574d6')`,
+          }}
+        ></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent"></div>
+        <div className="relative text-center space-y-6 py-16 px-8">
+          <h1 className="text-5xl font-bold text-white drop-shadow-lg">
+            Your Sacred Cycle Tracker
+          </h1>
+          <p className="text-xl text-white/90 max-w-3xl mx-auto leading-relaxed drop-shadow-lg">
+            Track your period, understand your phases, and align your life with your natural rhythms. 
+            Your cycle is your superpower - honor it daily.
+          </p>
+        </div>
+      </div>
+
       {/* Current Cycle Status */}
       <Card className={`${theme === 'light' 
         ? 'bg-white border-amber-200 shadow-xl' 
@@ -107,13 +147,27 @@ const CycleCalendar = ({ theme = 'light', userCycleData, onCycleUpdate }) => {
           }}
         ></div>
         <CardHeader className="relative">
-          <CardTitle className={`flex items-center gap-2 ${theme === 'light' ? 'text-amber-800' : 'text-gold-200'}`}>
-            <Calendar className="h-5 w-5" />
-            Your Sacred Cycle
-          </CardTitle>
+          <div className="flex items-center justify-between">
+            <CardTitle className={`flex items-center gap-2 ${theme === 'light' ? 'text-amber-800' : 'text-gold-200'}`}>
+              <Calendar className="h-5 w-5" />
+              Your Sacred Cycle Status
+            </CardTitle>
+            <Button
+              onClick={() => setIsEditing(!isEditing)}
+              variant="outline"
+              size="sm"
+              className={theme === 'light' 
+                ? 'border-amber-300 text-amber-700 hover:bg-amber-50' 
+                : 'border-gold-300 text-gold-200 hover:bg-gold-500/20'
+              }
+            >
+              <Edit className="h-4 w-4 mr-2" />
+              {isEditing ? 'Save' : 'Edit'}
+            </Button>
+          </div>
         </CardHeader>
         <CardContent className="relative">
-          <div className="grid md:grid-cols-3 gap-4">
+          <div className="grid md:grid-cols-4 gap-4">
             <div className="text-center">
               <div className={`text-3xl font-bold ${theme === 'light' ? 'text-amber-700' : 'text-gold-200'}`}>
                 Day {todaysCycleDay}
@@ -135,10 +189,40 @@ const CycleCalendar = ({ theme = 'light', userCycleData, onCycleUpdate }) => {
             </div>
             <div className="text-center">
               <div className={`text-lg font-semibold ${theme === 'light' ? 'text-amber-700' : 'text-gold-200'}`}>
-                {cycleData.cycleLength} days
+                {isEditing ? (
+                  <Input
+                    type="number"
+                    value={cycleData.cycleLength}
+                    onChange={(e) => updateCycleLength(e.target.value)}
+                    className="w-16 text-center"
+                    min="21"
+                    max="35"
+                  />
+                ) : (
+                  `${cycleData.cycleLength} days`
+                )}
               </div>
               <p className={`text-sm ${theme === 'light' ? 'text-gray-600' : 'text-pink-200'}`}>
                 cycle length
+              </p>
+            </div>
+            <div className="text-center">
+              <div className={`text-lg font-semibold ${theme === 'light' ? 'text-amber-700' : 'text-gold-200'}`}>
+                {isEditing ? (
+                  <Input
+                    type="number"
+                    value={cycleData.periodLength}
+                    onChange={(e) => updatePeriodLength(e.target.value)}
+                    className="w-16 text-center"
+                    min="3"
+                    max="8"
+                  />
+                ) : (
+                  `${cycleData.periodLength} days`
+                )}
+              </div>
+              <p className={`text-sm ${theme === 'light' ? 'text-gray-600' : 'text-pink-200'}`}>
+                period length
               </p>
             </div>
           </div>
@@ -259,22 +343,24 @@ const CycleCalendar = ({ theme = 'light', userCycleData, onCycleUpdate }) => {
             </CardTitle>
           </CardHeader>
           <CardContent className="relative">
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-2">
-                <selectedPhaseInfo.icon className={`h-6 w-6 text-${selectedPhaseInfo.color}-500`} />
-                <div>
-                  <p className={`font-semibold ${theme === 'light' ? 'text-gray-800' : 'text-gold-200'}`}>
-                    {selectedPhaseInfo.phase} Phase
-                  </p>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-4">
+                <div className="flex items-center gap-2">
+                  <selectedPhaseInfo.icon className={`h-6 w-6 text-${selectedPhaseInfo.color}-500`} />
+                  <div>
+                    <p className={`font-semibold ${theme === 'light' ? 'text-gray-800' : 'text-gold-200'}`}>
+                      {selectedPhaseInfo.phase} Phase
+                    </p>
+                    <p className={`text-sm ${theme === 'light' ? 'text-gray-600' : 'text-purple-200'}`}>
+                      Cycle Day {selectedDayInfo}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex-1">
                   <p className={`text-sm ${theme === 'light' ? 'text-gray-600' : 'text-purple-200'}`}>
-                    Cycle Day {selectedDayInfo}
+                    {selectedPhaseInfo.energy}
                   </p>
                 </div>
-              </div>
-              <div className="flex-1">
-                <p className={`text-sm ${theme === 'light' ? 'text-gray-600' : 'text-purple-200'}`}>
-                  {selectedPhaseInfo.energy}
-                </p>
               </div>
               <Button 
                 size="sm"

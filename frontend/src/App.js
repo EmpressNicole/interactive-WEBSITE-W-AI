@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "./App.css";
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Card, CardContent } from "./components/ui/card";
 import { Button } from "./components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/ui/tabs";
@@ -23,7 +23,6 @@ import { mockVeganRecipes, getCurrentMoonPhase, mockUserProfile } from "./mockDa
 const HomePage = () => {
   const currentPhase = getCurrentMoonPhase();
   const [theme, setTheme] = useState('light');
-  const [activeSection, setActiveSection] = useState('today');
   const [userCycleData, setUserCycleData] = useState(mockUserProfile.cycleData);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
 
@@ -47,16 +46,6 @@ const HomePage = () => {
         style={{
           backgroundImage: `url('https://images.unsplash.com/photo-1646449702858-f7fe6f8ec1b7')`,
           backgroundBlendMode: 'multiply'
-        }}
-      ></div>
-      
-      {/* Secondary crystal overlay */}
-      <div 
-        className="absolute inset-0 opacity-3 bg-cover bg-center bg-no-repeat pointer-events-none"
-        style={{
-          backgroundImage: `url('https://images.pexels.com/photos/8068653/pexels-photo-8068653.jpeg')`,
-          backgroundPosition: 'bottom right',
-          backgroundSize: '50%'
         }}
       ></div>
       
@@ -108,14 +97,6 @@ const HomePage = () => {
                   Day {userCycleData.currentDay}
                 </Badge>
               </div>
-              <Button
-                className="md:hidden"
-                variant="ghost"
-                size="sm"
-                onClick={() => setShowMobileMenu(!showMobileMenu)}
-              >
-                <Menu className="h-4 w-4" />
-              </Button>
             </div>
           </div>
         </div>
@@ -123,54 +104,54 @@ const HomePage = () => {
 
       {/* Main Content */}
       <main className="relative max-w-6xl mx-auto px-4 py-8">
-        <Tabs value={activeSection} onValueChange={setActiveSection} className="space-y-8">
+        <Tabs defaultValue="today" className="space-y-8">
           <TabsList className={`grid w-full grid-cols-7 ${theme === 'light' 
             ? 'bg-white/80 border border-amber-200 shadow-lg' 
             : 'bg-gradient-to-r from-purple-800/80 via-pink-700/80 to-red-800/80 backdrop-blur-sm border border-gold-300/30'
-          } ${showMobileMenu ? 'flex flex-col md:grid' : 'hidden md:grid'}`}>
-            <TabsTrigger value="today" className={`flex items-center gap-2 ${theme === 'light' 
+          }`}>
+            <TabsTrigger value="today" className={`flex items-center gap-2 text-xs ${theme === 'light' 
               ? 'text-gray-700 data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-400 data-[state=active]:to-gold-500 data-[state=active]:text-white' 
               : 'text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold-500 data-[state=active]:to-amber-500 data-[state=active]:text-white'
             }`}>
               <Sparkles className="h-4 w-4" />
               Today
             </TabsTrigger>
-            <TabsTrigger value="calendar" className={`flex items-center gap-2 ${theme === 'light' 
+            <TabsTrigger value="calendar" className={`flex items-center gap-2 text-xs ${theme === 'light' 
               ? 'text-gray-700 data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-400 data-[state=active]:to-gold-500 data-[state=active]:text-white' 
               : 'text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold-500 data-[state=active]:to-amber-500 data-[state=active]:text-white'
             }`}>
               <Calendar className="h-4 w-4" />
-              Cycle
+              Period
             </TabsTrigger>
-            <TabsTrigger value="moon" className={`flex items-center gap-2 ${theme === 'light' 
+            <TabsTrigger value="moon" className={`flex items-center gap-2 text-xs ${theme === 'light' 
               ? 'text-gray-700 data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-400 data-[state=active]:to-gold-500 data-[state=active]:text-white' 
               : 'text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold-500 data-[state=active]:to-amber-500 data-[state=active]:text-white'
             }`}>
               <Moon className="h-4 w-4" />
               Moon
             </TabsTrigger>
-            <TabsTrigger value="transmutation" className={`flex items-center gap-2 ${theme === 'light' 
+            <TabsTrigger value="transmutation" className={`flex items-center gap-2 text-xs ${theme === 'light' 
               ? 'text-gray-700 data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-400 data-[state=active]:to-gold-500 data-[state=active]:text-white' 
               : 'text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold-500 data-[state=active]:to-amber-500 data-[state=active]:text-white'
             }`}>
               <Zap className="h-4 w-4" />
               Transform
             </TabsTrigger>
-            <TabsTrigger value="community" className={`flex items-center gap-2 ${theme === 'light' 
+            <TabsTrigger value="community" className={`flex items-center gap-2 text-xs ${theme === 'light' 
               ? 'text-gray-700 data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-400 data-[state=active]:to-gold-500 data-[state=active]:text-white' 
               : 'text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold-500 data-[state=active]:to-amber-500 data-[state=active]:text-white'
             }`}>
               <Users className="h-4 w-4" />
-              Community
+              Members
             </TabsTrigger>
-            <TabsTrigger value="forum" className={`flex items-center gap-2 ${theme === 'light' 
+            <TabsTrigger value="forum" className={`flex items-center gap-2 text-xs ${theme === 'light' 
               ? 'text-gray-700 data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-400 data-[state=active]:to-gold-500 data-[state=active]:text-white' 
               : 'text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold-500 data-[state=active]:to-amber-500 data-[state=active]:text-white'
             }`}>
               <MessageCircle className="h-4 w-4" />
               Forum
             </TabsTrigger>
-            <TabsTrigger value="profile" className={`flex items-center gap-2 ${theme === 'light' 
+            <TabsTrigger value="profile" className={`flex items-center gap-2 text-xs ${theme === 'light' 
               ? 'text-gray-700 data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-400 data-[state=active]:to-gold-500 data-[state=active]:text-white' 
               : 'text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold-500 data-[state=active]:to-amber-500 data-[state=active]:text-white'
             }`}>
@@ -211,7 +192,7 @@ const HomePage = () => {
             </div>
           </TabsContent>
 
-          {/* Cycle Calendar Tab */}
+          {/* Period Calendar Tab */}
           <TabsContent value="calendar">
             <CycleCalendar 
               theme={theme} 
@@ -230,7 +211,7 @@ const HomePage = () => {
             <TransmutationPage theme={theme} />
           </TabsContent>
 
-          {/* Community Tab */}
+          {/* Members/Community Tab */}
           <TabsContent value="community">
             <CommunityWall theme={theme} />
           </TabsContent>
