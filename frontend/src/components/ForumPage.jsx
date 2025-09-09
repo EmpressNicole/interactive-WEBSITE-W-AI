@@ -15,6 +15,9 @@ const ForumPage = ({ theme = 'light' }) => {
   const [newTopicContent, setNewTopicContent] = useState('');
   const [topics, setTopics] = useState(mockForumTopics);
 
+  const founderTopics = topics.filter(topic => topic.author === 'EmpressNicole');
+  const communityTopics = topics.filter(topic => topic.author !== 'EmpressNicole');
+
   const categories = [
     { name: 'All', icon: Users, color: 'amber' },
     { name: 'Menstrual Health', icon: Heart, color: 'pink' },
