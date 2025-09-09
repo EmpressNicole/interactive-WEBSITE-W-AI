@@ -24,49 +24,53 @@ const MoonTracker = () => {
   return (
     <div className="space-y-6">
       {/* Current Moon Phase */}
-      <Card className="bg-gradient-to-br from-rose-50 to-pink-50 border-rose-200">
+      <Card className="bg-gradient-to-br from-purple-600/80 via-pink-600/80 to-red-600/80 backdrop-blur-sm border-gold-300/30 text-white shadow-2xl">
         <CardHeader className="text-center">
           <div className="flex items-center justify-center gap-2 mb-2">
-            <Moon className="h-6 w-6 text-rose-600" />
-            <CardTitle className="text-rose-800">Today's Moon Phase</CardTitle>
+            <Moon className="h-8 w-8 text-gold-300" />
+            <CardTitle className="text-gold-200 text-2xl">Sacred Moon Phase</CardTitle>
           </div>
         </CardHeader>
         <CardContent className="text-center space-y-4">
-          <div className="text-6xl">{getMoonIcon(currentPhase.phase)}</div>
+          <div className="text-8xl filter drop-shadow-lg">{getMoonIcon(currentPhase.phase)}</div>
           <div>
-            <h3 className="text-2xl font-semibold text-rose-800 mb-2">{currentPhase.phase}</h3>
-            <Badge variant="secondary" className="bg-rose-100 text-rose-700 mb-3">
+            <h3 className="text-3xl font-bold text-gold-100 mb-3">{currentPhase.phase}</h3>
+            <Badge variant="secondary" className="bg-gradient-to-r from-gold-400 to-amber-500 text-white border-none mb-4 px-4 py-2">
               Cycle Day {currentPhase.cycle_day}
             </Badge>
-            <p className="text-rose-700 font-medium">{currentPhase.energy}</p>
+            <p className="text-pink-100 font-medium text-lg leading-relaxed">{currentPhase.energy}</p>
           </div>
         </CardContent>
       </Card>
 
       {/* Moon Cycle Calendar */}
-      <Card>
+      <Card className="bg-gradient-to-br from-indigo-600/80 via-purple-600/80 to-pink-600/80 backdrop-blur-sm border-gold-300/30 text-white shadow-2xl">
         <CardHeader>
           <div className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-purple-600" />
-            <CardTitle className="text-gray-800">7-Day Moon Cycle</CardTitle>
+            <Sparkles className="h-6 w-6 text-gold-300" />
+            <CardTitle className="text-gold-200 text-xl">7-Day Sacred Cycle</CardTitle>
           </div>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-7 gap-2">
+          <div className="grid grid-cols-7 gap-3">
             {mockMoonPhases.map((phase, index) => (
               <div 
                 key={index}
-                className={`p-3 rounded-lg text-center border transition-all hover:shadow-md ${
+                className={`p-4 rounded-lg text-center border transition-all hover:shadow-xl hover:scale-105 ${
                   phase.date === currentPhase.date 
-                    ? 'bg-rose-100 border-rose-300 shadow-md' 
-                    : 'bg-gray-50 border-gray-200 hover:bg-gray-100'
+                    ? 'bg-gradient-to-br from-gold-500 to-amber-500 border-gold-300 shadow-xl text-white' 
+                    : 'bg-gradient-to-br from-purple-700/50 to-pink-700/50 border-gold-300/30 hover:border-gold-300/50 backdrop-blur-sm'
                 }`}
               >
-                <div className="text-2xl mb-1">{getMoonIcon(phase.phase)}</div>
-                <div className="text-xs font-medium text-gray-600 mb-1">
+                <div className="text-3xl mb-2 filter drop-shadow-sm">{getMoonIcon(phase.phase)}</div>
+                <div className={`text-xs font-medium mb-1 ${
+                  phase.date === currentPhase.date ? 'text-white' : 'text-gold-200'
+                }`}>
                   Day {phase.cycle_day}
                 </div>
-                <div className="text-xs text-gray-500">
+                <div className={`text-xs ${
+                  phase.date === currentPhase.date ? 'text-white' : 'text-purple-200'
+                }`}>
                   {new Date(phase.date).toLocaleDateString('en-US', { 
                     month: 'short', 
                     day: 'numeric' 
@@ -74,6 +78,23 @@ const MoonTracker = () => {
                 </div>
               </div>
             ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Lunar Wisdom Card */}
+      <Card className="bg-gradient-to-br from-red-600/80 via-pink-600/80 to-purple-600/80 backdrop-blur-sm border-gold-300/30 text-white shadow-2xl">
+        <CardContent className="pt-6 space-y-4">
+          <div className="text-center space-y-3">
+            <div className="flex justify-center">
+              <Sparkles className="h-10 w-10 text-gold-300" />
+            </div>
+            <h3 className="text-2xl font-bold text-gold-200">Lunar Goddess Wisdom</h3>
+            <p className="text-pink-100 leading-relaxed max-w-2xl mx-auto">
+              Your menstrual cycle mirrors the sacred moon phases. Honor each stage - from the 
+              introspective new moon energy of menstruation to the powerful full moon radiance 
+              of ovulation. You are cyclical, not linear, and that's your divine power.
+            </p>
           </div>
         </CardContent>
       </Card>
