@@ -5,19 +5,34 @@ import { Card, CardContent } from "./components/ui/card";
 import { Button } from "./components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/ui/tabs";
 import { Badge } from "./components/ui/badge";
-import { Moon, Droplets, BookOpen, Sparkles, Heart, Leaf, Crown, Flame, Sun } from "lucide-react";
+import { 
+  Moon, Droplets, BookOpen, Sparkles, Heart, Leaf, Crown, Flame, Sun, 
+  User, MessageCircle, Users, Calendar, Zap, Menu
+} from "lucide-react";
 import MoonTracker from "./components/MoonTracker";
-import DailyGuidance from "./components/DailyGuidance";
+import PersonalizedGuidance from "./components/PersonalizedGuidance";
 import WaterTracker from "./components/WaterTracker";
 import SexualWellness from "./components/SexualWellness";
-import { mockVeganRecipes, getCurrentMoonPhase } from "./mockData";
+import ProfilePage from "./components/ProfilePage";
+import ForumPage from "./components/ForumPage";
+import CommunityWall from "./components/CommunityWall";
+import TransmutationPage from "./components/TransmutationPage";
+import CycleCalendar from "./components/CycleCalendar";
+import { mockVeganRecipes, getCurrentMoonPhase, mockUserProfile } from "./mockData";
 
 const HomePage = () => {
   const currentPhase = getCurrentMoonPhase();
-  const [theme, setTheme] = useState('light'); // Theme toggle state
-  
+  const [theme, setTheme] = useState('light');
+  const [activeSection, setActiveSection] = useState('today');
+  const [userCycleData, setUserCycleData] = useState(mockUserProfile.cycleData);
+  const [showMobileMenu, setShowMobileMenu] = useState(false);
+
   const toggleTheme = () => {
     setTheme(theme === 'light' ? 'dark' : 'light');
+  };
+
+  const handleCycleUpdate = (newCycleData) => {
+    setUserCycleData(newCycleData);
   };
 
   const themeClasses = theme === 'light' 
@@ -64,7 +79,7 @@ const HomePage = () => {
                   Lunar Sisters
                 </h1>
                 <p className={`text-sm ${theme === 'light' ? 'text-gray-600' : 'text-pink-200'}`}>
-                  Sacred Feminine Wellness Community
+                  Sacred Feminine Wellness Community • $10/month
                 </p>
               </div>
             </div>
@@ -80,12 +95,27 @@ const HomePage = () => {
               >
                 {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
               </Button>
-              <Badge variant="secondary" className={theme === 'light' 
-                ? 'bg-gradient-to-r from-amber-100 to-gold-100 text-amber-800 border-amber-300/50 px-4 py-2' 
-                : 'bg-gradient-to-r from-purple-200 to-pink-200 text-purple-800 border-gold-300/50 px-4 py-2'
-              }>
-                {currentPhase.phase}
-              </Badge>
+              <div className="flex items-center gap-2">
+                <img 
+                  src={mockUserProfile.avatar} 
+                  alt="Profile" 
+                  className="w-8 h-8 rounded-full border-2 border-gold-400"
+                />
+                <Badge variant="secondary" className={theme === 'light' 
+                  ? 'bg-gradient-to-r from-amber-100 to-gold-100 text-amber-800 border-amber-300/50 px-3 py-1' 
+                  : 'bg-gradient-to-r from-purple-200 to-pink-200 text-purple-800 border-gold-300/50 px-3 py-1'
+                }>
+                  Day {userCycleData.currentDay}
+                </Badge>
+              </div>
+              <Button
+                className="md:hidden"
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowMobileMenu(!showMobileMenu)}
+              >
+                <Menu className="h-4 w-4" />
+              </Button>
             </div>
           </div>
         </div>
@@ -93,11 +123,11 @@ const HomePage = () => {
 
       {/* Main Content */}
       <main className="relative max-w-6xl mx-auto px-4 py-8">
-        <Tabs defaultValue="today" className="space-y-8">
-          <TabsList className={`grid w-full grid-cols-5 ${theme === 'light' 
+        <Tabs value={activeSection} onValueChange={setActiveSection} className="space-y-8">
+          <TabsList className={`grid w-full grid-cols-7 ${theme === 'light' 
             ? 'bg-white/80 border border-amber-200 shadow-lg' 
             : 'bg-gradient-to-r from-purple-800/80 via-pink-700/80 to-red-800/80 backdrop-blur-sm border border-gold-300/30'
-          }`}>
+          } ${showMobileMenu ? 'flex flex-col md:grid' : 'hidden md:grid'}`}>
             <TabsTrigger value="today" className={`flex items-center gap-2 ${theme === 'light' 
               ? 'text-gray-700 data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-400 data-[state=active]:to-gold-500 data-[state=active]:text-white' 
               : 'text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold-500 data-[state=active]:to-amber-500 data-[state=active]:text-white'
@@ -105,44 +135,58 @@ const HomePage = () => {
               <Sparkles className="h-4 w-4" />
               Today
             </TabsTrigger>
+            <TabsTrigger value="calendar" className={`flex items-center gap-2 ${theme === 'light' 
+              ? 'text-gray-700 data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-400 data-[state=active]:to-gold-500 data-[state=active]:text-white' 
+              : 'text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold-500 data-[state=active]:to-amber-500 data-[state=active]:text-white'
+            }`}>
+              <Calendar className="h-4 w-4" />
+              Cycle
+            </TabsTrigger>
             <TabsTrigger value="moon" className={`flex items-center gap-2 ${theme === 'light' 
               ? 'text-gray-700 data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-400 data-[state=active]:to-gold-500 data-[state=active]:text-white' 
               : 'text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold-500 data-[state=active]:to-amber-500 data-[state=active]:text-white'
             }`}>
               <Moon className="h-4 w-4" />
-              Moon Cycle
+              Moon
             </TabsTrigger>
-            <TabsTrigger value="wellness" className={`flex items-center gap-2 ${theme === 'light' 
+            <TabsTrigger value="transmutation" className={`flex items-center gap-2 ${theme === 'light' 
               ? 'text-gray-700 data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-400 data-[state=active]:to-gold-500 data-[state=active]:text-white' 
               : 'text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold-500 data-[state=active]:to-amber-500 data-[state=active]:text-white'
             }`}>
-              <Heart className="h-4 w-4" />
-              Wellness
+              <Zap className="h-4 w-4" />
+              Transform
             </TabsTrigger>
-            <TabsTrigger value="empowerment" className={`flex items-center gap-2 ${theme === 'light' 
+            <TabsTrigger value="community" className={`flex items-center gap-2 ${theme === 'light' 
               ? 'text-gray-700 data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-400 data-[state=active]:to-gold-500 data-[state=active]:text-white' 
               : 'text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold-500 data-[state=active]:to-amber-500 data-[state=active]:text-white'
             }`}>
-              <Crown className="h-4 w-4" />
-              Sacred Power
+              <Users className="h-4 w-4" />
+              Community
             </TabsTrigger>
-            <TabsTrigger value="recipes" className={`flex items-center gap-2 ${theme === 'light' 
+            <TabsTrigger value="forum" className={`flex items-center gap-2 ${theme === 'light' 
               ? 'text-gray-700 data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-400 data-[state=active]:to-gold-500 data-[state=active]:text-white' 
               : 'text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold-500 data-[state=active]:to-amber-500 data-[state=active]:text-white'
             }`}>
-              <Leaf className="h-4 w-4" />
-              Recipes
+              <MessageCircle className="h-4 w-4" />
+              Forum
+            </TabsTrigger>
+            <TabsTrigger value="profile" className={`flex items-center gap-2 ${theme === 'light' 
+              ? 'text-gray-700 data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-400 data-[state=active]:to-gold-500 data-[state=active]:text-white' 
+              : 'text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold-500 data-[state=active]:to-amber-500 data-[state=active]:text-white'
+            }`}>
+              <User className="h-4 w-4" />
+              Profile
             </TabsTrigger>
           </TabsList>
 
           {/* Today Tab */}
           <TabsContent value="today" className="space-y-8">
-            {/* Hero Section with Goddess Image */}
+            {/* Hero Section with Diverse Goddess Image */}
             <div className="relative rounded-2xl overflow-hidden shadow-2xl">
               <div 
                 className="absolute inset-0 bg-cover bg-center"
                 style={{
-                  backgroundImage: `url('https://images.unsplash.com/photo-1597792039969-cb85fcac5eb5')`,
+                  backgroundImage: `url('https://images.unsplash.com/photo-1503957572538-b54b4d85388b')`,
                 }}
               ></div>
               <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-transparent"></div>
@@ -151,15 +195,15 @@ const HomePage = () => {
                   Welcome to Your Sacred Space
                 </h2>
                 <p className="text-xl text-white/90 max-w-3xl mx-auto leading-relaxed drop-shadow-lg">
-                  Connect with your divine feminine energy through the wisdom of lunar cycles, 
-                  sacred sexuality, nourishing recipes, and fearless self-empowerment.
+                  Your personalized guidance, aligned with your unique cycle and birth chart. 
+                  Embrace your divine feminine power every single day.
                 </p>
               </div>
             </div>
             
             <div className="grid lg:grid-cols-3 gap-8">
               <div className="lg:col-span-2">
-                <DailyGuidance theme={theme} />
+                <PersonalizedGuidance theme={theme} userCycleData={userCycleData} />
               </div>
               <div>
                 <WaterTracker theme={theme} />
@@ -167,148 +211,38 @@ const HomePage = () => {
             </div>
           </TabsContent>
 
+          {/* Cycle Calendar Tab */}
+          <TabsContent value="calendar">
+            <CycleCalendar 
+              theme={theme} 
+              userCycleData={userCycleData} 
+              onCycleUpdate={handleCycleUpdate}
+            />
+          </TabsContent>
+
           {/* Moon Cycle Tab */}
           <TabsContent value="moon">
             <MoonTracker theme={theme} />
           </TabsContent>
 
-          {/* Wellness Tab */}
-          <TabsContent value="wellness" className="space-y-8">
-            <div className="grid lg:grid-cols-2 gap-8">
-              <WaterTracker theme={theme} />
-              <Card className={`${theme === 'light' 
-                ? 'bg-white border-amber-200 shadow-xl' 
-                : 'bg-gradient-to-br from-purple-600 via-pink-600 to-red-600 border-gold-300/30 text-white shadow-2xl'
-              } relative overflow-hidden`}>
-                <div 
-                  className="absolute inset-0 opacity-10 bg-cover bg-center"
-                  style={{
-                    backgroundImage: `url('https://images.unsplash.com/photo-1634052139259-b287252fdec8')`,
-                  }}
-                ></div>
-                <CardContent className="pt-6 space-y-4 relative">
-                  <div className="flex items-center gap-2 mb-4">
-                    <Heart className={`h-6 w-6 ${theme === 'light' ? 'text-amber-600' : 'text-gold-300'}`} />
-                    <h3 className={`text-xl font-semibold ${theme === 'light' ? 'text-gray-800' : 'text-white'}`}>
-                      Cycle Wisdom
-                    </h3>
-                  </div>
-                  <div className={`space-y-3 ${theme === 'light' ? 'text-gray-700' : 'text-pink-100'}`}>
-                    <p className={`font-medium ${theme === 'light' ? 'text-amber-700' : 'text-gold-200'}`}>
-                      Understanding Your Sacred Phases:
-                    </p>
-                    <div className="space-y-2 text-sm">
-                      <p><strong className={theme === 'light' ? 'text-amber-600' : 'text-gold-300'}>
-                        Menstrual (Days 1-5):
-                      </strong> Time for rest, reflection, and inner wisdom</p>
-                      <p><strong className={theme === 'light' ? 'text-amber-600' : 'text-gold-300'}>
-                        Follicular (Days 1-13):
-                      </strong> Energy building, new projects, fresh starts</p>
-                      <p><strong className={theme === 'light' ? 'text-amber-600' : 'text-gold-300'}>
-                        Ovulatory (Days 14):
-                      </strong> Peak energy, creativity, and magnetic power</p>
-                      <p><strong className={theme === 'light' ? 'text-amber-600' : 'text-gold-300'}>
-                        Luteal (Days 15-28):
-                      </strong> Focus inward, prepare for renewal</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
+          {/* Transmutation Tab */}
+          <TabsContent value="transmutation">
+            <TransmutationPage theme={theme} />
           </TabsContent>
 
-          {/* Sacred Power Tab */}
-          <TabsContent value="empowerment">
-            <SexualWellness theme={theme} />
+          {/* Community Tab */}
+          <TabsContent value="community">
+            <CommunityWall theme={theme} />
           </TabsContent>
 
-          {/* Recipes Tab */}
-          <TabsContent value="recipes">
-            <div className="space-y-8">
-              {/* Recipe Hero */}
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-                <div 
-                  className="absolute inset-0 bg-cover bg-center"
-                  style={{
-                    backgroundImage: `url('https://images.unsplash.com/photo-1580910655586-0ee74cf4f57e')`,
-                  }}
-                ></div>
-                <div className="absolute inset-0 bg-gradient-to-r from-black/50 to-transparent"></div>
-                <div className="relative text-center space-y-4 py-16 px-8">
-                  <h2 className="text-5xl font-bold text-white drop-shadow-lg">
-                    Goddess Nourishment
-                  </h2>
-                  <p className="text-xl text-white/90 leading-relaxed drop-shadow-lg">
-                    Vibrant plant-based recipes aligned with your cycle and lunar energy
-                  </p>
-                </div>
-              </div>
-              
-              <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
-                {mockVeganRecipes.map((recipe) => (
-                  <Card key={recipe.id} className={`${theme === 'light' 
-                    ? 'bg-white border-amber-200 shadow-xl hover:shadow-2xl' 
-                    : 'bg-gradient-to-br from-purple-800/80 via-pink-700/80 to-red-800/80 backdrop-blur-sm border-gold-300/30 text-white hover:shadow-2xl'
-                  } transition-all duration-300 hover:scale-105 relative overflow-hidden`}>
-                    <div 
-                      className="absolute inset-0 opacity-5 bg-cover bg-center"
-                      style={{
-                        backgroundImage: `url('https://images.pexels.com/photos/7233189/pexels-photo-7233189.jpeg')`,
-                      }}
-                    ></div>
-                    <CardContent className="pt-6 space-y-4 relative">
-                      <div className="flex items-start justify-between">
-                        <h3 className={`text-xl font-bold ${theme === 'light' ? 'text-amber-700' : 'text-gold-200'}`}>
-                          {recipe.name}
-                        </h3>
-                        <Badge variant="outline" className={`text-xs ${theme === 'light' 
-                          ? 'border-amber-400 text-amber-700' 
-                          : 'border-gold-300 text-gold-200'
-                        }`}>
-                          {recipe.category}
-                        </Badge>
-                      </div>
-                      
-                      <div className="space-y-3">
-                        <Badge variant="secondary" className={theme === 'light' 
-                          ? 'bg-gradient-to-r from-amber-100 to-gold-100 text-amber-800 border-none' 
-                          : 'bg-gradient-to-r from-purple-600 to-pink-600 text-white border-none'
-                        }>
-                          {recipe.moon_phase}
-                        </Badge>
-                        <p className={`text-sm leading-relaxed ${theme === 'light' ? 'text-gray-600' : 'text-pink-100'}`}>
-                          {recipe.benefits}
-                        </p>
-                      </div>
-                      
-                      <div className="space-y-2">
-                        <p className={`text-sm font-medium ${theme === 'light' ? 'text-amber-700' : 'text-gold-200'}`}>
-                          Sacred Ingredients:
-                        </p>
-                        <ul className={`text-xs space-y-1 ${theme === 'light' ? 'text-gray-600' : 'text-pink-200'}`}>
-                          {recipe.ingredients.slice(0, 4).map((ingredient, index) => (
-                            <li key={index}>• {ingredient}</li>
-                          ))}
-                          {recipe.ingredients.length > 4 && (
-                            <li className={theme === 'light' ? 'text-amber-600' : 'text-gold-300'}>
-                              • +{recipe.ingredients.length - 4} more magical ingredients...
-                            </li>
-                          )}
-                        </ul>
-                      </div>
-                      
-                      <Button variant="outline" className={`w-full text-sm ${theme === 'light' 
-                        ? 'border-amber-400 text-amber-700 hover:bg-gradient-to-r hover:from-amber-400 hover:to-gold-500 hover:text-white hover:border-transparent' 
-                        : 'border-gold-300 text-gold-200 hover:bg-gradient-to-r hover:from-gold-500 hover:to-amber-500 hover:text-white hover:border-transparent'
-                      }`}>
-                        <Flame className="h-4 w-4 mr-2" />
-                        Reveal Full Recipe
-                      </Button>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </div>
+          {/* Forum Tab */}
+          <TabsContent value="forum">
+            <ForumPage theme={theme} />
+          </TabsContent>
+
+          {/* Profile Tab */}
+          <TabsContent value="profile">
+            <ProfilePage theme={theme} />
           </TabsContent>
         </Tabs>
       </main>
@@ -323,7 +257,7 @@ const HomePage = () => {
             🌙 Lunar Sisters - Where Sacred Femininity Blooms 🌙
           </p>
           <p className={`text-sm mt-2 ${theme === 'light' ? 'text-gray-600' : 'text-pink-200'}`}>
-            Embrace your divine power • Honor your cycles • Celebrate your sacred sexuality
+            Personalized guidance • Sacred community • Cycle wisdom • $10/month
           </p>
         </div>
       </footer>
