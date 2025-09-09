@@ -7,8 +7,8 @@ import uuid
 import shutil
 from pathlib import Path
 
-from ..models import User, UserCreate, UserResponse, LoginRequest, Token, UserUpdate
-from ..auth import (
+from models import User, UserCreate, UserResponse, LoginRequest, Token, UserUpdate
+from auth import (
     authenticate_user, create_access_token, get_password_hash, 
     get_current_user, get_user_by_email, get_user_by_username,
     ACCESS_TOKEN_EXPIRE_MINUTES, security
