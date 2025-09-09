@@ -4,16 +4,47 @@ import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { Badge } from './ui/badge';
-import { User, Edit3, Camera, MapPin, Clock, Calendar, Crown } from 'lucide-react';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
+import { User, Edit3, Camera, MapPin, Clock, Calendar, Crown, Eye, EyeOff, Users } from 'lucide-react';
 import { mockUserProfile } from '../mockData';
 
 const ProfilePage = ({ theme = 'light' }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [profile, setProfile] = useState(mockUserProfile);
+  const [privacySettings, setPrivacySettings] = useState({
+    showBirthDate: 'private', // private, community, public
+    showPeriodInfo: 'private',
+    showLocation: 'community'
+  });
 
   const handleSave = () => {
     // In real app, this would save to backend
     setIsEditing(false);
+  };
+
+  const handlePrivacyChange = (setting, value) => {
+    setPrivacySettings(prev => ({
+      ...prev,
+      [setting]: value
+    }));
+  };
+
+  const getPrivacyIcon = (setting) => {
+    switch (setting) {
+      case 'public': return <Eye className="h-4 w-4 text-green-500" />;
+      case 'community': return <Users className="h-4 w-4 text-blue-500" />;
+      case 'private': return <EyeOff className="h-4 w-4 text-gray-500" />;
+      default: return <EyeOff className="h-4 w-4 text-gray-500" />;
+    }
+  };
+
+  const getPrivacyLabel = (setting) => {
+    switch (setting) {
+      case 'public': return 'Everyone can see';
+      case 'community': return 'Community members only';
+      case 'private': return 'Only you can see';
+      default: return 'Private';
+    }
   };
 
   return (
@@ -27,7 +58,7 @@ const ProfilePage = ({ theme = 'light' }) => {
           }}
         ></div>
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent"></div>
-        <div className="relative py-16 px-8">
+        <div className="relative py-20 px-8">
           <div className="flex items-center gap-6">
             <div className="relative">
               <img 
@@ -43,15 +74,25 @@ const ProfilePage = ({ theme = 'light' }) => {
               </Button>
             </div>
             <div className="text-white">
-              <h1 className="text-4xl font-bold mb-2">{profile.username}</h1>
-              <p className="text-xl text-gold-200 mb-3">{profile.bio}</p>
-              <div className="flex gap-2">
-                <Badge className="bg-gold-500 text-white">
-                  <Crown className="h-3 w-3 mr-1" />
+              <div className="flex items-center gap-3 mb-2">
+                <h1 className="text-4xl font-bold">{profile.username}</h1>
+                {profile.isAdmin && (
+                  <Badge className="bg-gradient-to-r from-gold-500 to-amber-500 text-white">
+                    <Crown className="h-3 w-3 mr-1" />
+                    Founder
+                  </Badge>
+                )}
+              </div>
+              <p className="text-xl text-gold-200 mb-4 max-w-2xl">{profile.bio}</p>
+              <div className="flex gap-3">
+                <Badge className="bg-gold-500 text-white px-4 py-2">
                   Premium Member
                 </Badge>
-                <Badge variant="outline" className="border-gold-300 text-gold-200">
+                <Badge variant="outline" className="border-gold-300 text-gold-200 px-4 py-2">
                   Sacred Feminine
+                </Badge>
+                <Badge variant="outline" className="border-pink-300 text-pink-200 px-4 py-2">
+                  Day {profile.cycleData.currentDay}
                 </Badge>
               </div>
             </div>
@@ -90,8 +131,8 @@ const ProfilePage = ({ theme = 'light' }) => {
                 {isEditing ? 'Cancel' : 'Edit'}
               </Button>
             </CardHeader>
-            <CardContent className="space-y-4 relative">
-              <div className="grid md:grid-cols-2 gap-4">
+            <CardContent className="space-y-6 relative">
+              <div className="grid md:grid-cols-2 gap-6">
                 <div>
                   <label className={`text-sm font-medium ${theme === 'light' ? 'text-gray-700' : 'text-gold-200'}`}>
                     Username
@@ -127,10 +168,10 @@ const ProfilePage = ({ theme = 'light' }) => {
                     value={profile.bio} 
                     onChange={(e) => setProfile({...profile, bio: e.target.value})}
                     className="mt-1"
-                    rows={3}
+                    rows={4}
                   />
                 ) : (
-                  <p className={`mt-1 ${theme === 'light' ? 'text-gray-600' : 'text-pink-100'}`}>
+                  <p className={`mt-1 leading-relaxed ${theme === 'light' ? 'text-gray-600' : 'text-pink-100'}`}>
                     {profile.bio}
                   </p>
                 )}
@@ -147,7 +188,7 @@ const ProfilePage = ({ theme = 'light' }) => {
             </CardContent>
           </Card>
 
-          {/* Birth Chart Information */}
+          {/* Birth Chart Information with Privacy */}
           <Card className={`${theme === 'light' 
             ? 'bg-white border-purple-200 shadow-xl' 
             : 'bg-gradient-to-br from-indigo-800/80 to-purple-800/80 text-white border-gold-300/30'
@@ -164,13 +205,28 @@ const ProfilePage = ({ theme = 'light' }) => {
                 Birth Chart Information
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4 relative">
-              <div className="grid md:grid-cols-3 gap-4">
+            <CardContent className="space-y-6 relative">
+              <div className="grid md:grid-cols-3 gap-6">
                 <div>
-                  <label className={`text-sm font-medium flex items-center gap-1 ${theme === 'light' ? 'text-gray-700' : 'text-gold-200'}`}>
-                    <Calendar className="h-4 w-4" />
-                    Birth Date
-                  </label>
+                  <div className="flex items-center justify-between mb-2">
+                    <label className={`text-sm font-medium flex items-center gap-1 ${theme === 'light' ? 'text-gray-700' : 'text-gold-200'}`}>
+                      <Calendar className="h-4 w-4" />
+                      Birth Date
+                    </label>
+                    <div className="flex items-center gap-2">
+                      {getPrivacyIcon(privacySettings.showBirthDate)}
+                      <Select value={privacySettings.showBirthDate} onValueChange={(value) => handlePrivacyChange('showBirthDate', value)}>
+                        <SelectTrigger className="w-32 h-8 text-xs">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="private">Private</SelectItem>
+                          <SelectItem value="community">Community</SelectItem>
+                          <SelectItem value="public">Public</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
                   {isEditing ? (
                     <Input 
                       type="date"
@@ -180,10 +236,14 @@ const ProfilePage = ({ theme = 'light' }) => {
                     />
                   ) : (
                     <p className={`mt-1 ${theme === 'light' ? 'text-gray-600' : 'text-purple-100'}`}>
-                      {new Date(profile.birthDate).toLocaleDateString()}
+                      {privacySettings.showBirthDate === 'private' ? 'Private' : new Date(profile.birthDate).toLocaleDateString()}
                     </p>
                   )}
+                  <p className={`text-xs mt-1 ${theme === 'light' ? 'text-gray-500' : 'text-purple-300'}`}>
+                    {getPrivacyLabel(privacySettings.showBirthDate)}
+                  </p>
                 </div>
+                
                 <div>
                   <label className={`text-sm font-medium flex items-center gap-1 ${theme === 'light' ? 'text-gray-700' : 'text-gold-200'}`}>
                     <Clock className="h-4 w-4" />
@@ -202,11 +262,27 @@ const ProfilePage = ({ theme = 'light' }) => {
                     </p>
                   )}
                 </div>
+                
                 <div>
-                  <label className={`text-sm font-medium flex items-center gap-1 ${theme === 'light' ? 'text-gray-700' : 'text-gold-200'}`}>
-                    <MapPin className="h-4 w-4" />
-                    Birth Place
-                  </label>
+                  <div className="flex items-center justify-between mb-2">
+                    <label className={`text-sm font-medium flex items-center gap-1 ${theme === 'light' ? 'text-gray-700' : 'text-gold-200'}`}>
+                      <MapPin className="h-4 w-4" />
+                      Birth Place
+                    </label>
+                    <div className="flex items-center gap-2">
+                      {getPrivacyIcon(privacySettings.showLocation)}
+                      <Select value={privacySettings.showLocation} onValueChange={(value) => handlePrivacyChange('showLocation', value)}>
+                        <SelectTrigger className="w-32 h-8 text-xs">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="private">Private</SelectItem>
+                          <SelectItem value="community">Community</SelectItem>
+                          <SelectItem value="public">Public</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
                   {isEditing ? (
                     <Input 
                       value={profile.birthPlace} 
@@ -216,26 +292,31 @@ const ProfilePage = ({ theme = 'light' }) => {
                     />
                   ) : (
                     <p className={`mt-1 ${theme === 'light' ? 'text-gray-600' : 'text-purple-100'}`}>
-                      {profile.birthPlace}
+                      {privacySettings.showLocation === 'private' ? 'Private' : profile.birthPlace}
                     </p>
                   )}
+                  <p className={`text-xs mt-1 ${theme === 'light' ? 'text-gray-500' : 'text-purple-300'}`}>
+                    {getPrivacyLabel(privacySettings.showLocation)}
+                  </p>
                 </div>
               </div>
+              
               <div className={`p-4 rounded-lg ${theme === 'light' 
                 ? 'bg-purple-50 border border-purple-200' 
                 : 'bg-purple-900/50 border border-gold-300/20'
               }`}>
                 <p className={`text-sm ${theme === 'light' ? 'text-purple-700' : 'text-purple-200'}`}>
-                  ✨ This information helps us provide personalized tarot readings, crystal recommendations, 
-                  and align your daily guidance with your unique astrological blueprint.
+                  ✨ This sacred information helps us provide personalized tarot readings, crystal recommendations, 
+                  and align your daily guidance with your unique astrological blueprint. Your privacy settings control 
+                  who can see this information in the community.
                 </p>
               </div>
             </CardContent>
           </Card>
         </div>
 
-        {/* Cycle Tracking */}
-        <div>
+        {/* Cycle Tracking with Privacy */}
+        <div className="space-y-6">
           <Card className={`${theme === 'light' 
             ? 'bg-white border-pink-200 shadow-xl' 
             : 'bg-gradient-to-br from-pink-800/80 to-red-800/80 text-white border-gold-300/30'
@@ -247,9 +328,24 @@ const ProfilePage = ({ theme = 'light' }) => {
               }}
             ></div>
             <CardHeader className="relative">
-              <CardTitle className={`${theme === 'light' ? 'text-pink-800' : 'text-gold-200'}`}>
-                Cycle Information
-              </CardTitle>
+              <div className="flex items-center justify-between">
+                <CardTitle className={theme === 'light' ? 'text-pink-800' : 'text-gold-200'}>
+                  Cycle Information
+                </CardTitle>
+                <div className="flex items-center gap-2">
+                  {getPrivacyIcon(privacySettings.showPeriodInfo)}
+                  <Select value={privacySettings.showPeriodInfo} onValueChange={(value) => handlePrivacyChange('showPeriodInfo', value)}>
+                    <SelectTrigger className="w-32 h-8 text-xs">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="private">Private</SelectItem>
+                      <SelectItem value="community">Community</SelectItem>
+                      <SelectItem value="public">Public</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
             </CardHeader>
             <CardContent className="space-y-4 relative">
               <div className="text-center">
@@ -257,28 +353,40 @@ const ProfilePage = ({ theme = 'light' }) => {
                   Day {profile.cycleData.currentDay}
                 </div>
                 <p className={`text-sm ${theme === 'light' ? 'text-gray-600' : 'text-pink-200'}`}>
-                  of your cycle
+                  of your sacred cycle
                 </p>
               </div>
               
-              <div className="space-y-3">
+              <div className="space-y-4">
                 <div>
                   <label className={`text-xs ${theme === 'light' ? 'text-gray-500' : 'text-pink-200'}`}>
-                    Last Period
+                    Last Period Start Date
                   </label>
                   <p className={`font-medium ${theme === 'light' ? 'text-gray-700' : 'text-gold-200'}`}>
-                    {new Date(profile.cycleData.lastPeriod).toLocaleDateString()}
+                    {privacySettings.showPeriodInfo === 'private' ? 'Private' : new Date(profile.cycleData.lastPeriod).toLocaleDateString()}
                   </p>
                 </div>
                 <div>
                   <label className={`text-xs ${theme === 'light' ? 'text-gray-500' : 'text-pink-200'}`}>
-                    Average Cycle
+                    Average Cycle Length
                   </label>
                   <p className={`font-medium ${theme === 'light' ? 'text-gray-700' : 'text-gold-200'}`}>
                     {profile.cycleData.cycleLength} days
                   </p>
                 </div>
+                <div>
+                  <label className={`text-xs ${theme === 'light' ? 'text-gray-500' : 'text-pink-200'}`}>
+                    Period Length
+                  </label>
+                  <p className={`font-medium ${theme === 'light' ? 'text-gray-700' : 'text-gold-200'}`}>
+                    {profile.cycleData.periodLength} days
+                  </p>
+                </div>
               </div>
+
+              <p className={`text-xs ${theme === 'light' ? 'text-gray-500' : 'text-pink-300'}`}>
+                {getPrivacyLabel(privacySettings.showPeriodInfo)}
+              </p>
 
               <Button 
                 variant="outline" 
@@ -288,6 +396,45 @@ const ProfilePage = ({ theme = 'light' }) => {
                 }`}
               >
                 Update Cycle Data
+              </Button>
+            </CardContent>
+          </Card>
+
+          {/* Community Connection */}
+          <Card className={`${theme === 'light' 
+            ? 'bg-white border-gold-200 shadow-xl' 
+            : 'bg-gradient-to-br from-gold-800/80 to-amber-800/80 text-white border-gold-300/30'
+          } relative overflow-hidden`}>
+            <div 
+              className="absolute inset-0 opacity-5 bg-cover bg-center"
+              style={{
+                backgroundImage: `url('https://images.unsplash.com/photo-1632765854612-9b02b6ec2b15')`,
+              }}
+            ></div>
+            <CardHeader className="relative">
+              <CardTitle className={`flex items-center gap-2 ${theme === 'light' ? 'text-gold-800' : 'text-gold-200'}`}>
+                <Users className="h-5 w-5" />
+                Community Connection
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4 relative">
+              <div className="text-center">
+                <div className={`text-2xl font-bold ${theme === 'light' ? 'text-gold-700' : 'text-gold-200'}`}>
+                  247
+                </div>
+                <p className={`text-sm ${theme === 'light' ? 'text-gray-600' : 'text-gold-300'}`}>
+                  Sacred Sisters in your community
+                </p>
+              </div>
+
+              <Button 
+                className={`w-full ${theme === 'light' 
+                  ? 'bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-600 hover:to-amber-600 text-white' 
+                  : 'bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-600 hover:to-amber-600 text-white'
+                }`}
+              >
+                <Users className="h-4 w-4 mr-2" />
+                Find More Sisters
               </Button>
             </CardContent>
           </Card>

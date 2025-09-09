@@ -9,7 +9,7 @@ import {
   Moon, Droplets, BookOpen, Sparkles, Heart, Leaf, Crown, Flame, Sun, 
   User, MessageCircle, Users, Calendar, Zap, Menu
 } from "lucide-react";
-import MoonTracker from "./components/MoonTracker";
+import MoonCycleTracker from "./components/MoonCycleTracker";
 import PersonalizedGuidance from "./components/PersonalizedGuidance";
 import WaterTracker from "./components/WaterTracker";
 import SexualWellness from "./components/SexualWellness";
@@ -17,7 +17,6 @@ import ProfilePage from "./components/ProfilePage";
 import ForumPage from "./components/ForumPage";
 import CommunityWall from "./components/CommunityWall";
 import TransmutationPage from "./components/TransmutationPage";
-import CycleCalendar from "./components/CycleCalendar";
 import { mockVeganRecipes, getCurrentMoonPhase, mockUserProfile } from "./mockData";
 
 const HomePage = () => {
@@ -65,10 +64,10 @@ const HomePage = () => {
                   ? 'bg-gradient-to-r from-amber-600 via-gold-600 to-amber-700 bg-clip-text text-transparent' 
                   : 'bg-gradient-to-r from-gold-300 via-pink-300 to-red-300 bg-clip-text text-transparent'
                 }`}>
-                  Lunar Sisters
+                  ReclaimRoot
                 </h1>
                 <p className={`text-sm ${theme === 'light' ? 'text-gray-600' : 'text-pink-200'}`}>
-                  Sacred Feminine Wellness Community • $10/month
+                  By EmpressNicole • Sacred Feminine Wellness • $10/month
                 </p>
               </div>
             </div>
@@ -105,7 +104,7 @@ const HomePage = () => {
       {/* Main Content */}
       <main className="relative max-w-6xl mx-auto px-4 py-8">
         <Tabs defaultValue="today" className="space-y-8">
-          <TabsList className={`grid w-full grid-cols-7 ${theme === 'light' 
+          <TabsList className={`grid w-full grid-cols-6 ${theme === 'light' 
             ? 'bg-white/80 border border-amber-200 shadow-lg' 
             : 'bg-gradient-to-r from-purple-800/80 via-pink-700/80 to-red-800/80 backdrop-blur-sm border border-gold-300/30'
           }`}>
@@ -116,19 +115,12 @@ const HomePage = () => {
               <Sparkles className="h-4 w-4" />
               Today
             </TabsTrigger>
-            <TabsTrigger value="calendar" className={`flex items-center gap-2 text-xs ${theme === 'light' 
-              ? 'text-gray-700 data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-400 data-[state=active]:to-gold-500 data-[state=active]:text-white' 
-              : 'text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold-500 data-[state=active]:to-amber-500 data-[state=active]:text-white'
-            }`}>
-              <Calendar className="h-4 w-4" />
-              Period
-            </TabsTrigger>
-            <TabsTrigger value="moon" className={`flex items-center gap-2 text-xs ${theme === 'light' 
+            <TabsTrigger value="moon-cycle" className={`flex items-center gap-2 text-xs ${theme === 'light' 
               ? 'text-gray-700 data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-400 data-[state=active]:to-gold-500 data-[state=active]:text-white' 
               : 'text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold-500 data-[state=active]:to-amber-500 data-[state=active]:text-white'
             }`}>
               <Moon className="h-4 w-4" />
-              Moon
+              Moon Cycle
             </TabsTrigger>
             <TabsTrigger value="transmutation" className={`flex items-center gap-2 text-xs ${theme === 'light' 
               ? 'text-gray-700 data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-400 data-[state=active]:to-gold-500 data-[state=active]:text-white' 
@@ -142,7 +134,7 @@ const HomePage = () => {
               : 'text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold-500 data-[state=active]:to-amber-500 data-[state=active]:text-white'
             }`}>
               <Users className="h-4 w-4" />
-              Members
+              Community
             </TabsTrigger>
             <TabsTrigger value="forum" className={`flex items-center gap-2 text-xs ${theme === 'light' 
               ? 'text-gray-700 data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-400 data-[state=active]:to-gold-500 data-[state=active]:text-white' 
@@ -176,9 +168,12 @@ const HomePage = () => {
                   Welcome to Your Sacred Space
                 </h2>
                 <p className="text-xl text-white/90 max-w-3xl mx-auto leading-relaxed drop-shadow-lg">
-                  Your personalized guidance, aligned with your unique cycle and birth chart. 
-                  Embrace your divine feminine power every single day.
+                  Reclaim your ancestral wisdom, honor your sacred cycles, and step into your divine feminine power. 
+                  Your personalized guidance awaits, aligned with your unique cycle and birth chart.
                 </p>
+                <Badge className="bg-gradient-to-r from-gold-500 to-amber-500 text-white px-6 py-2 text-lg">
+                  Created by EmpressNicole
+                </Badge>
               </div>
             </div>
             
@@ -192,18 +187,13 @@ const HomePage = () => {
             </div>
           </TabsContent>
 
-          {/* Period Calendar Tab */}
-          <TabsContent value="calendar">
-            <CycleCalendar 
+          {/* Moon Cycle Tracking Tab (Combined) */}
+          <TabsContent value="moon-cycle">
+            <MoonCycleTracker 
               theme={theme} 
               userCycleData={userCycleData} 
               onCycleUpdate={handleCycleUpdate}
             />
-          </TabsContent>
-
-          {/* Moon Cycle Tab */}
-          <TabsContent value="moon">
-            <MoonTracker theme={theme} />
           </TabsContent>
 
           {/* Transmutation Tab */}
@@ -211,7 +201,7 @@ const HomePage = () => {
             <TransmutationPage theme={theme} />
           </TabsContent>
 
-          {/* Members/Community Tab */}
+          {/* Community Tab */}
           <TabsContent value="community">
             <CommunityWall theme={theme} />
           </TabsContent>
@@ -235,10 +225,10 @@ const HomePage = () => {
       } mt-16`}>
         <div className="max-w-6xl mx-auto px-4 py-8 text-center">
           <p className={`text-lg ${theme === 'light' ? 'text-amber-700' : 'text-gold-200'}`}>
-            🌙 Lunar Sisters - Where Sacred Femininity Blooms 🌙
+            🌙 ReclaimRoot - Where Sacred Femininity Blooms 🌙
           </p>
           <p className={`text-sm mt-2 ${theme === 'light' ? 'text-gray-600' : 'text-pink-200'}`}>
-            Personalized guidance • Sacred community • Cycle wisdom • $10/month
+            Created with love by EmpressNicole • Reclaim your ancestral wisdom • Honor your cycles
           </p>
         </div>
       </footer>

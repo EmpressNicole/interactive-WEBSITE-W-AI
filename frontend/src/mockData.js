@@ -1,325 +1,251 @@
-// Mock data for Lunar Sisters app
+// Mock data for ReclaimRoot app
 export const mockMoonPhases = [
-  { date: "2025-01-15", phase: "New Moon", cycle_day: 1, energy: "New beginnings, setting intentions" },
-  { date: "2025-01-16", phase: "Waxing Crescent", cycle_day: 2, energy: "Growth, manifestation" },
-  { date: "2025-01-17", phase: "Waxing Crescent", cycle_day: 3, energy: "Building momentum" },
-  { date: "2025-01-18", phase: "First Quarter", cycle_day: 4, energy: "Taking action, overcoming challenges" },
-  { date: "2025-01-19", phase: "Waxing Gibbous", cycle_day: 5, energy: "Refinement, persistence" },
-  { date: "2025-01-20", phase: "Full Moon", cycle_day: 6, energy: "Completion, release, peak power" },
-  { date: "2025-01-21", phase: "Waning Gibbous", cycle_day: 7, energy: "Gratitude, sharing wisdom" }
+  { date: "2025-01-15", phase: "New Moon", cycle_day: 1, energy: "New beginnings, setting intentions, deep introspection and sacred pause. This is your monthly death and rebirth - the most powerful time for manifestation and connecting with your inner wisdom. Your menstrual flow mirrors this lunar energy, creating space for profound transformation and renewal." },
+  { date: "2025-01-16", phase: "Waxing Crescent", cycle_day: 2, energy: "Growth, manifestation, emerging from the depths with fresh perspective and renewed energy. Your body is building toward ovulation, creative forces are stirring, and your intuitive powers are heightened. Plant seeds of intention that will bloom throughout this cycle." },
+  { date: "2025-01-17", phase: "Waxing Crescent", cycle_day: 3, energy: "Building momentum, creative expansion, and stepping into your power with confidence and grace. The follicular phase brings clarity of mind, increased energy, and optimism. This is perfect timing for new projects, social connections, and bold decision-making as your hormones support action and enthusiasm." },
+  { date: "2025-01-18", phase: "First Quarter", cycle_day: 4, energy: "Taking action, overcoming challenges, breaking through barriers with fierce determination and warrior energy. Your body is preparing for ovulation, testosterone levels are rising, giving you courage to face obstacles head-on. Trust your instincts and push through any resistance - you have the strength to conquer anything right now." },
+  { date: "2025-01-19", phase: "Waxing Gibbous", cycle_day: 5, energy: "Refinement, persistence, perfecting your craft and honing your skills with laser focus and dedication. Pre-ovulatory energy brings mental clarity, enhanced communication skills, and magnetic charisma. Fine-tune your projects, polish your presentations, and prepare to shine at your brightest. Your feminine radiance is building to its peak." },
+  { date: "2025-01-20", phase: "Full Moon", cycle_day: 6, energy: "Completion, release, peak power, and full expression of your divine feminine essence. Ovulation brings your most magnetic, confident, and sexually powerful energy. You are a goddess at her throne - use this time for important conversations, creative expression, and celebrating your achievements. Release what no longer serves your highest good." },
+  { date: "2025-01-21", phase: "Waning Gibbous", cycle_day: 7, energy: "Gratitude, sharing wisdom, teaching others what you've learned on your journey. The luteal phase begins, bringing introspective energy and heightened intuition. Your analytical mind is sharp, making this perfect for detailed work, planning, and organizing. Share your gifts with the world while beginning to turn inward for the next cycle of renewal." }
 ];
 
 export const mockCrystals = [
   {
     name: "Rose Quartz",
-    meaning: "Self-love and emotional healing",
-    placement: "Keep near your heart or on your nightstand",
+    meaning: "The ultimate stone of unconditional love, rose quartz opens the heart chakra to infinite compassion for yourself and others. This gentle pink crystal heals emotional wounds, dissolves fear-based patterns, and teaches you to receive love in all its forms. During your menstrual phase, rose quartz soothes menstrual discomfort and helps you embrace the sacred feminine within. Hold it during meditation to connect with the Divine Mother energy and remember that you are worthy of deep, abiding love exactly as you are.",
+    placement: "Keep near your heart or on your nightstand, place in your bath water during menstruation for extra comfort",
     image: "https://images.unsplash.com/photo-1585383234137-2367d3c5302d",
     chakra: "Heart Chakra",
-    properties: ["Love", "Compassion", "Emotional Healing"]
+    properties: ["Love", "Compassion", "Emotional Healing", "Self-Worth", "Divine Feminine"]
   },
   {
     name: "Amethyst",
-    meaning: "Spiritual protection and intuition",
-    placement: "Under your pillow or in meditation space",
+    meaning: "The crown jewel of spiritual protection and higher consciousness, amethyst connects you to divine wisdom and psychic abilities. This powerful purple stone transmutes negative energy into love, calms the mind during meditation, and opens channels to receive guidance from your spirit guides and higher self. During your menstrual cycle, amethyst helps you navigate the emotional depths with grace and wisdom, transforming any pain into spiritual insights that serve your soul's evolution.",
+    placement: "Place under your pillow for prophetic dreams, in your meditation space for spiritual connection, or wear as jewelry for daily protection",
     image: "https://images.unsplash.com/photo-1679395283817-39f56e249ea6",
     chakra: "Crown Chakra",
-    properties: ["Intuition", "Protection", "Clarity"]
+    properties: ["Intuition", "Protection", "Spiritual Wisdom", "Transmutation", "Psychic Abilities"]
   },
   {
     name: "Clear Quartz",
-    meaning: "Amplification and clarity",
-    placement: "Anywhere you need to amplify energy",
+    meaning: "The master healer and amplifier of all energies, clear quartz is like having a direct line to universal consciousness. This powerful crystal magnifies your intentions, purifies your energy field, and connects you to the infinite wisdom of the cosmos. It works synergistically with your menstrual cycle to amplify your natural psychic abilities and manifestation power. Clear quartz helps you see through illusions to the truth of who you really are - a divine being having a human experience.",
+    placement: "Place anywhere you need to amplify energy - meditation altar, workspace, or carry with you for constant energetic support",
     image: "https://images.pexels.com/photos/1573236/pexels-photo-1573236.jpeg",
     chakra: "All Chakras",
-    properties: ["Amplification", "Clarity", "Healing"]
+    properties: ["Amplification", "Clarity", "Universal Healing", "Manifestation", "Divine Connection"]
   },
   {
     name: "Citrine",
-    meaning: "Abundance and manifestation",
-    placement: "In your wealth corner or workspace",
+    meaning: "The merchant's stone and beacon of abundance, citrine radiates the golden light of the sun and attracts prosperity in all forms. This joyful yellow crystal boosts confidence, creativity, and personal power while dissolving fear-based beliefs around money and success. During your ovulatory phase, citrine amplifies your magnetic attraction power and helps you step into your role as a wealthy, successful goddess. It reminds you that abundance is your birthright and you deserve to receive all the riches life has to offer.",
+    placement: "Keep in your wealth corner (far left corner of your home), workspace for business success, or wear to important meetings and interviews",
     image: "https://images.pexels.com/photos/4040567/pexels-photo-4040567.jpeg",
-    chakra: "Solar Plexus",
-    properties: ["Abundance", "Confidence", "Joy"]
+    chakra: "Solar Plexus Chakra",
+    properties: ["Abundance", "Confidence", "Success", "Joy", "Personal Power"]
+  },
+  {
+    name: "Moonstone",
+    meaning: "The goddess stone par excellence, moonstone embodies the divine feminine in all her phases - maiden, mother, and crone. This ethereal crystal synchronizes your natural rhythms with lunar cycles, enhances fertility and intuition, and helps you navigate the emotional tides of your menstrual cycle with grace and wisdom. Moonstone is especially powerful during the new moon and menstruation, when the veil between worlds is thinnest and your psychic abilities are heightened.",
+    placement: "Wear during your menstrual cycle for comfort, place on your altar during new moon rituals, or keep by your bedside for enhanced dream work",
+    image: "https://images.unsplash.com/photo-1635496936906-b0d28b5c5b9a",
+    chakra: "Sacral Chakra",
+    properties: ["Divine Feminine", "Lunar Connection", "Fertility", "Intuition", "Emotional Balance"]
   }
 ];
 
 export const mockTarotCards = [
   {
     name: "The Empress",
-    meaning: "Embracing your feminine power and creativity",
-    guidance: "Trust your intuition and nurture your dreams today",
+    meaning: "The divine embodiment of feminine creative power, The Empress represents fertility, abundance, and nurturing love in all its forms. She is the Great Mother who births all life into existence and tends to her creations with infinite compassion. This card calls you to embrace your role as a creator - whether birthing children, projects, or new aspects of yourself. The Empress reminds you that you have the power to manifest anything you desire through love, patience, and trust in the natural cycles of life.",
+    guidance: "Trust your intuition and nurture your dreams with the same fierce love a mother has for her children. Your creative power is limitless when aligned with divine feminine wisdom.",
     image: "https://images.unsplash.com/photo-1600429753199-5376c2738737",
     reversed: false,
     element: "Earth",
-    keywords: ["Femininity", "Beauty", "Nature", "Nurturing"]
+    keywords: ["Divine Feminine", "Fertility", "Abundance", "Nurturing", "Creative Power", "Mother Earth"]
   },
   {
     name: "The High Priestess",
-    meaning: "Trust your inner wisdom and intuition",
-    guidance: "Listen to your inner voice, the answers are within you",
+    meaning: "The keeper of sacred mysteries and guardian of the subconscious realm, The High Priestess represents intuitive wisdom, psychic abilities, and connection to the divine feminine within. She sits at the threshold between the conscious and unconscious minds, holding space for deep spiritual truths to emerge. This card appears when you're being called to trust your inner knowing over external opinions and to dive deep into the mysteries of your own soul for answers.",
+    guidance: "Listen to your inner voice above all others - the answers you seek already exist within you. Trust your psychic impressions and honor your need for solitude and reflection.",
     image: "https://images.unsplash.com/photo-1600429991827-5224817554f8",
     reversed: false,
     element: "Water",
-    keywords: ["Intuition", "Mystery", "Subconscious", "Inner Wisdom"]
+    keywords: ["Intuition", "Mystery", "Subconscious", "Inner Wisdom", "Psychic Abilities", "Sacred Feminine"]
   },
   {
     name: "Queen of Cups",
-    meaning: "Emotional intelligence and compassion",
-    guidance: "Lead with your heart while maintaining healthy boundaries",
+    meaning: "The embodiment of emotional mastery and compassionate leadership, the Queen of Cups represents the mature feminine who has learned to navigate the depths of emotion with wisdom and grace. She is deeply intuitive, nurturing, and emotionally intelligent, able to hold space for others while maintaining healthy boundaries. This card celebrates your ability to lead with your heart while staying grounded in your own emotional truth and well-being.",
+    guidance: "Lead with your heart while maintaining sacred boundaries. Your emotional wisdom is a gift to the world - share it generously while honoring your own needs.",
     image: "https://images.unsplash.com/photo-1623230951203-1f8fa5298426",
     reversed: false,
     element: "Water",
-    keywords: ["Compassion", "Intuition", "Emotional Mastery"]
+    keywords: ["Emotional Mastery", "Compassion", "Intuitive Leadership", "Boundaries", "Healing", "Wisdom"]
+  }
+];
+
+export const mockHealingModalities = [
+  {
+    id: 1,
+    name: "Sacred Smoke Cleansing",
+    type: "Smoke Healing",
+    description: "Ancient practice of using sacred plants like sage, palo santo, copal, and sweetgrass to purify energy fields, release negative attachments, and create sacred space. Smoke carries prayers to the heavens and clears stagnant energy from your body, home, and aura. This powerful cleansing ritual has been used by indigenous cultures worldwide for thousands of years to maintain spiritual hygiene and connect with the spirit world.",
+    benefits: "Clears negative energy, purifies sacred space, enhances meditation, releases emotional blockages, connects you to ancestral wisdom",
+    image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b",
+    element: "Fire & Air"
+  },
+  {
+    id: 2,
+    name: "Sound Bath Healing",
+    type: "Sound Therapy", 
+    description: "Immersive healing experience using crystal singing bowls, Tibetan bowls, gongs, chimes, and other sacred instruments to create vibrational frequencies that restore harmony to body, mind, and spirit. Sound waves penetrate every cell, releasing tension, balancing chakras, and inducing deep meditative states. This ancient healing art recognizes that everything in the universe is vibration, and sound can retune your entire being to optimal wellness.",
+    benefits: "Reduces stress and anxiety, balances chakras, improves sleep quality, releases trauma from cellular memory, enhances meditation",
+    image: "https://images.unsplash.com/photo-1544376664-80b17f09d399",
+    element: "Air & Space"
+  },
+  {
+    id: 3,
+    name: "Reiki Energy Healing",
+    type: "Energy Work",
+    description: "Japanese healing technique that channels universal life force energy through the practitioner's hands to activate the body's natural healing abilities. Reiki works on physical, emotional, mental, and spiritual levels simultaneously, removing energy blocks and restoring balance to the entire being. This gentle yet powerful modality recognizes that we are all connected to an infinite source of healing energy that flows through all living things.",
+    benefits: "Accelerates healing, reduces pain and inflammation, calms the nervous system, releases emotional trauma, enhances spiritual connection",
+    image: "https://images.unsplash.com/photo-1587891549000-3af9a82d8b90",
+    element: "Universal Energy"
+  },
+  {
+    id: 4,
+    name: "Sacred Plant Medicine",
+    type: "Herbal Healing",
+    description: "Working with the healing spirits of plants through teas, tinctures, smudging, and ceremonial use to restore balance and harmony to body, mind, and soul. Plants are our oldest allies and teachers, each carrying unique medicine and wisdom. Sacred plant work includes everything from gentle daily herbs like rose and chamomile to powerful plant teachers used in ceremony for deep healing and spiritual awakening.",
+    benefits: "Supports physical healing, opens psychic abilities, facilitates emotional release, connects you to plant wisdom, enhances intuition",
+    image: "https://images.pexels.com/photos/1121123/pexels-photo-1121123.jpeg",
+    element: "Earth & Water"
+  },
+  {
+    id: 5,
+    name: "Crystal Light Therapy", 
+    type: "Light & Crystal Healing",
+    description: "Advanced healing modality combining the vibrational properties of crystals with specific light frequencies to penetrate deep into the cellular matrix and facilitate healing on all levels. Crystals are placed on chakras and energy points while colored light is directed through them, creating a powerful synergy that can address physical ailments, emotional imbalances, and spiritual blockages with remarkable precision and gentleness.",
+    benefits: "Accelerates cellular regeneration, balances hormones, releases trauma, enhances manifestation abilities, activates dormant DNA",
+    image: "https://images.unsplash.com/photo-1679395283817-39f56e249ea6",
+    element: "Light & Earth"
+  },
+  {
+    id: 6,
+    name: "Breathwork & Pranayama",
+    type: "Breath Healing",
+    description: "Conscious breathing techniques that access altered states of consciousness and facilitate profound healing and transformation. Through specific breathing patterns, you can release trauma stored in the nervous system, activate your body's natural healing responses, and connect with expanded states of awareness. Breathwork is one of the most powerful and accessible healing tools available, requiring nothing but your own breath and intention.",
+    benefits: "Releases trauma and stress, increases energy and vitality, enhances mental clarity, facilitates emotional healing, expands consciousness",
+    image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4",
+    element: "Air & Spirit"
   }
 ];
 
 export const mockDailyGuidance = {
   tea: {
-    name: "Red Raspberry Leaf",
-    benefits: "Supports reproductive health and menstrual comfort",
-    preparation: "Steep 1 tsp in hot water for 5-7 minutes",
+    name: "Red Raspberry Leaf & Rose Hips",
+    benefits: "This powerful feminine blend supports reproductive health, strengthens the uterus, and provides essential nutrients during menstruation. Red raspberry leaf is known as the woman's herb, toning the reproductive system and easing menstrual discomfort. Rose hips add vitamin C and antioxidants while connecting you to the heart-opening energy of the divine feminine. This tea is particularly beneficial during your bleeding time when your body needs extra nourishment and support.",
+    preparation: "Steep 1 tsp of each herb in hot water for 7-10 minutes. Add honey and lemon if desired. Drink throughout the day during menstruation.",
     image: "https://images.pexels.com/photos/1121123/pexels-photo-1121123.jpeg"
   },
   crystal: mockCrystals[0], // Rose Quartz as default
   tarot: mockTarotCards[0], // The Empress as default
   fruit: {
-    name: "Pomegranate",
-    benefits: "Rich in antioxidants, supports fertility",
-    season: "Winter fruit, perfect for this time of year"
+    name: "Pomegranate Seeds of Abundance",
+    benefits: "The sacred fruit of Persephone, pomegranate represents fertility, abundance, and the divine feminine mysteries. Rich in antioxidants and phytoestrogens, pomegranate supports hormonal balance and reproductive health. The ruby-red seeds mirror your life-giving menstrual blood, honoring the sacred cycle of death and rebirth that flows through your body each month. Eating pomegranate during menstruation connects you to ancient goddess wisdom and celebrates your power as a life-bringer.",
+    season: "Fall and winter fruit, perfect for nourishing your body during the darker months when your inner wisdom is most accessible"
   },
-  quote: "You are a divine feminine being, connected to the cycles of nature and the wisdom of the moon."
+  quote: "You are a divine feminine being, connected to the sacred cycles of nature and the infinite wisdom of the moon. Your menstrual blood is not a curse but a blessing - it is the same blood that would nourish new life. Honor this sacred time of renewal and remember that you carry the mysteries of creation within your very cells."
 };
-
-export const mockSexualHealthTips = [
-  {
-    id: 1,
-    title: "Yoni Steaming Benefits",
-    content: "Ancient practice that supports vaginal health through gentle herbal steam therapy. Use calendula, rose petals, and chamomile.",
-    phase: "All phases",
-    category: "Vaginal Health"
-  },
-  {
-    id: 2,
-    title: "Sacred Self-Touch",
-    content: "Regular self-massage with coconut oil can increase body awareness and improve circulation to intimate areas.",
-    phase: "Ovulatory",
-    category: "Self-Care"
-  },
-  {
-    id: 3,
-    title: "Pelvic Floor Power",
-    content: "Daily kegel exercises strengthen your pelvic floor, enhancing sensation and preventing incontinence.",
-    phase: "All phases",
-    category: "Physical Health"
-  },
-  {
-    id: 4,
-    title: "Libido & Moon Cycles",
-    content: "Your desire naturally peaks during ovulation. Honor these rhythms instead of forcing constant availability.",
-    phase: "Ovulatory",
-    category: "Sexual Wellness"
-  },
-  {
-    id: 5,
-    title: "Boundary Setting",
-    content: "Your 'no' is sacred. Practice saying it without explanation or apology - your body, your choice, always.",
-    phase: "All phases",
-    category: "Empowerment"
-  }
-];
-
-export const mockEmpowermentTips = [
-  {
-    id: 1,
-    title: "Reclaim Your Pleasure",
-    content: "Your pleasure matters. Explore what feels good without shame. You deserve to experience joy in your body.",
-    category: "Body Autonomy"
-  },
-  {
-    id: 2,
-    title: "Cycle Syncing Power",
-    content: "Plan important meetings during ovulation when you're most confident. Use menstrual time for introspection and planning.",
-    category: "Professional Life"
-  },
-  {
-    id: 3,
-    title: "Voice Your Needs",
-    content: "Practice asking for what you want in all areas of life. Your desires and boundaries are valid and important.",
-    category: "Communication"
-  },
-  {
-    id: 4,
-    title: "Sacred Sensuality",
-    content: "Sensuality isn't just about sex - it's about fully experiencing life through your body. Dance, eat mindfully, feel textures.",
-    category: "Mindful Living"
-  },
-  {
-    id: 5,
-    title: "Financial Goddess",
-    content: "Take control of your finances. Money is energy - learn to receive it, save it, and invest in your dreams fearlessly.",
-    category: "Financial Power"
-  }
-];
-
-export const mockTransmutationTips = [
-  {
-    id: 1,
-    title: "Alchemical Breathing",
-    content: "Transform negative emotions through breath work. Inhale for 4, hold for 7, exhale for 8. Feel the energy shift within you.",
-    element: "Air",
-    practice: "Daily"
-  },
-  {
-    id: 2,
-    title: "Shadow Integration",
-    content: "Your shadows are teachers. Journal about what triggers you - these are your gifts waiting to be reclaimed and transformed.",
-    element: "Earth",
-    practice: "Weekly"
-  },
-  {
-    id: 3,
-    title: "Energy Clearing Ritual",
-    content: "Use sage, palo santo, or sound bowls to clear your energetic field. Visualize releasing what no longer serves your highest good.",
-    element: "Fire",
-    practice: "As needed"
-  },
-  {
-    id: 4,
-    title: "Water Ceremony",
-    content: "Create sacred bath rituals with sea salt, rose petals, and essential oils. Let the water wash away old patterns and limiting beliefs.",
-    element: "Water",
-    practice: "Monthly"
-  },
-  {
-    id: 5,
-    title: "Ancestral Healing",
-    content: "Honor your lineage while breaking generational patterns. Light candles for your ancestors and consciously choose to heal family wounds.",
-    element: "Spirit",
-    practice: "Seasonally"
-  }
-];
-
-export const mockVeganRecipes = [
-  {
-    id: 1,
-    name: "Aphrodite's Fire Bowl",
-    category: "Dinner",
-    ingredients: ["Roasted beets", "Pomegranate seeds", "Figs", "Walnuts", "Tahini dressing", "Fresh mint"],
-    instructions: "Layer roasted beets with pomegranate and figs. Top with walnuts and drizzle with tahini.",
-    moon_phase: "Full Moon",
-    benefits: "Boosts circulation and supports reproductive health with iron-rich beets"
-  },
-  {
-    id: 2,
-    name: "Golden Goddess Latte",
-    category: "Drinks",
-    ingredients: ["Coconut milk", "Turmeric", "Ginger", "Maca powder", "Cinnamon", "Maple syrup"],
-    instructions: "Blend all ingredients and heat gently. Maca supports hormonal balance and energy.",
-    moon_phase: "New Moon",
-    benefits: "Hormonal support and libido enhancement with adaptogenic maca"
-  },
-  {
-    id: 3,
-    name: "Crimson Power Smoothie",
-    category: "Breakfast",
-    ingredients: ["Dragon fruit", "Raspberries", "Cherry juice", "Cacao powder", "Chia seeds"],
-    instructions: "Blend until creamy. The deep red color celebrates your life force energy.",
-    moon_phase: "Menstrual",
-    benefits: "Iron-rich fruits support menstrual health and energy"
-  },
-  {
-    id: 4,
-    name: "Empress Energy Bites",
-    category: "Snacks",
-    ingredients: ["Dates", "Raw cacao", "Rose petals", "Pistachios", "Coconut oil"],
-    instructions: "Process dates and cacao, roll with rose petals and pistachios.",
-    moon_phase: "Waxing Moon",
-    benefits: "Natural energy boost with heart-opening rose and mood-lifting cacao"
-  }
-];
 
 export const mockUserProfile = {
   id: "user123",
-  username: "goddess_luna",
-  email: "luna@example.com",
+  username: "EmpressNicole",
+  email: "empressnecole@reclaimroot.com",
   avatar: "https://images.unsplash.com/photo-1503957572538-b54b4d85388b",
-  bio: "Sacred feminine wellness enthusiast 🌙 Honoring my cycles and embracing my divine power ✨",
+  bio: "Sacred feminine wellness creator and divine feminine embodiment coach 🌙 Helping women reclaim their ancestral wisdom and embrace their cyclical nature ✨ Founder of ReclaimRoot",
   birthDate: "1990-03-15",
   birthTime: "14:30",
   birthPlace: "New York, NY",
+  isAdmin: true,
   preferences: {
     theme: "light",
     notifications: true,
-    cycleReminders: true
+    cycleReminders: true,
+    profilePrivacy: {
+      showBirthDate: "private", // private, community, public
+      showPeriodInfo: "private",
+      showLocation: "public"
+    }
   },
   cycleData: {
     lastPeriod: "2025-01-10",
     cycleLength: 28,
+    periodLength: 5,
     currentDay: 5
   },
   subscription: {
     status: "active",
-    tier: "premium"
+    tier: "founder"
   }
 };
 
 export const mockForumTopics = [
   {
     id: 1,
+    title: "Welcome Sacred Sisters - Community Guidelines & Introductions",
+    category: "Community",
+    author: "EmpressNicole",
+    replies: 156,
+    lastActivity: "2 hours ago",
+    isPinned: true,
+    isFounderPost: true,
+    content: "Welcome to our sacred space, beautiful souls! This is where we honor the divine feminine within us all and support each other's journey of reclaiming our ancestral wisdom. Please introduce yourself and share what brought you to ReclaimRoot..."
+  },
+  {
+    id: 2,
+    title: "Therapy Corner - Healing Modalities & Sacred Medicine Discussion",
+    category: "Healing",
+    author: "EmpressNicole", 
+    replies: 89,
+    lastActivity: "4 hours ago",
+    isPinned: true,
+    isFounderPost: true,
+    content: "This sacred corner is dedicated to discussing all forms of healing - from traditional therapy to alternative medicine, energy work to plant medicine. Share your experiences, ask questions, and support each other's healing journeys..."
+  },
+  {
+    id: 3,
     title: "Moon Cycle Syncing - Share Your Experience",
     category: "Menstrual Health",
     author: "lunar_goddess",
     replies: 23,
-    lastActivity: "2 hours ago",
-    isPinned: true
+    lastActivity: "6 hours ago",
+    isPinned: false
   },
   {
-    id: 2,
+    id: 4,
     title: "Favorite Crystals for Self-Love Work",
     category: "Crystal Healing",
     author: "crystal_queen",
     replies: 15,
-    lastActivity: "4 hours ago",
+    lastActivity: "8 hours ago",
     isPinned: false
   },
   {
-    id: 3,
-    title: "Yoni Steaming Results & Tips",
+    id: 5,
+    title: "Yoni Steaming Results & Sacred Sexuality Tips",
     category: "Sacred Sexuality",
-    author: "sacred_sister",
+    author: "divine_goddess",
     replies: 31,
     lastActivity: "1 day ago",
     isPinned: false
   }
 ];
 
-export const mockCommunityPosts = [
-  {
-    id: 1,
-    user: {
-      username: "moon_child",
-      avatar: "https://images.unsplash.com/photo-1612659513025-fe37f67574d6"
-    },
-    content: "Just completed my first full moon manifestation ritual! The energy was incredible. Feeling so aligned with my divine feminine power 🌕✨",
-    images: ["https://images.unsplash.com/photo-1600429991827-5224817554f8"],
-    likes: 47,
-    comments: 8,
-    timestamp: "3 hours ago"
-  },
-  {
-    id: 2,
-    user: {
-      username: "sacred_waters",
-      avatar: "https://images.unsplash.com/photo-1597206380158-1e9410c098e3"
-    },
-    content: "Today's rose quartz meditation was exactly what my heart needed. Self-love is a daily practice, sisters 💎💕",
-    images: [],
-    likes: 29,
-    comments: 5,
-    timestamp: "6 hours ago"
-  }
-];
+export const mockElementalImages = {
+  water: "https://images.unsplash.com/photo-1544551763-46a013bb70d5",
+  air: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4", 
+  fire: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b",
+  earth: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e"
+};
 
 export const getCurrentMoonPhase = () => {
   const today = new Date().toISOString().split('T')[0];
@@ -327,15 +253,13 @@ export const getCurrentMoonPhase = () => {
 };
 
 export const getTodaysCrystal = (userId = null) => {
-  // In real app, this would be personalized based on user's birth chart/preferences
   const today = new Date().getDay();
   return mockCrystals[today % mockCrystals.length];
 };
 
 export const getTodaysTarot = (userId = null) => {
-  // In real app, this would be personalized based on user's birth chart
   const today = new Date().getDay();
   return mockTarotCards[today % mockTarotCards.length];
 };
 
-export const getWaterIntakeGoal = () => 2500; // ml per day
+export const getWaterIntakeGoal = () => 2500;
