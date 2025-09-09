@@ -4,8 +4,8 @@ from motor.motor_asyncio import AsyncIOMotorDatabase
 from typing import List
 from datetime import datetime
 
-from ..models import User, UserResponse, CommunityRequest
-from ..auth import get_current_user, security
+from models import User, UserResponse, CommunityRequest
+from auth import get_current_user, security
 
 router = APIRouter(prefix="/community", tags=["community"])
 
