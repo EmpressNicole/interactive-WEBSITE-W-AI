@@ -10,12 +10,12 @@ const DailyGuidance = () => {
   return (
     <div className="space-y-6">
       {/* Daily Quote */}
-      <Card className="bg-gradient-to-br from-amber-50 to-orange-50 border-amber-200">
+      <Card className="bg-gradient-to-br from-gold-500/20 via-amber-400/20 to-orange-500/20 backdrop-blur-sm border-gold-300/50 shadow-2xl">
         <CardContent className="pt-6">
           <div className="flex items-start gap-4">
-            <Quote className="h-8 w-8 text-amber-600 flex-shrink-0 mt-1" />
+            <Quote className="h-10 w-10 text-gold-300 flex-shrink-0 mt-1" />
             <div>
-              <p className="text-amber-800 font-medium italic text-lg leading-relaxed">
+              <p className="text-gold-100 font-medium italic text-xl leading-relaxed">
                 "{guidance.quote}"
               </p>
             </div>
@@ -26,73 +26,73 @@ const DailyGuidance = () => {
       {/* Daily Recommendations Grid */}
       <div className="grid md:grid-cols-2 gap-6">
         {/* Tea of the Day */}
-        <Card className="hover:shadow-md transition-shadow">
+        <Card className="bg-gradient-to-br from-green-600/80 via-emerald-500/80 to-teal-600/80 backdrop-blur-sm border-gold-300/30 text-white hover:shadow-2xl transition-all duration-300 hover:scale-105">
           <CardHeader>
             <div className="flex items-center gap-2">
-              <Leaf className="h-5 w-5 text-green-600" />
-              <CardTitle className="text-green-800">Tea of the Day</CardTitle>
+              <Leaf className="h-5 w-5 text-gold-300" />
+              <CardTitle className="text-gold-200">Sacred Tea</CardTitle>
             </div>
           </CardHeader>
           <CardContent className="space-y-3">
-            <h3 className="font-semibold text-lg text-green-700">{guidance.tea.name}</h3>
-            <p className="text-gray-600">{guidance.tea.benefits}</p>
-            <div className="bg-green-50 p-3 rounded-lg border border-green-100">
-              <p className="text-sm text-green-700 font-medium">Preparation:</p>
-              <p className="text-sm text-green-600">{guidance.tea.preparation}</p>
+            <h3 className="font-semibold text-xl text-gold-100">{guidance.tea.name}</h3>
+            <p className="text-green-100">{guidance.tea.benefits}</p>
+            <div className="bg-gradient-to-r from-green-800/50 to-teal-800/50 p-3 rounded-lg border border-gold-300/20">
+              <p className="text-sm text-gold-200 font-medium">Sacred Preparation:</p>
+              <p className="text-sm text-green-100">{guidance.tea.preparation}</p>
             </div>
           </CardContent>
         </Card>
 
         {/* Crystal of the Day */}
-        <Card className="hover:shadow-md transition-shadow">
+        <Card className="bg-gradient-to-br from-purple-600/80 via-pink-600/80 to-red-600/80 backdrop-blur-sm border-gold-300/30 text-white hover:shadow-2xl transition-all duration-300 hover:scale-105">
           <CardHeader>
             <div className="flex items-center gap-2">
-              <Gem className="h-5 w-5 text-purple-600" />
-              <CardTitle className="text-purple-800">Crystal Energy</CardTitle>
+              <Gem className="h-5 w-5 text-gold-300" />
+              <CardTitle className="text-gold-200">Crystal Energy</CardTitle>
             </div>
           </CardHeader>
           <CardContent className="space-y-3">
-            <h3 className="font-semibold text-lg text-purple-700">{guidance.crystal.name}</h3>
-            <p className="text-gray-600">{guidance.crystal.meaning}</p>
-            <div className="bg-purple-50 p-3 rounded-lg border border-purple-100">
-              <p className="text-sm text-purple-700 font-medium">How to use:</p>
-              <p className="text-sm text-purple-600">{guidance.crystal.placement}</p>
+            <h3 className="font-semibold text-xl text-gold-100">{guidance.crystal.name}</h3>
+            <p className="text-purple-100">{guidance.crystal.meaning}</p>
+            <div className="bg-gradient-to-r from-purple-800/50 to-pink-800/50 p-3 rounded-lg border border-gold-300/20">
+              <p className="text-sm text-gold-200 font-medium">Sacred Placement:</p>
+              <p className="text-sm text-purple-100">{guidance.crystal.placement}</p>
             </div>
           </CardContent>
         </Card>
 
         {/* Tarot Card */}
-        <Card className="hover:shadow-md transition-shadow">
+        <Card className="bg-gradient-to-br from-indigo-600/80 via-purple-600/80 to-pink-600/80 backdrop-blur-sm border-gold-300/30 text-white hover:shadow-2xl transition-all duration-300 hover:scale-105">
           <CardHeader>
             <div className="flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-indigo-600" />
-              <CardTitle className="text-indigo-800">Tarot Wisdom</CardTitle>
+              <Sparkles className="h-5 w-5 text-gold-300" />
+              <CardTitle className="text-gold-200">Tarot Wisdom</CardTitle>
             </div>
           </CardHeader>
           <CardContent className="space-y-3">
-            <h3 className="font-semibold text-lg text-indigo-700">{guidance.tarot.card}</h3>
-            <p className="text-gray-600">{guidance.tarot.meaning}</p>
-            <div className="bg-indigo-50 p-3 rounded-lg border border-indigo-100">
-              <p className="text-sm text-indigo-700 font-medium">Today's guidance:</p>
-              <p className="text-sm text-indigo-600">{guidance.tarot.guidance}</p>
+            <h3 className="font-semibold text-xl text-gold-100">{guidance.tarot.card}</h3>
+            <p className="text-indigo-100">{guidance.tarot.meaning}</p>
+            <div className="bg-gradient-to-r from-indigo-800/50 to-purple-800/50 p-3 rounded-lg border border-gold-300/20">
+              <p className="text-sm text-gold-200 font-medium">Divine Guidance:</p>
+              <p className="text-sm text-indigo-100">{guidance.tarot.guidance}</p>
             </div>
           </CardContent>
         </Card>
 
         {/* Fruit of the Day */}
-        <Card className="hover:shadow-md transition-shadow">
+        <Card className="bg-gradient-to-br from-red-600/80 via-pink-600/80 to-rose-600/80 backdrop-blur-sm border-gold-300/30 text-white hover:shadow-2xl transition-all duration-300 hover:scale-105">
           <CardHeader>
             <div className="flex items-center gap-2">
-              <Apple className="h-5 w-5 text-red-600" />
-              <CardTitle className="text-red-800">Nourishing Fruit</CardTitle>
+              <Apple className="h-5 w-5 text-gold-300" />
+              <CardTitle className="text-gold-200">Sacred Fruit</CardTitle>
             </div>
           </CardHeader>
           <CardContent className="space-y-3">
-            <h3 className="font-semibold text-lg text-red-700">{guidance.fruit.name}</h3>
-            <p className="text-gray-600">{guidance.fruit.benefits}</p>
-            <div className="bg-red-50 p-3 rounded-lg border border-red-100">
-              <p className="text-sm text-red-700 font-medium">Seasonal note:</p>
-              <p className="text-sm text-red-600">{guidance.fruit.season}</p>
+            <h3 className="font-semibold text-xl text-gold-100">{guidance.fruit.name}</h3>
+            <p className="text-red-100">{guidance.fruit.benefits}</p>
+            <div className="bg-gradient-to-r from-red-800/50 to-pink-800/50 p-3 rounded-lg border border-gold-300/20">
+              <p className="text-sm text-gold-200 font-medium">Divine Season:</p>
+              <p className="text-sm text-red-100">{guidance.fruit.season}</p>
             </div>
           </CardContent>
         </Card>

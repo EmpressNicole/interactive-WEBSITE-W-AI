@@ -33,33 +33,113 @@ export const mockDailyGuidance = {
   quote: "You are a divine feminine being, connected to the cycles of nature and the wisdom of the moon."
 };
 
-export const mockVeganRecipes = [
+export const mockSexualHealthTips = [
   {
     id: 1,
-    name: "Moon Goddess Smoothie Bowl",
-    category: "Breakfast",
-    ingredients: ["1 frozen banana", "1/2 cup blueberries", "1/4 cup coconut milk", "1 tbsp chia seeds", "Fresh berries for topping"],
-    instructions: "Blend frozen ingredients until thick. Top with fresh berries and chia seeds.",
-    moon_phase: "Full Moon",
-    benefits: "High in antioxidants and fertility-supporting nutrients"
+    title: "Yoni Steaming Benefits",
+    content: "Ancient practice that supports vaginal health through gentle herbal steam therapy. Use calendula, rose petals, and chamomile.",
+    phase: "All phases",
+    category: "Vaginal Health"
   },
   {
     id: 2,
-    name: "Womb Warming Golden Milk",
-    category: "Drinks",
-    ingredients: ["1 cup oat milk", "1/2 tsp turmeric", "1/4 tsp ginger", "Pinch of black pepper", "1 tsp maple syrup"],
-    instructions: "Heat milk with spices, stir well and sweeten to taste.",
-    moon_phase: "New Moon",
-    benefits: "Anti-inflammatory, warming, and comforting"
+    title: "Sacred Self-Touch",
+    content: "Regular self-massage with coconut oil can increase body awareness and improve circulation to intimate areas.",
+    phase: "Ovulatory",
+    category: "Self-Care"
   },
   {
     id: 3,
-    name: "Fertility Goddess Salad",
-    category: "Lunch",
-    ingredients: ["Mixed greens", "Avocado", "Pumpkin seeds", "Pomegranate seeds", "Tahini dressing"],
-    instructions: "Combine all ingredients and drizzle with tahini dressing.",
+    title: "Pelvic Floor Power",
+    content: "Daily kegel exercises strengthen your pelvic floor, enhancing sensation and preventing incontinence.",
+    phase: "All phases",
+    category: "Physical Health"
+  },
+  {
+    id: 4,
+    title: "Libido & Moon Cycles",
+    content: "Your desire naturally peaks during ovulation. Honor these rhythms instead of forcing constant availability.",
+    phase: "Ovulatory",
+    category: "Sexual Wellness"
+  },
+  {
+    id: 5,
+    title: "Boundary Setting",
+    content: "Your 'no' is sacred. Practice saying it without explanation or apology - your body, your choice, always.",
+    phase: "All phases",
+    category: "Empowerment"
+  }
+];
+
+export const mockEmpowermentTips = [
+  {
+    id: 1,
+    title: "Reclaim Your Pleasure",
+    content: "Your pleasure matters. Explore what feels good without shame. You deserve to experience joy in your body.",
+    category: "Body Autonomy"
+  },
+  {
+    id: 2,
+    title: "Cycle Syncing Power",
+    content: "Plan important meetings during ovulation when you're most confident. Use menstrual time for introspection and planning.",
+    category: "Professional Life"
+  },
+  {
+    id: 3,
+    title: "Voice Your Needs",
+    content: "Practice asking for what you want in all areas of life. Your desires and boundaries are valid and important.",
+    category: "Communication"
+  },
+  {
+    id: 4,
+    title: "Sacred Sensuality",
+    content: "Sensuality isn't just about sex - it's about fully experiencing life through your body. Dance, eat mindfully, feel textures.",
+    category: "Mindful Living"
+  },
+  {
+    id: 5,
+    title: "Financial Goddess",
+    content: "Take control of your finances. Money is energy - learn to receive it, save it, and invest in your dreams fearlessly.",
+    category: "Financial Power"
+  }
+];
+
+export const mockVeganRecipes = [
+  {
+    id: 1,
+    name: "Aphrodite's Fire Bowl",
+    category: "Dinner",
+    ingredients: ["Roasted beets", "Pomegranate seeds", "Figs", "Walnuts", "Tahini dressing", "Fresh mint"],
+    instructions: "Layer roasted beets with pomegranate and figs. Top with walnuts and drizzle with tahini.",
+    moon_phase: "Full Moon",
+    benefits: "Boosts circulation and supports reproductive health with iron-rich beets"
+  },
+  {
+    id: 2,
+    name: "Golden Goddess Latte",
+    category: "Drinks",
+    ingredients: ["Coconut milk", "Turmeric", "Ginger", "Maca powder", "Cinnamon", "Maple syrup"],
+    instructions: "Blend all ingredients and heat gently. Maca supports hormonal balance and energy.",
+    moon_phase: "New Moon",
+    benefits: "Hormonal support and libido enhancement with adaptogenic maca"
+  },
+  {
+    id: 3,
+    name: "Crimson Power Smoothie",
+    category: "Breakfast",
+    ingredients: ["Dragon fruit", "Raspberries", "Cherry juice", "Cacao powder", "Chia seeds"],
+    instructions: "Blend until creamy. The deep red color celebrates your life force energy.",
+    moon_phase: "Menstrual",
+    benefits: "Iron-rich fruits support menstrual health and energy"
+  },
+  {
+    id: 4,
+    name: "Empress Energy Bites",
+    category: "Snacks",
+    ingredients: ["Dates", "Raw cacao", "Rose petals", "Pistachios", "Coconut oil"],
+    instructions: "Process dates and cacao, roll with rose petals and pistachios.",
     moon_phase: "Waxing Moon",
-    benefits: "Rich in healthy fats and fertility-supporting nutrients"
+    benefits: "Natural energy boost with heart-opening rose and mood-lifting cacao"
   }
 ];
 
