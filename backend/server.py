@@ -12,9 +12,9 @@ import uuid
 from datetime import datetime
 
 # Import route modules
-from .routes.auth import router as auth_router
-from .routes.social import router as social_router  
-from .routes.community import router as community_router
+from routes.auth import router as auth_router
+from routes.social import router as social_router  
+from routes.community import router as community_router
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
