@@ -30,8 +30,8 @@ const DynamicHomepage = ({ theme = 'light' }) => {
     }
   };
 
-  const DetailedGuidanceModal = ({ member, onClose }) => {
-    if (!member) return null;
+  const DetailedPhaseModal = ({ lifePhase, onClose }) => {
+    if (!lifePhase) return null;
 
     return (
       <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
