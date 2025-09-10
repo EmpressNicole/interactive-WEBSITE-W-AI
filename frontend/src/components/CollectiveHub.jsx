@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Badge } from './ui/badge';
 import { Button } from './ui/button';
-import { Crown, Heart, Sparkles, Moon, Star, Droplets, Coffee, Gem, Eye } from 'lucide-react';
-import { mockCommunityMembers, mockDailyGuidance } from '../mockData';
+import { Crown, Heart, Sparkles, Moon, Star, Droplets, Coffee, Gem, Eye, Flower, Sunrise, Sunset } from 'lucide-react';
+import { mockLifePhases, mockDiverseWomen, mockDailyGuidance } from '../mockData';
 
 const CollectiveHub = ({ theme = 'light' }) => {
   const [selectedView, setSelectedView] = useState('all');
