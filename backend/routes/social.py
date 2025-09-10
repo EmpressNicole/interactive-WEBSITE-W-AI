@@ -29,6 +29,11 @@ async def get_feed(
     db: AsyncIOMotorDatabase = Depends(get_db)
 ):
     """Get user feed with posts from community members."""
+    # Handle None database dependency
+    if db is None:
+        from server import db as fallback_db
+        db = fallback_db
+        
     current_user = await get_current_user(credentials, db)
     
     # Get posts from user and their community members
