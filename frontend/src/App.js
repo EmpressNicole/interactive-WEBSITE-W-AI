@@ -12,13 +12,16 @@ import {
 import MoonCycleTracker from "./components/MoonCycleTracker";
 import PersonalizedGuidance from "./components/PersonalizedGuidance";
 import WaterTracker from "./components/WaterTracker";
-import SexualWellness from "./components/SexualWellness";
-import ProfilePage from "./components/ProfilePage";
-import ForumPage from "./components/ForumPage";
-import CommunityWall from "./components/CommunityWall";
 import BlogSystem from "./components/BlogSystem";
 import SubscriptionPage from "./components/SubscriptionPage";
 import ComprehensiveHealing from "./components/ComprehensiveHealing";
+import PersonalizedGuidance from "./components/PersonalizedGuidance";
+import WaterTracker from "./components/WaterTracker";
+import MoonCycleTracker from "./components/MoonCycleTracker";
+import CommunityWall from "./components/CommunityWall";
+import CommunityMembers from "./components/CommunityMembers";
+import ForumPage from "./components/ForumPage";
+import ProfilePage from "./components/ProfilePage";
 import { mockVeganRecipes, getCurrentMoonPhase, mockUserProfile } from "./mockData";
 
 const HomePage = () => {
