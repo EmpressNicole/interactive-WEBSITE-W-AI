@@ -188,7 +188,7 @@ const CommunityMembers = ({ theme = 'light' }) => {
         );
       case 'accepted':
         return (
-          <Button size="sm" className="bg-purple-500 hover:bg-purple-600 text-white">
+          <Button size="sm" className="bg-purple-500 hover:bg-purple-600 text-white animate-pulse">
             <Heart className="h-4 w-4 mr-2" />
             Welcome to Community!
           </Button>
