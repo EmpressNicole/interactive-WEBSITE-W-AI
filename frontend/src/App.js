@@ -16,7 +16,7 @@ import SexualWellness from "./components/SexualWellness";
 import ProfilePage from "./components/ProfilePage";
 import ForumPage from "./components/ForumPage";
 import CommunityWall from "./components/CommunityWall";
-import BlogArticles from "./components/BlogArticles";
+import BlogSystem from "./components/BlogSystem";
 import ElementalHealing from "./components/ElementalHealingForums";
 import { mockVeganRecipes, getCurrentMoonPhase, mockUserProfile } from "./mockData";
 
