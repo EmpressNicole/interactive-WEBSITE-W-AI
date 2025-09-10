@@ -182,7 +182,7 @@ const HomePage = () => {
           </TabsContent>
 
           {/* Healing Tab - Comprehensive Healing Arts */}
-          <TabsContent value="elemental">
+          <TabsContent value="healing">
             <ComprehensiveHealing theme={theme} />
           </TabsContent>
 
