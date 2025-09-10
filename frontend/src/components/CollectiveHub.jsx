@@ -202,8 +202,8 @@ const DynamicHomepage = ({ theme = 'light' }) => {
                     </div>
                   </div>
                   <div className="mt-4 text-center">
-                    <h5 className="text-gold-600 font-bold text-xl">{member.dailyGuidance.tarot.name}</h5>
-                    <p className="text-gold-500 text-sm italic mt-2">{member.dailyGuidance.tarot.wombMessage}</p>
+                    <h5 className="text-gold-600 font-bold text-xl">{lifePhase.dailyGuidance.tarot.name}</h5>
+                    <p className="text-gold-500 text-sm italic mt-2">{lifePhase.dailyGuidance.tarot.wombMessage}</p>
                   </div>
                 </div>
 
