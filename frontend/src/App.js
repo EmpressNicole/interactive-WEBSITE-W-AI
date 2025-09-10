@@ -66,7 +66,7 @@ const HomePage = () => {
                   ? 'bg-gradient-to-r from-amber-600 via-gold-600 to-amber-700 bg-clip-text text-transparent' 
                   : 'bg-gradient-to-r from-gold-300 via-pink-300 to-red-300 bg-clip-text text-transparent'
                 }`}>
-                  ReclaimRoot
+                  Sacred Circle Collective Hub
                 </h1>
                 <p className={`text-sm ${theme === 'light' ? 'text-gray-600' : 'text-pink-200'}`}>
                   By EmpressNicole • Sacred Feminine Wisdom • $10/month
