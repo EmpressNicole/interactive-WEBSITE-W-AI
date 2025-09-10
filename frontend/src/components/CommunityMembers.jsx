@@ -317,7 +317,7 @@ const CommunityMembers = ({ theme = 'light' }) => {
 
               {/* Connection Button */}
               <div className="pt-2">
-                <ConnectionButton member={member} />
+                <CommunityButton member={member} />
               </div>
 
               {/* Join Date */}
