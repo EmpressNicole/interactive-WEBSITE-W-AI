@@ -162,9 +162,9 @@ const HomePage = () => {
             </TabsTrigger>
           </TabsList>
 
-          {/* Today Tab - Collective Hub */}
+          {/* Today Tab - Dynamic Homepage with All Life Phases */}
           <TabsContent value="today" className="space-y-8">
-            <CollectiveHub theme={theme} />
+            <DynamicHomepage theme={theme} />
           </TabsContent>
 
           {/* Moon Cycle Tracking Tab (Combined) */}
