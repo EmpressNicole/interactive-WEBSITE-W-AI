@@ -66,6 +66,11 @@ async def register(user_data: UserCreate, db: AsyncIOMotorDatabase = Depends(get
 @router.post("/login", response_model=Token)
 async def login(login_data: LoginRequest, db: AsyncIOMotorDatabase = Depends(get_db)):
     """Login user and return JWT token."""
+    # Handle None database dependency
+    if db is None:
+        from server import db as fallback_db
+        db = fallback_db
+        
     user = await authenticate_user(db, login_data.email, login_data.password)
     if not user:
         raise HTTPException(
