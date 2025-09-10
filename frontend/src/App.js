@@ -168,36 +168,114 @@ const HomePage = () => {
             </TabsTrigger>
           </TabsList>
 
-          {/* Today Tab - Personalized Dashboard */}
+          {/* Today Tab - Collective Hub with Personal Guidance */}
           <TabsContent value="today" className="space-y-8">
-            {/* Hero Section with Diverse Goddess Image */}
+            {/* Hero Section - Diverse Women Collective */}
             <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-              <div 
-                className="absolute inset-0 bg-cover bg-center"
-                style={{
-                  backgroundImage: `url('https://images.unsplash.com/photo-1503957572538-b54b4d85388b')`,
-                }}
-              ></div>
-              <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-transparent"></div>
+              <div className="absolute inset-0 grid grid-cols-3 gap-1 opacity-60">
+                {[
+                  'https://images.unsplash.com/photo-1503957572538-b54b4d85388b',
+                  'https://images.unsplash.com/photo-1612659513025-fe37f67574d6', 
+                  'https://images.unsplash.com/photo-1597206380158-1e9410c098e3',
+                  'https://images.unsplash.com/photo-1588527962980-72746d95973e',
+                  'https://images.unsplash.com/photo-1594736797933-d0c6ba2fb4f9',
+                  'https://images.unsplash.com/photo-1634052117820-f031394e823d'
+                ].map((img, index) => (
+                  <div key={index} className="relative">
+                    <img 
+                      src={img} 
+                      alt="Divine Feminine"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/80"></div>
               <div className="relative text-center space-y-6 py-20 px-8">
                 <h2 className="text-6xl font-bold text-white drop-shadow-lg">
-                  Welcome Back, Sacred Sister
+                  Sacred Collective Hub
                 </h2>
-                <p className="text-xl text-white/90 max-w-3xl mx-auto leading-relaxed drop-shadow-lg">
-                  Your personalized guidance awaits, aligned with your cycle day {userCycleData.day} and birth chart. 
-                  Based on your DOB and last period date, here's your sacred wisdom for today.
+                <p className="text-xl text-white/90 max-w-4xl mx-auto leading-relaxed drop-shadow-lg">
+                  Every phase of our feminine journey is sacred. From first moon to wise woman, 
+                  we honor all expressions of divine femininity. Your personalized guidance awaits below.
                 </p>
-                <Badge className="bg-gradient-to-r from-gold-500 to-amber-500 text-white px-6 py-2 text-lg">
-                  Cycle Day {userCycleData.day} - {userCycleData.phase} Phase
+                <Badge className="bg-gradient-to-r from-gold-500 to-amber-500 text-white text-lg px-6 py-2">
+                  🌙 All Phases Sacred, All Women Honored 🌙
                 </Badge>
               </div>
             </div>
-            
-            <div className="grid lg:grid-cols-3 gap-8">
-              <div className="lg:col-span-2">
-                <PersonalizedGuidance theme={theme} userCycleData={userCycleData} />
+
+            <div className="grid lg:grid-cols-4 gap-8">
+              {/* Your Personal Daily Guidance - Based on DOB 5.3.83 */}
+              <div className="lg:col-span-3">
+                <Card className={`${theme === 'light' 
+                  ? 'bg-gradient-to-br from-gold-50 to-amber-50 border-gold-300 shadow-2xl' 
+                  : 'bg-gradient-to-br from-purple-800/80 to-pink-800/80 text-white border-gold-300/30'
+                } mb-8`}>
+                  <CardHeader className="text-center">
+                    <div className="flex items-center justify-center gap-3 mb-2">
+                      <Crown className="h-6 w-6 text-gold-500" />
+                      <CardTitle className={`text-2xl ${theme === 'light' ? 'text-gray-800' : 'text-gold-200'}`}>
+                        Your Sacred Guidance Today
+                      </CardTitle>
+                      <Crown className="h-6 w-6 text-gold-500" />
+                    </div>
+                    <Badge className="bg-gradient-to-r from-red-500 to-rose-600 text-white">
+                      Cycle Day {userCycleData.day} - {userCycleData.phase} Phase
+                    </Badge>
+                    <p className={`text-sm mt-2 ${theme === 'light' ? 'text-gray-600' : 'text-pink-200'}`}>
+                      Aligned with your DOB (5.3.83) and last period date
+                    </p>
+                  </CardHeader>
+                  <CardContent>
+                    <PersonalizedGuidance theme={theme} userCycleData={userCycleData} />
+                  </CardContent>
+                </Card>
+
+                {/* Inspiring Quotes from Diverse Women */}
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {[
+                    {
+                      image: "https://images.unsplash.com/photo-1503957572538-b54b4d85388b",
+                      quote: "My cycle connects me to my ancestors' wisdom",
+                      ethnicity: "Black"
+                    },
+                    {
+                      image: "https://images.unsplash.com/photo-1612659513025-fe37f67574d6",
+                      quote: "Perimenopause is teaching me new depths of power",
+                      ethnicity: "Afro-Caribbean"
+                    },
+                    {
+                      image: "https://images.unsplash.com/photo-1597206380158-1e9410c098e3",
+                      quote: "In menopause, I've found my truest self",
+                      ethnicity: "Indigenous"
+                    }
+                  ].map((woman, index) => (
+                    <Card key={index} className={`${theme === 'light' 
+                      ? 'bg-gradient-to-br from-purple-50 to-pink-50 border-purple-200' 
+                      : 'bg-gradient-to-br from-purple-800/40 to-pink-800/40 border-gold-300/20'
+                    } relative overflow-hidden`}>
+                      <CardContent className="p-4 text-center">
+                        <img 
+                          src={woman.image} 
+                          alt="Sacred Sister"
+                          className="w-16 h-16 rounded-full mx-auto mb-3 border-2 border-gold-400"
+                        />
+                        <p className={`text-sm italic ${theme === 'light' ? 'text-gray-700' : 'text-pink-200'}`}>
+                          "{woman.quote}"
+                        </p>
+                        <Badge className="mt-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs">
+                          {woman.ethnicity}
+                        </Badge>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
               </div>
+
+              {/* Sidebar */}
               <div className="space-y-6">
+                {/* Water Tracker */}
                 <WaterTracker theme={theme} />
                 
                 {/* Add to Community Button */}
