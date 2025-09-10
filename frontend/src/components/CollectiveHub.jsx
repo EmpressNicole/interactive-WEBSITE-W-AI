@@ -273,21 +273,22 @@ const DynamicHomepage = ({ theme = 'light' }) => {
         </div>
       </div>
 
-      {/* Filter Options */}
+      {/* Phase Filter Options */}
       <div className="flex flex-wrap gap-2 justify-center">
-        {['all', 'Menstrual', 'Follicular', 'Ovulatory', 'Luteal'].map((phase) => (
+        {['all', 'Beginning', 'Cycling', 'Transitioning', 'Wisdom'].map((phase) => (
           <Button
             key={phase}
-            onClick={() => setSelectedView(phase)}
-            variant={selectedView === phase ? "default" : "ghost"}
-            className={`${selectedView === phase 
+            onClick={() => setSelectedPhase(phase)}
+            variant={selectedPhase === phase ? "default" : "ghost"}
+            className={`flex items-center gap-2 ${selectedPhase === phase 
               ? "bg-gradient-to-r from-gold-500 to-amber-500 text-white"
               : theme === 'light' 
                 ? 'text-amber-600 hover:bg-amber-50' 
                 : 'text-gold-300 hover:bg-gold-500/20'
             }`}
           >
-            {phase === 'all' ? 'All Sisters' : phase}
+            {phase !== 'all' && getPhaseIcon(phase)}
+            {phase === 'all' ? 'All Phases' : phase}
           </Button>
         ))}
       </div>
