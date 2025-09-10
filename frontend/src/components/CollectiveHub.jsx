@@ -409,4 +409,4 @@ const DynamicHomepage = ({ theme = 'light' }) => {
   );
 };
 
-export default CollectiveHub;
+export default DynamicHomepage;
