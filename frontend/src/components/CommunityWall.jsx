@@ -34,16 +34,6 @@ const CommunityWall = ({ theme = 'light' }) => {
     ));
   };
 
-  const handleImageSelect = () => {
-    // Simulate image selection
-    const sampleImages = [
-      'https://images.unsplash.com/photo-1600429991827-5224817554f8',
-      'https://images.unsplash.com/photo-1588527962980-72746d95973e',
-      'https://images.unsplash.com/photo-1679395283817-39f56e249ea6'
-    ];
-    setSelectedImage(sampleImages[Math.floor(Math.random() * sampleImages.length)]);
-  };
-
   return (
     <div className="space-y-8">
       {/* Community Hero */}
