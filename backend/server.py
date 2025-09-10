@@ -44,16 +44,23 @@ api_router = APIRouter(prefix="/api")
 async def get_database():
     return db
 
+# Create dependency function for routes
+def create_db_dependency():
+    async def get_db():
+        return db
+    return get_db
+
 # Monkey patch the database dependency into route modules
 import routes.auth
 import routes.social
 import routes.community
 import routes.payments
 
-routes.auth.get_db = get_database
-routes.social.get_db = get_database
-routes.community.get_db = get_database
-routes.payments.get_database = get_database
+# Replace the get_db function in each route module
+routes.auth.get_db = create_db_dependency()
+routes.social.get_db = create_db_dependency()
+routes.community.get_db = create_db_dependency()
+routes.payments.get_database = create_db_dependency()
 
 # Define Models (keeping original for backward compatibility)
 class StatusCheck(BaseModel):
