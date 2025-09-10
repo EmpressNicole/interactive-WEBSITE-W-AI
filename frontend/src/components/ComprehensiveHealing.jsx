@@ -254,7 +254,7 @@ const ComprehensiveHealing = ({ theme = 'light' }) => {
     {
       id: 'body-based',
       name: 'Manipulative & Body-Based Practices',
-      icon: <Hands className="h-6 w-6" />,
+      icon: <HandHeart className="h-6 w-6" />,
       color: 'from-orange-500 to-amber-600',
       description: 'Methods based on manipulation or movement of the body.',
       modalities: [
