@@ -293,16 +293,16 @@ const DynamicHomepage = ({ theme = 'light' }) => {
         ))}
       </div>
 
-      {/* Community Members Grid */}
+      {/* Life Phases Grid */}
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {mockCommunityMembers
-          .filter(member => selectedView === 'all' || member.phase === selectedView)
-          .map((member) => (
-            <Card key={member.id} className={`${theme === 'light' 
+        {mockLifePhases
+          .filter(phase => selectedPhase === 'all' || phase.phase === selectedPhase)
+          .map((lifePhase) => (
+            <Card key={lifePhase.id} className={`${theme === 'light' 
               ? 'bg-white border-gray-200 shadow-xl hover:shadow-2xl' 
               : 'bg-gradient-to-br from-purple-800/60 to-pink-800/60 text-white border-gold-300/20 hover:shadow-xl'
             } transition-all duration-300 hover:scale-105 cursor-pointer relative overflow-hidden`}
-            onClick={() => setSelectedMember(member)}>
+            onClick={() => setSelectedLifePhase(lifePhase)}>
               
               {/* Background pattern */}
               <div 
@@ -313,71 +313,51 @@ const DynamicHomepage = ({ theme = 'light' }) => {
               />
 
               <CardHeader className="relative text-center pb-3">
-                <div className="flex items-center justify-center gap-3 mb-3">
-                  <img 
-                    src={member.avatar} 
-                    alt={member.username}
-                    className="w-16 h-16 rounded-full border-3 border-gold-400 shadow-lg"
-                  />
-                  {member.isFounder && (
-                    <Crown className="h-6 w-6 text-gold-500" />
-                  )}
+                <div className="flex items-center justify-center mb-4">
+                  <div className={`bg-gradient-to-r ${lifePhase.color} p-4 rounded-full text-white shadow-lg`}>
+                    {getPhaseIcon(lifePhase.phase)}
+                  </div>
                 </div>
-                <CardTitle className={`${theme === 'light' ? 'text-gray-800' : 'text-gold-200'}`}>
-                  {member.username}
+                <CardTitle className={`text-lg ${theme === 'light' ? 'text-gray-800' : 'text-gold-200'}`}>
+                  {lifePhase.name}
                 </CardTitle>
-                <Badge className={`bg-gradient-to-r ${getPhaseColor(member.phase)} text-white`}>
-                  Day {member.cycleDay} - {member.phase}
+                <Badge className={`bg-gradient-to-r ${lifePhase.color} text-white`}>
+                  {lifePhase.ageRange}
                 </Badge>
+                <p className={`text-sm mt-2 ${theme === 'light' ? 'text-gray-600' : 'text-pink-200'}`}>
+                  {lifePhase.description}
+                </p>
               </CardHeader>
 
               <CardContent className="relative space-y-4">
-                {/* Tea */}
+                {/* Tea Preview */}
                 <div className="flex items-center gap-3 p-3 bg-amber-50 rounded-lg">
-                  <img 
-                    src={member.dailyGuidance.tea.image} 
-                    alt="Sacred Tea"
-                    className="w-12 h-12 rounded-full object-cover border-2 border-amber-300"
-                  />
+                  <Coffee className="h-4 w-4 text-amber-600" />
                   <div className="flex-1">
                     <p className="text-xs font-medium text-amber-800">Sacred Tea</p>
-                    <p className="text-xs text-amber-600 truncate">{member.dailyGuidance.tea.name}</p>
+                    <p className="text-xs text-amber-600 truncate">{lifePhase.dailyGuidance.tea.name}</p>
                   </div>
-                  <Coffee className="h-4 w-4 text-amber-600" />
                 </div>
 
-                {/* Crystal */}
+                {/* Crystal Preview */}
                 <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg">
-                  <img 
-                    src={member.dailyGuidance.crystal.image} 
-                    alt="Sacred Crystal"
-                    className="w-12 h-12 rounded-full object-cover border-2 border-purple-300"
-                  />
+                  <Gem className="h-4 w-4 text-purple-600" />
                   <div className="flex-1">
                     <p className="text-xs font-medium text-purple-800">Sacred Crystal</p>
-                    <p className="text-xs text-purple-600 truncate">{member.dailyGuidance.crystal.name}</p>
+                    <p className="text-xs text-purple-600 truncate">{lifePhase.dailyGuidance.crystal.name}</p>
                   </div>
-                  <Gem className="h-4 w-4 text-purple-600" />
                 </div>
 
-                {/* Tarot */}
+                {/* Tarot Preview */}
                 <div className="flex items-center gap-3 p-3 bg-gradient-to-r from-gold-50 to-amber-50 rounded-lg relative">
-                  <div className="relative">
-                    <img 
-                      src={member.dailyGuidance.tarot.image} 
-                      alt="Sacred Tarot"
-                      className="w-12 h-12 rounded object-cover border-2 border-gold-300"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-br from-gold-300/30 to-transparent rounded"></div>
-                  </div>
+                  <Star className="h-4 w-4 text-gold-600" />
                   <div className="flex-1">
                     <div className="flex items-center gap-1">
                       <p className="text-xs font-medium text-gold-800">Sacred Tarot</p>
                       <Sparkles className="h-3 w-3 text-gold-500" />
                     </div>
-                    <p className="text-xs text-gold-600 truncate">{member.dailyGuidance.tarot.name}</p>
+                    <p className="text-xs text-gold-600 truncate">{lifePhase.dailyGuidance.tarot.name}</p>
                   </div>
-                  <Star className="h-4 w-4 text-gold-600" />
                 </div>
 
                 <div className="text-center pt-2">
@@ -386,7 +366,7 @@ const DynamicHomepage = ({ theme = 'light' }) => {
                     variant="ghost"
                     className="text-xs text-purple-600 hover:bg-purple-50"
                   >
-                    View Full Guidance ✨
+                    Explore This Phase ✨
                   </Button>
                 </div>
               </CardContent>
