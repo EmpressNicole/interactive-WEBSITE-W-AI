@@ -142,7 +142,7 @@ const CommunityMembers = ({ theme = 'light' }) => {
     }
   };
 
-  const handleAddFriend = (memberId) => {
+  const handleAddToCommunity = (memberId) => {
     setConnectionRequests(prev => ({
       ...prev,
       [memberId]: 'pending'
@@ -161,47 +161,47 @@ const CommunityMembers = ({ theme = 'light' }) => {
     }, 2000);
   };
 
-  const getConnectionStatus = (memberId) => {
+  const getCommunityStatus = (memberId) => {
     if (connections[memberId]) return 'connected';
     if (connectionRequests[memberId] === 'pending') return 'pending';
     if (connectionRequests[memberId] === 'accepted') return 'accepted';
     return 'none';
   };
 
-  const ConnectionButton = ({ member }) => {
-    const status = getConnectionStatus(member.id);
+  const CommunityButton = ({ member }) => {
+    const status = getCommunityStatus(member.id);
     
     switch (status) {
       case 'connected':
         return (
           <Button size="sm" className="bg-green-500 hover:bg-green-600 text-white">
             <MessageCircle className="h-4 w-4 mr-2" />
-            Connected
+            In My Community
           </Button>
         );
       case 'pending':
         return (
           <Button size="sm" disabled className="bg-gray-400 text-white">
             <div className="animate-spin h-4 w-4 mr-2 border-2 border-white border-t-transparent rounded-full"></div>
-            Connecting...
+            Adding to Community...
           </Button>
         );
       case 'accepted':
         return (
           <Button size="sm" className="bg-purple-500 hover:bg-purple-600 text-white">
             <Heart className="h-4 w-4 mr-2" />
-            Sister Connected!
+            Welcome to Community!
           </Button>
         );
       default:
         return (
           <Button 
-            onClick={() => handleAddFriend(member.id)}
+            onClick={() => handleAddToCommunity(member.id)}
             size="sm" 
             className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white"
           >
             <UserPlus className="h-4 w-4 mr-2" />
-            Add to Community
+            Add to My Community
           </Button>
         );
     }
