@@ -5,9 +5,9 @@ import { Button } from './ui/button';
 import { Crown, Heart, Sparkles, Moon, Star, Droplets, Coffee, Gem, Eye, Flower, Sunrise, Sunset } from 'lucide-react';
 import { mockLifePhases, mockDiverseWomen, mockDailyGuidance } from '../mockData';
 
-const CollectiveHub = ({ theme = 'light' }) => {
-  const [selectedView, setSelectedView] = useState('all');
-  const [selectedMember, setSelectedMember] = useState(null);
+const DynamicHomepage = ({ theme = 'light' }) => {
+  const [selectedPhase, setSelectedPhase] = useState('all');
+  const [selectedLifePhase, setSelectedLifePhase] = useState(null);
 
   const getPhaseColor = (phase) => {
     switch (phase) {
