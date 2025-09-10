@@ -358,7 +358,7 @@ const HomePage = () => {
       } mt-16`}>
         <div className="max-w-6xl mx-auto px-4 py-8 text-center">
           <p className={`text-lg ${theme === 'light' ? 'text-amber-700' : 'text-gold-200'}`}>
-            🌙 ReclaimRoot - Reclaim Your Ancestral Feminine Wisdom 🌙
+            🌙 Sacred Circle Collective Hub - Reclaim Your Ancestral Feminine Wisdom 🌙
           </p>
           <p className={`text-sm mt-2 ${theme === 'light' ? 'text-gray-600' : 'text-pink-200'}`}>
             Created with love by EmpressNicole • Honor your cycles • Transform your shadows into light
