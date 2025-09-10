@@ -154,70 +154,21 @@ const CommunityWall = ({ theme = 'light' }) => {
                 backgroundImage: `url('https://images.unsplash.com/photo-1597206380158-1e9410c098e3')`,
               }}
             ></div>
-            <CardContent className="pt-6 relative">
-              <div className="flex gap-4">
-                <img 
-                  src="https://images.unsplash.com/photo-1632765854612-9b02b6ec2b15" 
-                  alt="Your avatar" 
-                  className="w-12 h-12 rounded-full border-2 border-gold-400"
-                />
-                <div className="flex-1 space-y-4">
-                  <Textarea
-                    placeholder="Share your sacred journey, wisdom, or ask for support from your sisters..."
-                    value={newPost}
-                    onChange={(e) => setNewPost(e.target.value)}
-                    className={`resize-none ${theme === 'light' 
-                      ? 'border-amber-200 focus:border-amber-400' 
-                      : 'border-gold-300/30 bg-purple-900/50 text-white placeholder-pink-300'
-                    }`}
-                    rows={3}
-                  />
-                  
-                  {/* Selected Image Preview */}
-                  {selectedImage && (
-                    <div className="relative">
-                      <img 
-                        src={selectedImage} 
-                        alt="Selected" 
-                        className="w-full h-48 object-cover rounded-lg"
-                      />
-                      <Button
-                        onClick={() => setSelectedImage(null)}
-                        variant="destructive"
-                        size="sm"
-                        className="absolute top-2 right-2"
-                      >
-                        Remove
-                      </Button>
-                    </div>
-                  )}
-
-                  <div className="flex items-center justify-between">
-                    <div className="flex gap-2">
-                      <Button 
-                        onClick={handleImageSelect}
-                        variant="ghost" 
-                        size="sm"
-                        className={theme === 'light' 
-                          ? 'text-amber-600 hover:bg-amber-50' 
-                          : 'text-gold-300 hover:bg-gold-500/20'
-                        }
-                      >
-                        <Camera className="h-4 w-4 mr-2" />
-                        Add Photo
-                      </Button>
-                    </div>
-                    <Button 
-                      onClick={handlePost}
-                      disabled={!newPost.trim()}
-                      className="bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-600 hover:to-amber-600 text-white"
-                    >
-                      <Send className="h-4 w-4 mr-2" />
-                      Share
-                    </Button>
-                  </div>
-                </div>
-              </div>
+            <CardHeader className="relative">
+              <h3 className={`font-semibold text-lg ${theme === 'light' ? 'text-amber-800' : 'text-gold-200'}`}>
+                Share with the Sacred Circle
+              </h3>
+            </CardHeader>
+            <CardContent className="relative">
+              <EnhancedTextEditor
+                onSubmit={handlePost}
+                placeholder="Share your sacred journey, wisdom, or ask for support from your sisters..."
+                context="community"
+                theme={theme}
+                allowGifs={true}
+                allowEmojis={true}
+                allowLinks={true}
+              />
             </CardContent>
           </Card>
 
