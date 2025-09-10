@@ -188,6 +188,11 @@ async def search_users(
     db: AsyncIOMotorDatabase = Depends(get_db)
 ):
     """Search users by username or email."""
+    # Handle None database dependency
+    if db is None:
+        from server import db as fallback_db
+        db = fallback_db
+        
     current_user = await get_current_user(credentials, db)
     
     users_cursor = db.users.find({
