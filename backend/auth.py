@@ -48,6 +48,10 @@ async def get_user_by_email(db: AsyncIOMotorDatabase, email: str) -> Optional[Us
 
 async def get_user_by_username(db: AsyncIOMotorDatabase, username: str) -> Optional[User]:
     """Get user by username from database."""
+    if db is None:
+        # Fallback to direct import if dependency injection fails
+        from server import db as fallback_db
+        db = fallback_db
     user_data = await db.users.find_one({"username": username})
     if user_data:
         return User(**user_data)
