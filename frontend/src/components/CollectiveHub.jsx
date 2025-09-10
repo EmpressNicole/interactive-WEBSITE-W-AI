@@ -70,7 +70,7 @@ const DynamicHomepage = ({ theme = 'light' }) => {
               <div className="flex items-center gap-2">
                 <Coffee className="h-6 w-6 text-amber-600" />
                 <h4 className={`text-2xl font-bold ${theme === 'light' ? 'text-gray-800' : 'text-gold-200'}`}>
-                  Sacred Tea of the Day
+                  Sacred Tea for This Life Phase
                 </h4>
               </div>
               
