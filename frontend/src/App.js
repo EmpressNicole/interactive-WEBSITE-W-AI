@@ -19,8 +19,6 @@ import CommunityWall from "./components/CommunityWall";
 import BlogSystem from "./components/BlogSystem";
 import SubscriptionPage from "./components/SubscriptionPage";
 import ComprehensiveHealing from "./components/ComprehensiveHealing";
-import ForumPage from "./components/ForumPage";
-import ProfilePage from "./components/ProfilePage";
 import { mockVeganRecipes, getCurrentMoonPhase, mockUserProfile } from "./mockData";
 
 const HomePage = () => {
