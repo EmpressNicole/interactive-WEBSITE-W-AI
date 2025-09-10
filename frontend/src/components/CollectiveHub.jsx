@@ -77,14 +77,14 @@ const DynamicHomepage = ({ theme = 'light' }) => {
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="relative rounded-xl overflow-hidden">
                   <img 
-                    src={member.dailyGuidance.tea.image} 
-                    alt={member.dailyGuidance.tea.name}
+                    src={lifePhase.dailyGuidance.tea.image} 
+                    alt={lifePhase.dailyGuidance.tea.name}
                     className="w-full h-48 object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                   <div className="absolute bottom-4 left-4 right-4">
-                    <h5 className="text-white font-semibold text-lg">{member.dailyGuidance.tea.name}</h5>
-                    <p className="text-white/80 text-sm italic">{member.dailyGuidance.tea.wombMessage}</p>
+                    <h5 className="text-white font-semibold text-lg">{lifePhase.dailyGuidance.tea.name}</h5>
+                    <p className="text-white/80 text-sm italic">{lifePhase.dailyGuidance.tea.wombMessage}</p>
                   </div>
                 </div>
 
