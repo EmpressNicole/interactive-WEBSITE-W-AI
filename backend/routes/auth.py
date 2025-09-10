@@ -29,6 +29,11 @@ async def get_db():
 @router.post("/register", response_model=UserResponse)
 async def register(user_data: UserCreate, db: AsyncIOMotorDatabase = Depends(get_db)):
     """Register a new user."""
+    # Handle None database dependency
+    if db is None:
+        from server import db as fallback_db
+        db = fallback_db
+    
     # Check if user already exists
     existing_user = await get_user_by_email(db, user_data.email)
     if existing_user:
