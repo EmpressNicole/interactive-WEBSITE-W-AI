@@ -374,11 +374,35 @@ const DynamicHomepage = ({ theme = 'light' }) => {
           ))}
       </div>
 
+      {/* Inspiring Quotes from Diverse Women */}
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {mockDiverseWomen.map((woman) => (
+          <Card key={woman.id} className={`${theme === 'light' 
+            ? 'bg-gradient-to-br from-amber-50 to-gold-50 border-amber-200' 
+            : 'bg-gradient-to-br from-purple-800/40 to-pink-800/40 border-gold-300/20'
+          } relative overflow-hidden`}>
+            <CardContent className="p-4 text-center">
+              <img 
+                src={woman.image} 
+                alt="Sacred Sister"
+                className="w-16 h-16 rounded-full mx-auto mb-3 border-2 border-gold-400"
+              />
+              <p className={`text-sm italic ${theme === 'light' ? 'text-gray-700' : 'text-pink-200'}`}>
+                "{woman.quote}"
+              </p>
+              <Badge className="mt-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs">
+                {woman.ethnicity}
+              </Badge>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
       {/* Detailed Modal */}
-      {selectedMember && (
-        <DetailedGuidanceModal 
-          member={selectedMember} 
-          onClose={() => setSelectedMember(null)} 
+      {selectedLifePhase && (
+        <DetailedPhaseModal 
+          lifePhase={selectedLifePhase} 
+          onClose={() => setSelectedLifePhase(null)} 
         />
       )}
     </div>
