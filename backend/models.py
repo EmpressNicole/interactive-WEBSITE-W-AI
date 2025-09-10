@@ -201,3 +201,32 @@ class CommunityRequest(BaseModel):
     target_id: str
     status: str = "pending"  # pending, accepted, rejected
     created_at: datetime = Field(default_factory=datetime.utcnow)
+
+# Payment Models
+class PaymentStatus(str, Enum):
+    PENDING = "pending"
+    INITIATED = "initiated"
+    COMPLETED = "completed"
+    FAILED = "failed"
+    CANCELLED = "cancelled"
+    EXPIRED = "expired"
+
+class PaymentTransaction(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    session_id: str
+    user_id: Optional[str] = None
+    user_email: Optional[str] = None
+    amount: float
+    currency: str = "usd"
+    payment_status: PaymentStatus = PaymentStatus.PENDING
+    metadata: Optional[Dict[str, Any]] = None
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+    updated_at: datetime = Field(default_factory=datetime.utcnow)
+
+class PaymentTransactionCreate(BaseModel):
+    session_id: str
+    user_id: Optional[str] = None
+    user_email: Optional[str] = None
+    amount: float
+    currency: str = "usd"
+    metadata: Optional[Dict[str, Any]] = None
