@@ -209,7 +209,46 @@ const CommunityWall = ({ theme = 'light' }) => {
                     <p className={`mb-4 leading-relaxed ${theme === 'light' ? 'text-gray-700' : 'text-pink-100'}`}>
                       {post.content}
                     </p>
-                    {post.images.length > 0 && (
+                    
+                    {/* Display GIFs */}
+                    {post.gifs && post.gifs.length > 0 && (
+                      <div className="mb-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+                        {post.gifs.map((gif) => (
+                          <div key={gif.id} className="rounded-lg overflow-hidden">
+                            <img 
+                              src={gif.url} 
+                              alt={gif.title} 
+                              className="w-full h-auto"
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Display Links */}
+                    {post.links && post.links.length > 0 && (
+                      <div className="mb-4 space-y-2">
+                        {post.links.map((link, index) => (
+                          <div key={index} className={`p-3 rounded-lg border-l-4 ${
+                            theme === 'light' 
+                              ? 'bg-blue-50 border-l-blue-400' 
+                              : 'bg-blue-900/50 border-l-blue-400'
+                          }`}>
+                            <a 
+                              href={link.url} 
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                              className="text-blue-500 hover:underline text-sm"
+                            >
+                              {link.url}
+                            </a>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                    
+                    {/* Legacy images support */}
+                    {post.images && post.images.length > 0 && (
                       <div className="mb-4">
                         <img 
                           src={post.images[0]} 
