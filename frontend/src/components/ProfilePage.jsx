@@ -76,6 +76,38 @@ const ProfilePage = ({ theme = 'light' }) => {
     }));
   };
 
+  const handleWallPost = async (postData) => {
+    const newPost = {
+      id: Date.now(),
+      author: {
+        name: mockUserProfile.username,
+        avatar: mockUserProfile.avatar,
+        isCurrentUser: false // This would be determined by auth context
+      },
+      content: postData.content,
+      gifs: postData.gifs || [],
+      links: postData.links || [],
+      timestamp: 'Just now',
+      likes: 0,
+      comments: 0,
+      isLiked: false
+    };
+
+    setWallPosts(prev => [newPost, ...prev]);
+  };
+
+  const handleLikePost = (postId) => {
+    setWallPosts(prev => prev.map(post => 
+      post.id === postId 
+        ? { ...post, likes: post.isLiked ? post.likes - 1 : post.likes + 1, isLiked: !post.isLiked }
+        : post
+    ));
+  };
+
+  const handleDeletePost = (postId) => {
+    setWallPosts(prev => prev.filter(post => post.id !== postId));
+  };
+
   const getPrivacyIcon = (setting) => {
     switch (setting) {
       case 'public': return <Eye className="h-4 w-4 text-green-500" />;
