@@ -12,10 +12,56 @@ import EnhancedTextEditor from './EnhancedTextEditor';
 const ProfilePage = ({ theme = 'light' }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [profile, setProfile] = useState(mockUserProfile);
+  const [activeTab, setActiveTab] = useState('wall');
+  const [wallPosts, setWallPosts] = useState([
+    {
+      id: 1,
+      author: {
+        name: 'goddess_luna',
+        avatar: 'https://images.unsplash.com/photo-1503957572538-b54b4d85388b',
+        isCurrentUser: true
+      },
+      content: "Feeling grateful for this sacred journey and all the beautiful sisters I've connected with! 🌙✨",
+      gifs: [],
+      timestamp: '2 hours ago',
+      likes: 12,
+      comments: 3,
+      isLiked: false
+    },
+    {
+      id: 2,
+      author: {
+        name: 'moon_goddess',
+        avatar: 'https://images.unsplash.com/photo-1612659513025-fe37f67574d6',
+        isCurrentUser: false
+      },
+      content: "Your energy is so beautiful, sister! Thank you for sharing your wisdom with our sacred circle. 💕",
+      gifs: [],
+      timestamp: '1 day ago',
+      likes: 8,
+      comments: 1,
+      isLiked: true
+    },
+    {
+      id: 3,
+      author: {
+        name: 'crystal_queen',
+        avatar: 'https://images.unsplash.com/photo-1597206380158-1e9410c098e3',
+        isCurrentUser: false
+      },
+      content: "Sending you love and light on your healing journey! 🔮✨ The universe has perfect timing.",
+      gifs: [],
+      timestamp: '3 days ago',
+      likes: 15,
+      comments: 5,
+      isLiked: false
+    }
+  ]);
   const [privacySettings, setPrivacySettings] = useState({
     showBirthDate: 'private', // private, community, public
     showPeriodInfo: 'private',
-    showLocation: 'community'
+    showLocation: 'community',
+    allowWallPosts: 'community' // private, community, public
   });
 
   const handleSave = () => {
