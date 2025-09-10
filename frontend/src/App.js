@@ -18,8 +18,13 @@ import ForumPage from "./components/ForumPage";
 import CommunityWall from "./components/CommunityWall";
 import BlogSystem from "./components/BlogSystem";
 import SubscriptionPage from "./components/SubscriptionPage";
-import DynamicHomepage from "./components/CollectiveHub";
 import ComprehensiveHealing from "./components/ComprehensiveHealing";
+import PersonalizedGuidance from "./components/PersonalizedGuidance";
+import WaterTracker from "./components/WaterTracker";
+import MoonCycleTracker from "./components/MoonCycleTracker";
+import CommunityWall from "./components/CommunityWall";
+import ForumPage from "./components/ForumPage";
+import ProfilePage from "./components/ProfilePage";
 import { mockVeganRecipes, getCurrentMoonPhase, mockUserProfile } from "./mockData";
 
 const HomePage = () => {
