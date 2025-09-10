@@ -253,6 +253,11 @@ const HomePage = () => {
             <CommunityWall theme={theme} />
           </TabsContent>
 
+          {/* Forum Tab */}
+          <TabsContent value="forum">
+            <ForumPage theme={theme} />
+          </TabsContent>
+
           {/* Profile Tab */}
           <TabsContent value="profile">
             <ProfilePage theme={theme} />
