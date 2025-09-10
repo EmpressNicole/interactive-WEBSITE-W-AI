@@ -9,15 +9,13 @@ const DynamicHomepage = ({ theme = 'light' }) => {
   const [selectedPhase, setSelectedPhase] = useState('all');
   const [selectedLifePhase, setSelectedLifePhase] = useState(null);
 
-  const getPhaseColor = (phase) => {
+  const getPhaseIcon = (phase) => {
     switch (phase) {
-      case 'Menstrual': return 'from-red-500 to-rose-600';
-      case 'Follicular': return 'from-green-500 to-emerald-600';
-      case 'Ovulatory': return 'from-gold-500 to-amber-600';
-      case 'Luteal': return 'from-purple-500 to-violet-600';
-      case 'Pre-Ovulatory': return 'from-pink-500 to-rose-600';
-      case 'Late Luteal': return 'from-indigo-500 to-purple-600';
-      default: return 'from-gray-500 to-slate-600';
+      case 'Beginning': return <Sunrise className="h-5 w-5" />;
+      case 'Cycling': return <Moon className="h-5 w-5" />;
+      case 'Transitioning': return <Star className="h-5 w-5" />;
+      case 'Wisdom': return <Crown className="h-5 w-5" />;
+      default: return <Heart className="h-5 w-5" />;
     }
   };
 
