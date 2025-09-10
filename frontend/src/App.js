@@ -162,39 +162,9 @@ const HomePage = () => {
             </TabsTrigger>
           </TabsList>
 
-          {/* Today Tab */}
+          {/* Today Tab - Collective Hub */}
           <TabsContent value="today" className="space-y-8">
-            {/* Hero Section with Diverse Goddess Image */}
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-              <div 
-                className="absolute inset-0 bg-cover bg-center"
-                style={{
-                  backgroundImage: `url('https://images.unsplash.com/photo-1503957572538-b54b4d85388b')`,
-                }}
-              ></div>
-              <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-transparent"></div>
-              <div className="relative text-center space-y-6 py-20 px-8">
-                <h2 className="text-6xl font-bold text-white drop-shadow-lg">
-                  Welcome to Your Sacred Space
-                </h2>
-                <p className="text-xl text-white/90 max-w-3xl mx-auto leading-relaxed drop-shadow-lg">
-                  Reclaim your ancestral wisdom, honor your sacred cycles, and step into your divine feminine power. 
-                  Your personalized guidance awaits, aligned with your unique cycle and birth chart.
-                </p>
-                <Badge className="bg-gradient-to-r from-gold-500 to-amber-500 text-white px-6 py-2 text-lg">
-                  Created by EmpressNicole
-                </Badge>
-              </div>
-            </div>
-            
-            <div className="grid lg:grid-cols-3 gap-8">
-              <div className="lg:col-span-2">
-                <PersonalizedGuidance theme={theme} userCycleData={userCycleData} />
-              </div>
-              <div>
-                <WaterTracker theme={theme} />
-              </div>
-            </div>
+            <CollectiveHub theme={theme} />
           </TabsContent>
 
           {/* Moon Cycle Tracking Tab (Combined) */}
