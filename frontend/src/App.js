@@ -16,7 +16,8 @@ import SexualWellness from "./components/SexualWellness";
 import ProfilePage from "./components/ProfilePage";
 import ForumPage from "./components/ForumPage";
 import CommunityWall from "./components/CommunityWall";
-import TransmutationPage from "./components/TransmutationPage";
+import BlogArticles from "./components/BlogArticles";
+import ElementalHealing from "./components/ElementalHealingForums";
 import { mockVeganRecipes, getCurrentMoonPhase, mockUserProfile } from "./mockData";
 
 const HomePage = () => {
@@ -67,7 +68,7 @@ const HomePage = () => {
                   ReclaimRoot
                 </h1>
                 <p className={`text-sm ${theme === 'light' ? 'text-gray-600' : 'text-pink-200'}`}>
-                  By EmpressNicole • Sacred Feminine Wellness • $10/month
+                  By EmpressNicole • Sacred Feminine Wisdom • $10/month
                 </p>
               </div>
             </div>
@@ -122,12 +123,19 @@ const HomePage = () => {
               <Moon className="h-4 w-4" />
               Moon Cycle
             </TabsTrigger>
-            <TabsTrigger value="transmutation" className={`flex items-center gap-2 text-xs ${theme === 'light' 
+            <TabsTrigger value="blog" className={`flex items-center gap-2 text-xs ${theme === 'light' 
+              ? 'text-gray-700 data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-400 data-[state=active]:to-gold-500 data-[state=active]:text-white' 
+              : 'text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold-500 data-[state=active]:to-amber-500 data-[state=active]:text-white'
+            }`}>
+              <BookOpen className="h-4 w-4" />
+              Blog
+            </TabsTrigger>
+            <TabsTrigger value="elemental" className={`flex items-center gap-2 text-xs ${theme === 'light' 
               ? 'text-gray-700 data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-400 data-[state=active]:to-gold-500 data-[state=active]:text-white' 
               : 'text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold-500 data-[state=active]:to-amber-500 data-[state=active]:text-white'
             }`}>
               <Zap className="h-4 w-4" />
-              Transform
+              Healing
             </TabsTrigger>
             <TabsTrigger value="community" className={`flex items-center gap-2 text-xs ${theme === 'light' 
               ? 'text-gray-700 data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-400 data-[state=active]:to-gold-500 data-[state=active]:text-white' 
@@ -135,13 +143,6 @@ const HomePage = () => {
             }`}>
               <Users className="h-4 w-4" />
               Community
-            </TabsTrigger>
-            <TabsTrigger value="forum" className={`flex items-center gap-2 text-xs ${theme === 'light' 
-              ? 'text-gray-700 data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-400 data-[state=active]:to-gold-500 data-[state=active]:text-white' 
-              : 'text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold-500 data-[state=active]:to-amber-500 data-[state=active]:text-white'
-            }`}>
-              <MessageCircle className="h-4 w-4" />
-              Forum
             </TabsTrigger>
             <TabsTrigger value="profile" className={`flex items-center gap-2 text-xs ${theme === 'light' 
               ? 'text-gray-700 data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-400 data-[state=active]:to-gold-500 data-[state=active]:text-white' 
@@ -196,19 +197,19 @@ const HomePage = () => {
             />
           </TabsContent>
 
-          {/* Transmutation Tab */}
-          <TabsContent value="transmutation">
-            <TransmutationPage theme={theme} />
+          {/* Blog Articles Tab */}
+          <TabsContent value="blog">
+            <BlogArticles theme={theme} />
+          </TabsContent>
+
+          {/* Elemental Healing Forums Tab */}
+          <TabsContent value="elemental">
+            <ElementalHealing theme={theme} />
           </TabsContent>
 
           {/* Community Tab */}
           <TabsContent value="community">
             <CommunityWall theme={theme} />
-          </TabsContent>
-
-          {/* Forum Tab */}
-          <TabsContent value="forum">
-            <ForumPage theme={theme} />
           </TabsContent>
 
           {/* Profile Tab */}
@@ -225,10 +226,10 @@ const HomePage = () => {
       } mt-16`}>
         <div className="max-w-6xl mx-auto px-4 py-8 text-center">
           <p className={`text-lg ${theme === 'light' ? 'text-amber-700' : 'text-gold-200'}`}>
-            🌙 ReclaimRoot - Where Sacred Femininity Blooms 🌙
+            🌙 ReclaimRoot - Reclaim Your Ancestral Feminine Wisdom 🌙
           </p>
           <p className={`text-sm mt-2 ${theme === 'light' ? 'text-gray-600' : 'text-pink-200'}`}>
-            Created with love by EmpressNicole • Reclaim your ancestral wisdom • Honor your cycles
+            Created with love by EmpressNicole • Honor your cycles • Transform your shadows into light
           </p>
         </div>
       </footer>
