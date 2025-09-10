@@ -78,6 +78,11 @@ async def get_current_user(
     db: AsyncIOMotorDatabase = None  # Will be injected in routes
 ) -> User:
     """Get current authenticated user from JWT token."""
+    # Handle None database dependency
+    if db is None:
+        from server import db as fallback_db
+        db = fallback_db
+        
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
         detail="Could not validate credentials",
