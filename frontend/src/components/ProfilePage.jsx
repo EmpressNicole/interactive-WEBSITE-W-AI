@@ -5,8 +5,9 @@ import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { Badge } from './ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
-import { User, Edit3, Camera, MapPin, Clock, Calendar, Crown, Eye, EyeOff, Users } from 'lucide-react';
+import { User, Edit3, Camera, MapPin, Clock, Calendar, Crown, Eye, EyeOff, Users, Heart, MessageCircle, Share2, Send } from 'lucide-react';
 import { mockUserProfile } from '../mockData';
+import EnhancedTextEditor from './EnhancedTextEditor';
 
 const ProfilePage = ({ theme = 'light' }) => {
   const [isEditing, setIsEditing] = useState(false);
