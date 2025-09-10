@@ -43,7 +43,7 @@ async def get_stripe_checkout():
 
 async def get_database() -> AsyncIOMotorDatabase:
     """Get database connection"""
-    from ..server import db
+    from server import db
     return db
 
 @router.post("/checkout/session", response_model=CheckoutSessionResponse)
