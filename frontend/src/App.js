@@ -18,7 +18,7 @@ import ForumPage from "./components/ForumPage";
 import CommunityWall from "./components/CommunityWall";
 import BlogSystem from "./components/BlogSystem";
 import SubscriptionPage from "./components/SubscriptionPage";
-import CollectiveHub from "./components/CollectiveHub";
+import DynamicHomepage from "./components/CollectiveHub";
 import ElementalHealing from "./components/ElementalHealingForums";
 import { mockVeganRecipes, getCurrentMoonPhase, mockUserProfile } from "./mockData";
 
