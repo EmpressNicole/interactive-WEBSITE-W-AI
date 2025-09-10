@@ -198,7 +198,7 @@ export const mockUserProfile = {
   email: "empressnecole@reclaimroot.com",
   avatar: "https://images.unsplash.com/photo-1503957572538-b54b4d85388b",
   bio: "Sacred feminine wellness creator and divine feminine embodiment coach 🌙 Helping women reclaim their ancestral wisdom and embrace their cyclical nature ✨ Founder of ReclaimRoot",
-  birthDate: "1990-03-15",
+  birthDate: "1983-03-05", // Your actual DOB: 5.3.83
   birthTime: "14:30",
   birthPlace: "New York, NY",
   isAdmin: true,
@@ -213,10 +213,12 @@ export const mockUserProfile = {
     }
   },
   cycleData: {
-    lastPeriod: "2025-01-10",
+    lastPeriod: "2025-01-05", // Updated to align with your current cycle
     cycleLength: 28,
     periodLength: 5,
-    currentDay: 5
+    day: 5, // Current cycle day based on last period
+    phase: "Menstrual", // Current phase
+    nextPeriod: "2025-02-02"
   },
   subscription: {
     status: "active",
