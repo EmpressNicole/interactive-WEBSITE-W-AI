@@ -180,94 +180,290 @@ const ProfilePage = ({ theme = 'light' }) => {
       </div>
 
       <div className="grid lg:grid-cols-3 gap-8">
-        {/* Profile Details */}
+        {/* Profile Content - Left Side */}
         <div className="lg:col-span-2 space-y-6">
+          {/* Navigation Tabs */}
           <Card className={`${theme === 'light' 
             ? 'bg-white border-amber-200 shadow-xl' 
             : 'bg-gradient-to-br from-purple-800/80 to-pink-800/80 text-white border-gold-300/30'
-          } relative overflow-hidden`}>
-            <div 
-              className="absolute inset-0 opacity-5 bg-cover bg-center"
-              style={{
-                backgroundImage: `url('https://images.unsplash.com/photo-1646449702858-f7fe6f8ec1b7')`,
-              }}
-            ></div>
-            <CardHeader className="relative flex flex-row items-center justify-between">
-              <CardTitle className={`flex items-center gap-2 ${theme === 'light' ? 'text-amber-800' : 'text-gold-200'}`}>
-                <User className="h-5 w-5" />
-                Personal Information
-              </CardTitle>
-              <Button 
-                variant="outline" 
-                size="sm"
-                onClick={() => setIsEditing(!isEditing)}
-                className={theme === 'light' 
-                  ? 'border-amber-300 text-amber-700 hover:bg-amber-50' 
-                  : 'border-gold-300 text-gold-200 hover:bg-gold-500/20'
-                }
-              >
-                <Edit3 className="h-4 w-4 mr-2" />
-                {isEditing ? 'Cancel' : 'Edit'}
-              </Button>
-            </CardHeader>
-            <CardContent className="space-y-6 relative">
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <label className={`text-sm font-medium ${theme === 'light' ? 'text-gray-700' : 'text-gold-200'}`}>
-                    Username
-                  </label>
-                  {isEditing ? (
-                    <Input 
-                      value={profile.username} 
-                      onChange={(e) => setProfile({...profile, username: e.target.value})}
-                      className="mt-1"
-                    />
-                  ) : (
-                    <p className={`mt-1 ${theme === 'light' ? 'text-gray-600' : 'text-pink-100'}`}>
-                      {profile.username}
-                    </p>
-                  )}
-                </div>
-                <div>
-                  <label className={`text-sm font-medium ${theme === 'light' ? 'text-gray-700' : 'text-gold-200'}`}>
-                    Email
-                  </label>
-                  <p className={`mt-1 ${theme === 'light' ? 'text-gray-600' : 'text-pink-100'}`}>
-                    {profile.email}
-                  </p>
-                </div>
+          }`}>
+            <CardContent className="p-4">
+              <div className="flex space-x-1">
+                {[
+                  { id: 'wall', label: 'Wall', icon: MessageCircle },
+                  { id: 'about', label: 'About', icon: User },
+                  { id: 'photos', label: 'Photos', icon: Camera }
+                ].map((tab) => {
+                  const IconComponent = tab.icon;
+                  return (
+                    <Button
+                      key={tab.id}
+                      onClick={() => setActiveTab(tab.id)}
+                      variant={activeTab === tab.id ? "default" : "ghost"}
+                      className={`flex items-center gap-2 ${
+                        activeTab === tab.id 
+                          ? 'bg-gradient-to-r from-gold-500 to-amber-500 text-white' 
+                          : theme === 'light' 
+                            ? 'text-amber-700 hover:bg-amber-50' 
+                            : 'text-gold-200 hover:bg-gold-500/20'
+                      }`}
+                    >
+                      <IconComponent className="h-4 w-4" />
+                      {tab.label}
+                    </Button>
+                  );
+                })}
               </div>
-
-              <div>
-                <label className={`text-sm font-medium ${theme === 'light' ? 'text-gray-700' : 'text-gold-200'}`}>
-                  Bio
-                </label>
-                {isEditing ? (
-                  <Textarea 
-                    value={profile.bio} 
-                    onChange={(e) => setProfile({...profile, bio: e.target.value})}
-                    className="mt-1"
-                    rows={4}
-                  />
-                ) : (
-                  <p className={`mt-1 leading-relaxed ${theme === 'light' ? 'text-gray-600' : 'text-pink-100'}`}>
-                    {profile.bio}
-                  </p>
-                )}
-              </div>
-
-              {isEditing && (
-                <Button 
-                  onClick={handleSave}
-                  className="bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-600 hover:to-amber-600 text-white"
-                >
-                  Save Changes
-                </Button>
-              )}
             </CardContent>
           </Card>
 
-          {/* Birth Chart Information with Privacy */}
+          {/* Wall Tab */}
+          {activeTab === 'wall' && (
+            <div className="space-y-6">
+              {/* Post Creation */}
+              <Card className={`${theme === 'light' 
+                ? 'bg-white border-amber-200 shadow-xl' 
+                : 'bg-gradient-to-br from-purple-800/80 to-pink-800/80 text-white border-gold-300/30'
+              }`}>
+                <CardHeader>
+                  <CardTitle className={`flex items-center gap-2 ${theme === 'light' ? 'text-amber-800' : 'text-gold-200'}`}>
+                    <Send className="h-5 w-5" />
+                    Share with your sacred circle
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <EnhancedTextEditor
+                    onSubmit={handleWallPost}
+                    placeholder="Share your thoughts, wisdom, or ask for support from your sisters..."
+                    context="profile"
+                    theme={theme}
+                    allowGifs={true}
+                    allowEmojis={true}
+                    allowLinks={true}
+                  />
+                </CardContent>
+              </Card>
+
+              {/* Wall Posts */}
+              <div className="space-y-4">
+                {wallPosts.map((post) => (
+                  <Card key={post.id} className={`${theme === 'light' 
+                    ? 'bg-white border-gray-200 shadow-lg' 
+                    : 'bg-gradient-to-br from-purple-800/60 to-pink-800/60 text-white border-gold-300/20'
+                  }`}>
+                    <CardContent className="p-6">
+                      <div className="flex gap-4">
+                        <img 
+                          src={post.author.avatar} 
+                          alt={post.author.name} 
+                          className="w-12 h-12 rounded-full border-2 border-gold-400"
+                        />
+                        <div className="flex-1">
+                          <div className="flex items-center justify-between mb-2">
+                            <div className="flex items-center gap-2">
+                              <h4 className={`font-semibold ${theme === 'light' ? 'text-gray-800' : 'text-gold-200'}`}>
+                                {post.author.name}
+                              </h4>
+                              <Badge variant="outline" className={theme === 'light' 
+                                ? 'border-purple-300 text-purple-700' 
+                                : 'border-gold-300 text-gold-200'
+                              }>
+                                Sacred Sister
+                              </Badge>
+                              <span className={`text-sm ${theme === 'light' ? 'text-gray-500' : 'text-pink-300'}`}>
+                                {post.timestamp}
+                              </span>
+                            </div>
+                            {post.author.isCurrentUser && (
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => handleDeletePost(post.id)}
+                                className="text-gray-400 hover:text-red-500"
+                              >
+                                ×
+                              </Button>
+                            )}
+                          </div>
+                          
+                          <p className={`mb-4 leading-relaxed ${theme === 'light' ? 'text-gray-700' : 'text-pink-100'}`}>
+                            {post.content}
+                          </p>
+                          
+                          {/* Display GIFs */}
+                          {post.gifs && post.gifs.length > 0 && (
+                            <div className="mb-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+                              {post.gifs.map((gif) => (
+                                <div key={gif.id} className="rounded-lg overflow-hidden">
+                                  <img 
+                                    src={gif.url} 
+                                    alt={gif.title} 
+                                    className="w-full h-auto"
+                                  />
+                                </div>
+                              ))}
+                            </div>
+                          )}
+
+                          {/* Display Links */}
+                          {post.links && post.links.length > 0 && (
+                            <div className="mb-4 space-y-2">
+                              {post.links.map((link, index) => (
+                                <div key={index} className={`p-3 rounded-lg border-l-4 ${
+                                  theme === 'light' 
+                                    ? 'bg-blue-50 border-l-blue-400' 
+                                    : 'bg-blue-900/50 border-l-blue-400'
+                                }`}>
+                                  <a 
+                                    href={link.url} 
+                                    target="_blank" 
+                                    rel="noopener noreferrer"
+                                    className="text-blue-500 hover:underline text-sm"
+                                  >
+                                    {link.url}
+                                  </a>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                          
+                          <div className="flex items-center gap-6">
+                            <Button 
+                              variant="ghost" 
+                              size="sm"
+                              onClick={() => handleLikePost(post.id)}
+                              className={`${post.isLiked 
+                                ? 'text-pink-600' 
+                                : theme === 'light' 
+                                  ? 'text-gray-600 hover:text-pink-600' 
+                                  : 'text-pink-300 hover:text-pink-200'
+                              }`}
+                            >
+                              <Heart className={`h-4 w-4 mr-1 ${post.isLiked ? 'fill-current' : ''}`} />
+                              {post.likes}
+                            </Button>
+                            <Button 
+                              variant="ghost" 
+                              size="sm"
+                              className={theme === 'light' 
+                                ? 'text-gray-600 hover:text-blue-600' 
+                                : 'text-blue-300 hover:text-blue-200'
+                              }
+                            >
+                              <MessageCircle className="h-4 w-4 mr-1" />
+                              {post.comments}
+                            </Button>
+                            <Button 
+                              variant="ghost" 
+                              size="sm"
+                              className={theme === 'light' 
+                                ? 'text-gray-600 hover:text-green-600' 
+                                : 'text-green-300 hover:text-green-200'
+                              }
+                            >
+                              <Share2 className="h-4 w-4 mr-1" />
+                              Share
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* About Tab */}
+          {activeTab === 'about' && (
+            <div className="space-y-6">
+              {/* Personal Information */}
+              <Card className={`${theme === 'light' 
+                ? 'bg-white border-amber-200 shadow-xl' 
+                : 'bg-gradient-to-br from-purple-800/80 to-pink-800/80 text-white border-gold-300/30'
+              } relative overflow-hidden`}>
+                <div 
+                  className="absolute inset-0 opacity-5 bg-cover bg-center"
+                  style={{
+                    backgroundImage: `url('https://images.unsplash.com/photo-1646449702858-f7fe6f8ec1b7')`,
+                  }}
+                ></div>
+                <CardHeader className="relative flex flex-row items-center justify-between">
+                  <CardTitle className={`flex items-center gap-2 ${theme === 'light' ? 'text-amber-800' : 'text-gold-200'}`}>
+                    <User className="h-5 w-5" />
+                    Personal Information
+                  </CardTitle>
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    onClick={() => setIsEditing(!isEditing)}
+                    className={theme === 'light' 
+                      ? 'border-amber-300 text-amber-700 hover:bg-amber-50' 
+                      : 'border-gold-300 text-gold-200 hover:bg-gold-500/20'
+                    }
+                  >
+                    <Edit3 className="h-4 w-4 mr-2" />
+                    {isEditing ? 'Cancel' : 'Edit'}
+                  </Button>
+                </CardHeader>
+                <CardContent className="space-y-6 relative">
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label className={`text-sm font-medium ${theme === 'light' ? 'text-gray-700' : 'text-gold-200'}`}>
+                        Username
+                      </label>
+                      {isEditing ? (
+                        <Input 
+                          value={profile.username} 
+                          onChange={(e) => setProfile({...profile, username: e.target.value})}
+                          className="mt-1"
+                        />
+                      ) : (
+                        <p className={`mt-1 ${theme === 'light' ? 'text-gray-600' : 'text-pink-100'}`}>
+                          {profile.username}
+                        </p>
+                      )}
+                    </div>
+                    <div>
+                      <label className={`text-sm font-medium ${theme === 'light' ? 'text-gray-700' : 'text-gold-200'}`}>
+                        Email
+                      </label>
+                      <p className={`mt-1 ${theme === 'light' ? 'text-gray-600' : 'text-pink-100'}`}>
+                        {profile.email}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className={`text-sm font-medium ${theme === 'light' ? 'text-gray-700' : 'text-gold-200'}`}>
+                      Bio
+                    </label>
+                    {isEditing ? (
+                      <Textarea 
+                        value={profile.bio} 
+                        onChange={(e) => setProfile({...profile, bio: e.target.value})}
+                        className="mt-1"
+                        rows={4}
+                      />
+                    ) : (
+                      <p className={`mt-1 leading-relaxed ${theme === 'light' ? 'text-gray-600' : 'text-pink-100'}`}>
+                        {profile.bio}
+                      </p>
+                    )}
+                  </div>
+
+                  {isEditing && (
+                    <Button 
+                      onClick={handleSave}
+                      className="bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-600 hover:to-amber-600 text-white"
+                    >
+                      Save Changes
+                    </Button>
+                  )}
+                </CardContent>
+              </Card>
+
+              {/* Birth Chart Information */}
           <Card className={`${theme === 'light' 
             ? 'bg-white border-purple-200 shadow-xl' 
             : 'bg-gradient-to-br from-indigo-800/80 to-purple-800/80 text-white border-gold-300/30'
