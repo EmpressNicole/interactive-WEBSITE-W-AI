@@ -132,7 +132,7 @@ const HomePage = () => {
               <BookOpen className="h-4 w-4" />
               Blog
             </TabsTrigger>
-            <TabsTrigger value="elemental" className={`flex items-center gap-2 text-xs ${theme === 'light' 
+            <TabsTrigger value="healing" className={`flex items-center gap-2 text-xs ${theme === 'light' 
               ? 'text-gray-700 data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-400 data-[state=active]:to-gold-500 data-[state=active]:text-white' 
               : 'text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold-500 data-[state=active]:to-amber-500 data-[state=active]:text-white'
             }`}>
