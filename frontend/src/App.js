@@ -328,7 +328,10 @@ const HomePage = () => {
 
           {/* Community Tab */}
           <TabsContent value="community">
-            <CommunityWall theme={theme} />
+            <div className="space-y-8">
+              <CommunityMembers theme={theme} />
+              <CommunityWall theme={theme} />
+            </div>
           </TabsContent>
 
           {/* Forum Tab */}
