@@ -263,3 +263,185 @@ export const getTodaysTarot = (userId = null) => {
 };
 
 export const getWaterIntakeGoal = () => 2500;
+
+// Community Posts Data
+export const mockCommunityPosts = [
+  {
+    id: 1,
+    user: {
+      username: "moon_goddess",
+      avatar: "https://images.unsplash.com/photo-1503957572538-b54b4d85388b"
+    },
+    content: "Just finished my morning moon ritual and I'm feeling so aligned with my divine feminine energy! 🌙✨ Starting my day with intention and gratitude always sets the perfect tone.",
+    images: ["https://images.unsplash.com/photo-1600429991827-5224817554f8"],
+    likes: 23,
+    comments: 8,
+    timestamp: "2 hours ago"
+  },
+  {
+    id: 2,
+    user: {
+      username: "crystal_queen",
+      avatar: "https://images.unsplash.com/photo-1612659513025-fe37f67574d6"
+    },
+    content: "Sisters, I've been working with rose quartz during my cycle and the self-love transformation has been incredible! Who else is on their sacred self-care journey? 💎💕",
+    images: ["https://images.unsplash.com/photo-1585383234137-2367d3c5302d"],
+    likes: 31,
+    comments: 12,
+    timestamp: "4 hours ago"
+  },
+  {
+    id: 3,
+    user: {
+      username: "sacred_waters",
+      avatar: "https://images.unsplash.com/photo-1597206380158-1e9410c098e3"
+    },
+    content: "Today I'm celebrating 6 months of tracking my cycle and honoring each phase! The wisdom that comes from being in tune with our natural rhythms is life-changing. Thank you to this beautiful community for supporting my journey! 🙏✨",
+    images: [],
+    likes: 45,
+    comments: 16,
+    timestamp: "6 hours ago"
+  },
+  {
+    id: 4,
+    user: {
+      username: "empress_of_light",
+      avatar: "https://images.unsplash.com/photo-1588527962980-72746d95973e"
+    },
+    content: "Just tried yoni steaming for the first time and WOW! The connection to my womb wisdom was profound. Feeling so grateful for ancient practices that help us reclaim our power. 🔥🌺",
+    images: ["https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b"],
+    likes: 27,
+    comments: 9,
+    timestamp: "8 hours ago"
+  },
+  {
+    id: 5,
+    user: {
+      username: "divine_frequency",
+      avatar: "https://images.unsplash.com/photo-1634052117820-f031394e823d"
+    },
+    content: "Reminder: Your menstrual blood is not dirty or shameful - it's SACRED. It's the same blood that would nourish new life. Honor your cycle, honor your body, honor your divine feminine essence! ❤️🌹",
+    images: [],
+    likes: 52,
+    comments: 21,
+    timestamp: "12 hours ago"
+  }
+];
+
+// Sexual Health Tips Data
+export const mockSexualHealthTips = [
+  {
+    id: 1,
+    title: "Honor Your Menstrual Cycle",
+    category: "Vaginal Health",
+    phase: "All Phases",
+    content: "Your menstrual cycle is a sacred monthly cleanse that connects you to lunar rhythms. Track your cycle, honor each phase, and use organic cotton products. Consider a menstrual cup for an eco-friendly, body-positive experience."
+  },
+  {
+    id: 2,
+    title: "Sacred Self-Exploration",
+    category: "Sexual Wellness",
+    phase: "Ovulatory",
+    content: "Knowing your body intimately is a powerful act of self-love. Regular self-exploration helps you understand your desires, communicate needs, and celebrate your unique pleasure pathways."
+  },
+  {
+    id: 3,
+    title: "Yoni Steam Rituals",
+    category: "Self-Care",
+    phase: "Menstrual",
+    content: "Ancient practice of steaming your sacred yoni with healing herbs like mugwort, rose petals, and calendula. This ritual promotes circulation, emotional release, and deep connection to your feminine essence."
+  },
+  {
+    id: 4,
+    title: "Pelvic Floor Goddess Power",
+    category: "Physical Health",
+    phase: "All Phases",
+    content: "Your pelvic floor is your foundation of feminine power. Practice kegel exercises, breathwork, and yoni yoga to strengthen this sacred area and enhance your sexual vitality and confidence."
+  },
+  {
+    id: 5,
+    title: "Pleasure as Sacred Practice",
+    category: "Sexual Wellness",
+    phase: "Ovulatory",
+    content: "Your pleasure is not selfish - it's sacred! Regular intimate self-care releases stress hormones, boosts immunity, and connects you to your divine feminine life force energy."
+  },
+  {
+    id: 6,
+    title: "Boundaries Are Sacred",
+    category: "Empowerment",
+    phase: "All Phases",
+    content: "Setting clear sexual boundaries is an act of self-love and empowerment. Your 'no' is complete, your 'yes' is powerful, and you never owe anyone access to your sacred body."
+  },
+  {
+    id: 7,
+    title: "Hormonal Harmony Nutrition",
+    category: "Physical Health",
+    phase: "Luteal",
+    content: "Support your hormonal health with magnesium-rich foods, healthy fats, and cycle-syncing nutrition. Dark leafy greens, avocados, and wild-caught fish nourish your feminine hormones."
+  },
+  {
+    id: 8,
+    title: "Sacred Sexuality Meditation",
+    category: "Self-Care",
+    phase: "All Phases",
+    content: "Connect to your sexual energy through breathwork and meditation. Visualize golden light flowing through your sacral chakra, awakening your divine feminine creative and sexual power."
+  }
+];
+
+// Empowerment Tips Data
+export const mockEmpowermentTips = [
+  {
+    id: 1,
+    title: "Your Body, Your Rules",
+    category: "Body Autonomy",
+    content: "You are the sovereign goddess of your own body. No one else gets to decide what you wear, how you look, or what you do with your sacred vessel. Your body autonomy is non-negotiable."
+  },
+  {
+    id: 2,
+    title: "Negotiate Like a Queen",
+    category: "Professional Life",
+    content: "Know your worth and demand it fearlessly. Research industry standards, practice your pitch, and never apologize for asking for what you deserve. You are worthy of abundance and recognition."
+  },
+  {
+    id: 3,
+    title: "Sacred Rage is Power",
+    category: "Communication",
+    content: "Your anger is not something to hide or apologize for - it's sacred information about your boundaries. Channel that fire into fierce advocacy for yourself and what you believe in."
+  },
+  {
+    id: 4,
+    title: "Rest is Revolutionary",
+    category: "Mindful Living",
+    content: "In a world that profits from your exhaustion, choosing rest is a radical act of self-love. Honor your cycles, take breaks without guilt, and remember that your worth isn't tied to productivity."
+  },
+  {
+    id: 5,
+    title: "Money Mindset Magic",
+    category: "Financial Power",
+    content: "Wealth is your birthright as a divine feminine being. Release limiting beliefs about money, invest in yourself fearlessly, and remember that your financial success uplifts other women too."
+  },
+  {
+    id: 6,
+    title: "Sisterhood Over Competition",
+    category: "Communication",
+    content: "Other women are not your competition - they're your allies in dismantling systems that keep us small. Celebrate other women's wins, share opportunities, and build collective power."
+  },
+  {
+    id: 7,
+    title: "Intuition Over Logic",
+    category: "Mindful Living",
+    content: "Your intuition is your internal GPS system that never lies. Trust those gut feelings, honor your inner knowing, and make decisions that align with your soul's truth, not society's expectations."
+  },
+  {
+    id: 8,
+    title: "Pleasure Without Guilt",
+    category: "Body Autonomy",
+    content: "Your pleasure - whether sexual, creative, or simply enjoying life - is a birthright, not a luxury. Pursue what brings you joy without justifying it to anyone. Your happiness matters."
+  },
+  {
+    id: 9,
+    title: "Leadership Through Authenticity",
+    category: "Professional Life",
+    content: "You don't need to be like men to be a powerful leader. Lead with empathy, vulnerability, and intuition. Your feminine leadership style is exactly what the world needs more of."
+  }
+];
