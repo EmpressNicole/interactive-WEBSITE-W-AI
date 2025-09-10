@@ -45,9 +45,15 @@ async def get_database():
     return db
 
 # Monkey patch the database dependency into route modules
-auth_router.get_db = get_database
-social_router.get_db = get_database
-community_router.get_db = get_database
+import routes.auth
+import routes.social
+import routes.community
+import routes.payments
+
+routes.auth.get_db = get_database
+routes.social.get_db = get_database
+routes.community.get_db = get_database
+routes.payments.get_database = get_database
 
 # Define Models (keeping original for backward compatibility)
 class StatusCheck(BaseModel):
