@@ -300,28 +300,56 @@ export const getTodaysTarot = (userId = null) => {
 
 export const getWaterIntakeGoal = () => 2500;
 
-// Community Members with their personalized daily guidance
-export const mockCommunityMembers = [
+// All Phases of Womanhood - Complete Life Cycle Representation
+export const mockLifePhases = [
   {
-    id: "1",
-    username: "EmpressNicole",
-    avatar: "https://images.unsplash.com/photo-1503957572538-b54b4d85388b",
-    cycleDay: 5,
-    phase: "Menstrual",
-    isFounder: true,
+    id: "menarche",
+    name: "Menarche - First Moon",
+    ageRange: "9-16 years",
+    description: "The sacred beginning of your moon cycle journey",
+    image: "https://images.unsplash.com/photo-1594736797933-d0c6ba2fb4f9",
+    phase: "Beginning",
+    color: "from-pink-400 to-rose-500",
     dailyGuidance: {
       tea: {
-        name: "Red Raspberry Leaf & Rose Hips Sacred Blend",
+        name: "Gentle Chamomile & Lemon Balm",
         image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc",
-        wombMessage: "Today your womb calls for deep nourishment and grounding."
+        wombMessage: "Welcome your sacred moon with gentle, nurturing herbs."
       },
       crystal: {
-        name: "Carnelian - Sacred Womb Stone", 
-        image: "https://images.unsplash.com/photo-1518398046578-8cca57782e17",
-        wombMessage: "Ignite your creative fire and honor your sacred sexuality."
+        name: "Rose Quartz - Heart Opening",
+        image: "https://images.unsplash.com/photo-1585383234137-2367d3c5302d",
+        wombMessage: "Embrace this new chapter with self-love and acceptance."
       },
       tarot: {
-        name: "The Empress",
+        name: "The Star - Hope & New Beginnings",
+        image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96",
+        goldFoil: true,
+        wombMessage: "Your womb awakens to its sacred purpose - trust the journey."
+      }
+    }
+  },
+  {
+    id: "reproductive",
+    name: "Reproductive Years - Cycling Moon",
+    ageRange: "16-35 years",
+    description: "The powerful cycling years of creation and manifestation",
+    image: "https://images.unsplash.com/photo-1503957572538-b54b4d85388b",
+    phase: "Cycling",
+    color: "from-red-500 to-pink-600",
+    dailyGuidance: {
+      tea: {
+        name: "Red Raspberry Leaf & Rose Hips",
+        image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b",
+        wombMessage: "Your womb is in its full power - nourish and strengthen."
+      },
+      crystal: {
+        name: "Carnelian - Creative Fire",
+        image: "https://images.unsplash.com/photo-1518398046578-8cca57782e17",
+        wombMessage: "Your creative and sexual energy is at its peak - embrace it."
+      },
+      tarot: {
+        name: "The Empress - Divine Creator",
         image: "https://images.unsplash.com/photo-1621504450181-5d356f61d307",
         goldFoil: true,
         wombMessage: "You are the cosmic womb - birth your dreams into reality."
@@ -329,129 +357,131 @@ export const mockCommunityMembers = [
     }
   },
   {
-    id: "2", 
-    username: "moon_goddess",
-    avatar: "https://images.unsplash.com/photo-1612659513025-fe37f67574d6",
-    cycleDay: 14,
-    phase: "Ovulatory",
+    id: "perimenopause",
+    name: "Perimenopause - The Great Transition",
+    ageRange: "35-50 years",
+    description: "The sacred transition as your cycle begins to change and wisdom deepens",
+    image: "https://images.unsplash.com/photo-1612659513025-fe37f67574d6",
+    phase: "Transitioning",
+    color: "from-amber-500 to-orange-600",
     dailyGuidance: {
       tea: {
-        name: "Rose Petal & Hibiscus Passion Blend",
-        image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b",
-        wombMessage: "Your womb radiates magnetic energy - you are irresistible."
+        name: "Black Cohosh & Wild Yam Balance",
+        image: "https://images.unsplash.com/photo-1587080135078-a64fb6d37e5c",
+        wombMessage: "Support your changing body through this sacred transformation."
       },
       crystal: {
-        name: "Rose Quartz - Heart Womb Connection",
-        image: "https://images.unsplash.com/photo-1585383234137-2367d3c5302d", 
-        wombMessage: "Open your heart and womb to receive infinite love."
+        name: "Citrine - Wisdom & Transformation",
+        image: "https://images.pexels.com/photos/4040567/pexels-photo-4040567.jpeg",
+        wombMessage: "Your womb wisdom transforms - embrace the golden years ahead."
       },
       tarot: {
-        name: "Queen of Cups",
-        image: "https://images.unsplash.com/photo-1623230951203-1f8fa5298426",
+        name: "Death (Transformation) - Sacred Change",
+        image: "https://images.unsplash.com/photo-1601043346821-7c5ac45b84c6",
         goldFoil: true,
-        wombMessage: "Your emotional wisdom flows from your sacred center."
+        wombMessage: "Your womb teaches you that endings birth new beginnings."
       }
     }
   },
   {
-    id: "3",
-    username: "crystal_queen", 
-    avatar: "https://images.unsplash.com/photo-1597206380158-1e9410c098e3",
-    cycleDay: 21,
-    phase: "Luteal",
+    id: "menopause",
+    name: "Menopause - The Wise Woman",
+    ageRange: "45-55 years",
+    description: "The powerful emergence of the wise woman, free from monthly cycles",
+    image: "https://images.unsplash.com/photo-1597206380158-1e9410c098e3",
+    phase: "Transitioning",
+    color: "from-purple-500 to-indigo-600",
     dailyGuidance: {
       tea: {
-        name: "Chamomile & Lavender Wisdom Tea",
-        image: "https://images.unsplash.com/photo-1587080135078-a64fb6d37e5c",
-        wombMessage: "Your womb whispers ancient wisdom - listen deeply."
+        name: "Sage & Red Clover Wisdom Blend",
+        image: "https://images.unsplash.com/photo-1563822249366-d7b5ed632d90",
+        wombMessage: "Your womb has completed its cycling - now it holds pure wisdom."
       },
       crystal: {
-        name: "Moonstone - Lunar Womb Medicine",
-        image: "https://images.unsplash.com/photo-1635496936906-b0d28b5c5b9a",
-        wombMessage: "Sync your womb with lunar rhythms for deep healing."
+        name: "Amethyst - Crown of Wisdom",
+        image: "https://images.unsplash.com/photo-1679395283817-39f56e249ea6",
+        wombMessage: "Your womb connects to highest wisdom - you are the sage."
       },
       tarot: {
-        name: "The High Priestess", 
+        name: "The Hermit - Inner Wisdom",
         image: "https://images.unsplash.com/photo-1600429991827-5224817554f8",
         goldFoil: true,
-        wombMessage: "Your womb holds the mysteries - trust your inner knowing."
+        wombMessage: "Your womb has become the seat of ancient wisdom - share your light."
       }
     }
   },
   {
-    id: "4",
-    username: "sacred_waters",
-    avatar: "https://images.unsplash.com/photo-1588527962980-72746d95973e",
-    cycleDay: 7,
-    phase: "Follicular", 
+    id: "postmenopause",
+    name: "Post-Menopause - The Sage",
+    ageRange: "55+ years",
+    description: "The crowned sage, holder of complete feminine wisdom and freedom",
+    image: "https://images.unsplash.com/photo-1588527962980-72746d95973e",
+    phase: "Wisdom",
+    color: "from-gold-500 to-amber-600",
     dailyGuidance: {
       tea: {
-        name: "Nettle & Red Clover Vitality Brew",
-        image: "https://images.unsplash.com/photo-1563822249366-d7b5ed632d90",
-        wombMessage: "Your womb awakens with spring energy - plant new seeds."
-      },
-      crystal: {
-        name: "Citrine - Solar Womb Power",
-        image: "https://images.pexels.com/photos/4040567/pexels-photo-4040567.jpeg",
-        wombMessage: "Your womb radiates golden light - manifest abundance."
-      },
-      tarot: {
-        name: "The Star",
-        image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96", 
-        goldFoil: true,
-        wombMessage: "Your womb is connected to cosmic guidance - wish upon your star."
-      }
-    }
-  },
-  {
-    id: "5",
-    username: "divine_frequency",
-    avatar: "https://images.unsplash.com/photo-1634052117820-f031394e823d",
-    cycleDay: 28,
-    phase: "Late Luteal",
-    dailyGuidance: {
-      tea: {
-        name: "Mugwort & Sage Dreaming Tea", 
+        name: "Ginkgo & Gotu Kola Brain Boost",
         image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574",
-        wombMessage: "Your womb prepares for sacred release - honor the ending."
+        wombMessage: "Your womb energy now flows to your mind - infinite wisdom."
       },
       crystal: {
-        name: "Amethyst - Third Eye Womb Wisdom",
-        image: "https://images.unsplash.com/photo-1679395283817-39f56e249ea6",
-        wombMessage: "Your womb and third eye unite - receive prophetic visions."
+        name: "Clear Quartz - Universal Connection",
+        image: "https://images.pexels.com/photos/1573236/pexels-photo-1573236.jpeg",
+        wombMessage: "Your womb connects you to cosmic consciousness - you are complete."
       },
       tarot: {
-        name: "Death (Transformation)",
-        image: "https://images.unsplash.com/photo-1601043346821-7c5ac45b84c6",
-        goldFoil: true, 
-        wombMessage: "Your womb teaches you that all endings birth new beginnings."
+        name: "The World - Completion & Mastery",
+        image: "https://images.unsplash.com/photo-1623230951203-1f8fa5298426",
+        goldFoil: true,
+        wombMessage: "Your womb journey is complete - you are the embodiment of wholeness."
       }
     }
+  }
+];
+
+// Diverse Women Collective - No Personal Data, Just Beautiful Representation
+export const mockDiverseWomen = [
+  {
+    id: 1,
+    image: "https://images.unsplash.com/photo-1503957572538-b54b4d85388b",
+    ethnicity: "Black",
+    quote: "My cycle connects me to my ancestors' wisdom",
+    lifePhase: "reproductive"
   },
   {
-    id: "6",
-    username: "empress_of_light",
-    avatar: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4",
-    cycleDay: 12,
-    phase: "Pre-Ovulatory",
-    dailyGuidance: {
-      tea: {
-        name: "Damiana & Cacao Love Elixir",
-        image: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f",
-        wombMessage: "Your womb opens to pleasure and passion - embrace your desires."
-      },
-      crystal: {
-        name: "Garnet - Blood of Life Stone",
-        image: "https://images.unsplash.com/photo-1607796803041-0011fcacaa4a",
-        wombMessage: "Your womb blood is sacred life force - honor its power."
-      },
-      tarot: {
-        name: "The Lovers",
-        image: "https://images.unsplash.com/photo-1598300042247-d088f8ab3a91",
-        goldFoil: true,
-        wombMessage: "Your womb knows how to love - choose what serves your highest good."
-      }
-    }
+    id: 2,
+    image: "https://images.unsplash.com/photo-1612659513025-fe37f67574d6",
+    ethnicity: "Afro-Caribbean",
+    quote: "Perimenopause is teaching me new depths of power",
+    lifePhase: "perimenopause"
+  },
+  {
+    id: 3,
+    image: "https://images.unsplash.com/photo-1597206380158-1e9410c098e3",
+    ethnicity: "Indigenous",
+    quote: "In menopause, I've found my truest self",
+    lifePhase: "menopause"
+  },
+  {
+    id: 4,
+    image: "https://images.unsplash.com/photo-1588527962980-72746d95973e",
+    ethnicity: "Latina",
+    quote: "Every phase of womanhood is sacred",
+    lifePhase: "postmenopause"
+  },
+  {
+    id: 5,
+    image: "https://images.unsplash.com/photo-1594736797933-d0c6ba2fb4f9",
+    ethnicity: "Mixed Heritage",
+    quote: "My first moon was a celebration of becoming",
+    lifePhase: "menarche"
+  },
+  {
+    id: 6,
+    image: "https://images.unsplash.com/photo-1634052117820-f031394e823d",
+    ethnicity: "South Asian",
+    quote: "The transition years brought unexpected gifts",
+    lifePhase: "perimenopause"
   }
 ];
 
