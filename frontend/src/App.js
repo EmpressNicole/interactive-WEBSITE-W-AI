@@ -162,9 +162,65 @@ const HomePage = () => {
             </TabsTrigger>
           </TabsList>
 
-          {/* Today Tab - Dynamic Homepage with All Life Phases */}
+          {/* Today Tab - Personalized Dashboard */}
           <TabsContent value="today" className="space-y-8">
-            <DynamicHomepage theme={theme} />
+            {/* Hero Section with Diverse Goddess Image */}
+            <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+              <div 
+                className="absolute inset-0 bg-cover bg-center"
+                style={{
+                  backgroundImage: `url('https://images.unsplash.com/photo-1503957572538-b54b4d85388b')`,
+                }}
+              ></div>
+              <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-transparent"></div>
+              <div className="relative text-center space-y-6 py-20 px-8">
+                <h2 className="text-6xl font-bold text-white drop-shadow-lg">
+                  Welcome Back, Sacred Sister
+                </h2>
+                <p className="text-xl text-white/90 max-w-3xl mx-auto leading-relaxed drop-shadow-lg">
+                  Your personalized guidance awaits, aligned with your cycle day {userCycleData.day} and birth chart. 
+                  Based on your DOB and last period date, here's your sacred wisdom for today.
+                </p>
+                <Badge className="bg-gradient-to-r from-gold-500 to-amber-500 text-white px-6 py-2 text-lg">
+                  Cycle Day {userCycleData.day} - {userCycleData.phase} Phase
+                </Badge>
+              </div>
+            </div>
+            
+            <div className="grid lg:grid-cols-3 gap-8">
+              <div className="lg:col-span-2">
+                <PersonalizedGuidance theme={theme} userCycleData={userCycleData} />
+              </div>
+              <div className="space-y-6">
+                <WaterTracker theme={theme} />
+                
+                {/* Add to Community Button */}
+                <Card className={`${theme === 'light' 
+                  ? 'bg-gradient-to-br from-purple-50 to-pink-50 border-purple-200' 
+                  : 'bg-gradient-to-br from-purple-800/60 to-pink-800/60 border-gold-300/20'
+                } shadow-xl`}>
+                  <CardContent className="p-6 text-center">
+                    <div className="space-y-4">
+                      <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto">
+                        <Users className="h-8 w-8 text-white" />
+                      </div>
+                      <h3 className={`text-xl font-bold ${theme === 'light' ? 'text-gray-800' : 'text-gold-200'}`}>
+                        Join Our Sacred Community
+                      </h3>
+                      <p className={`text-sm ${theme === 'light' ? 'text-gray-600' : 'text-pink-200'}`}>
+                        Connect with like-minded sisters on their feminine journey. Share wisdom, support, and sacred experiences.
+                      </p>
+                      <Button 
+                        className="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white"
+                      >
+                        <Plus className="h-4 w-4 mr-2" />
+                        Add to My Community
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
           </TabsContent>
 
           {/* Moon Cycle Tracking Tab (Combined) */}
