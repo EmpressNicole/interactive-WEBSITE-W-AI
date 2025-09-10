@@ -189,8 +189,8 @@ const DynamicHomepage = ({ theme = 'light' }) => {
                 <div className="relative rounded-xl overflow-hidden">
                   <div className="relative">
                     <img 
-                      src={member.dailyGuidance.tarot.image} 
-                      alt={member.dailyGuidance.tarot.name}
+                      src={lifePhase.dailyGuidance.tarot.image} 
+                      alt={lifePhase.dailyGuidance.tarot.name}
                       className="w-full h-80 object-cover rounded-xl"
                     />
                     {/* Gold foil effect overlay */}
