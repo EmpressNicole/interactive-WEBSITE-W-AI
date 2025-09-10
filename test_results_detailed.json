@@ -1,0 +1,111 @@
+[
+  {
+    "test": "Basic Connectivity",
+    "success": true,
+    "message": "API root accessible: Welcome to Lunar Sisters API",
+    "details": null,
+    "timestamp": "2025-09-10T08:40:55.449056"
+  },
+  {
+    "test": "CORS Configuration",
+    "success": false,
+    "message": "No CORS headers found",
+    "details": {
+      "Access-Control-Allow-Origin": null,
+      "Access-Control-Allow-Methods": null,
+      "Access-Control-Allow-Headers": null
+    },
+    "timestamp": "2025-09-10T08:40:55.461642"
+  },
+  {
+    "test": "Database Connectivity",
+    "success": true,
+    "message": "Database operations successful",
+    "details": null,
+    "timestamp": "2025-09-10T08:40:55.567323"
+  },
+  {
+    "test": "User Registration",
+    "success": false,
+    "message": "Registration failed: 500",
+    "details": "Internal Server Error",
+    "timestamp": "2025-09-10T08:40:55.590664"
+  },
+  {
+    "test": "User Login",
+    "success": false,
+    "message": "Login failed: 500",
+    "details": "Internal Server Error",
+    "timestamp": "2025-09-10T08:40:55.611551"
+  },
+  {
+    "test": "User Profile",
+    "success": false,
+    "message": "No auth token available",
+    "details": null,
+    "timestamp": "2025-09-10T08:40:55.611611"
+  },
+  {
+    "test": "Payment Packages",
+    "success": false,
+    "message": "Packages endpoint failed: 404",
+    "details": "{\"detail\":\"Not Found\"}",
+    "timestamp": "2025-09-10T08:40:55.619902"
+  },
+  {
+    "test": "Payment Checkout Session",
+    "success": false,
+    "message": "Checkout failed: 404",
+    "details": "{\"detail\":\"Not Found\"}",
+    "timestamp": "2025-09-10T08:40:55.627494"
+  },
+  {
+    "test": "Payment Transactions",
+    "success": false,
+    "message": "Transactions failed: 404",
+    "details": "{\"detail\":\"Not Found\"}",
+    "timestamp": "2025-09-10T08:40:55.675586"
+  },
+  {
+    "test": "Social Feed",
+    "success": false,
+    "message": "No auth token available",
+    "details": null,
+    "timestamp": "2025-09-10T08:40:55.675648"
+  },
+  {
+    "test": "Create Post",
+    "success": false,
+    "message": "No auth token available",
+    "details": null,
+    "timestamp": "2025-09-10T08:40:55.675655"
+  },
+  {
+    "test": "Community Search",
+    "success": false,
+    "message": "No auth token available",
+    "details": null,
+    "timestamp": "2025-09-10T08:40:55.675660"
+  },
+  {
+    "test": "Community Members",
+    "success": false,
+    "message": "No auth token available",
+    "details": null,
+    "timestamp": "2025-09-10T08:40:55.675666"
+  },
+  {
+    "test": "Status GET",
+    "success": true,
+    "message": "Status checks retrieved: 1 records",
+    "details": null,
+    "timestamp": "2025-09-10T08:40:55.726604"
+  },
+  {
+    "test": "Status POST",
+    "success": true,
+    "message": "Status check created: 86386d04-9b94-4d27-a49d-d276adca3539",
+    "details": null,
+    "timestamp": "2025-09-10T08:40:55.738816"
+  }
+]
