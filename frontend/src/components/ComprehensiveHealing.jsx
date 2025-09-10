@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 import { 
-  Brain, Heart, Leaf, Hands, Zap, Sparkles, 
+  Brain, Heart, Leaf, HandHeart, Zap, Sparkles, 
   Wind, Mountain, Flame, Waves, Plus, ArrowRight,
   Stethoscope, Eye, Flower, Massage, Music, Crown,
   Sun, Moon, Star, Coffee, Gem, Settings
