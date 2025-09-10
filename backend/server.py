@@ -76,14 +76,10 @@ async def get_status_checks(database = Depends(get_database)):
     return [StatusCheck(**status_check) for status_check in status_checks]
 
 # Include all routers
-from routes.auth import router as auth_router
-from routes.user import router as social_router
-from routes.user import router as community_router
-from routes.payments import router as payments_router
-
 api_router.include_router(auth_router)
 api_router.include_router(social_router)
 api_router.include_router(community_router)
+api_router.include_router(payments_router)
 api_router.include_router(payments_router)
 
 # Include the main API router in the app
