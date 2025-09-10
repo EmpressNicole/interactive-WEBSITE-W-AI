@@ -347,13 +347,13 @@ const CommunityMembers = ({ theme = 'light' }) => {
               <div className="text-2xl font-bold text-purple-600">
                 {Object.values(connections).filter(Boolean).length}
               </div>
-              <p className="text-sm text-gray-600">Sisters Connected</p>
+              <p className="text-sm text-gray-600">In My Community</p>
             </div>
             <div>
               <div className="text-2xl font-bold text-pink-600">
                 {Object.values(connectionRequests).filter(status => status === 'pending').length}
               </div>
-              <p className="text-sm text-gray-600">Pending Requests</p>
+              <p className="text-sm text-gray-600">Pending Invites</p>
             </div>
             <div>
               <div className="text-2xl font-bold text-gold-600">
