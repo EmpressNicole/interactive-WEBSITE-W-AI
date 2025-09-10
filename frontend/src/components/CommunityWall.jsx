@@ -7,28 +7,23 @@ import { mockCommunityPosts } from '../mockData';
 import EnhancedTextEditor from './EnhancedTextEditor';
 
 const CommunityWall = ({ theme = 'light' }) => {
-  const [newPost, setNewPost] = useState('');
   const [posts, setPosts] = useState(mockCommunityPosts);
-  const [selectedImage, setSelectedImage] = useState(null);
 
-  const handlePost = () => {
-    if (newPost.trim()) {
-      const post = {
-        id: posts.length + 1,
-        user: {
-          username: "current_user",
-          avatar: "https://images.unsplash.com/photo-1632765854612-9b02b6ec2b15"
-        },
-        content: newPost,
-        images: selectedImage ? [selectedImage] : [],
-        likes: 0,
-        comments: 0,
-        timestamp: "Just now"
-      };
-      setPosts([post, ...posts]);
-      setNewPost('');
-      setSelectedImage(null);
-    }
+  const handlePost = async (postData) => {
+    const post = {
+      id: posts.length + 1,
+      user: {
+        username: "current_user",
+        avatar: "https://images.unsplash.com/photo-1632765854612-9b02b6ec2b15"
+      },
+      content: postData.content,
+      gifs: postData.gifs || [],
+      links: postData.links || [],
+      likes: 0,
+      comments: 0,
+      timestamp: "Just now"
+    };
+    setPosts([post, ...posts]);
   };
 
   const handleLike = (postId) => {
