@@ -141,19 +141,55 @@ export const mockHealingModalities = [
 
 export const mockDailyGuidance = {
   tea: {
-    name: "Red Raspberry Leaf & Rose Hips",
-    benefits: "This powerful feminine blend supports reproductive health, strengthens the uterus, and provides essential nutrients during menstruation. Red raspberry leaf is known as the woman's herb, toning the reproductive system and easing menstrual discomfort. Rose hips add vitamin C and antioxidants while connecting you to the heart-opening energy of the divine feminine. This tea is particularly beneficial during your bleeding time when your body needs extra nourishment and support.",
-    preparation: "Steep 1 tsp of each herb in hot water for 7-10 minutes. Add honey and lemon if desired. Drink throughout the day during menstruation.",
-    image: "https://images.pexels.com/photos/1121123/pexels-photo-1121123.jpeg"
+    name: "Red Raspberry Leaf & Rose Hips Sacred Blend",
+    image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc",
+    benefits: {
+      mental: "Enhances mental clarity during your cycle, reduces brain fog, and supports focused intention-setting. The natural compounds help balance mood swings and promote emotional stability.",
+      spiritual: "Opens your heart chakra to divine feminine wisdom. Rose hips connect you to the sacred rose, symbol of the Divine Mother, while raspberry leaf grounds you in earth's nurturing energy.",
+      emotional: "Soothes emotional intensity during menstruation, promotes self-compassion, and helps you embrace the full spectrum of feminine emotions without judgment.",
+      physical: "Strengthens uterine walls, eases menstrual cramps, provides essential vitamins and minerals, supports reproductive health and hormonal balance.",
+      financial: "As you nurture your womb with this sacred tea, you align with abundance consciousness. A healthy womb chakra is connected to your ability to receive and create prosperity."
+    },
+    wombConnection: "This blend is sacred womb medicine. Red raspberry leaf has been used by women for centuries to tone and strengthen the uterus. It speaks directly to your womb, preparing it for healthy cycles, fertility, and the sacred monthly cleansing. Rose hips add the energy of divine love, helping you send loving energy to your reproductive center and honor it as the creative powerhouse it truly is.",
+    preparation: "Steep 1 tsp of each herb in hot water for 7-10 minutes while setting intentions for your womb healing. Add raw honey to honor the sacred feminine sweetness within you.",
+    cyclePhase: "Especially powerful during menstruation and pre-menstruation"
   },
-  crystal: mockCrystals[0], // Rose Quartz as default
-  tarot: mockTarotCards[0], // The Empress as default
-  fruit: {
-    name: "Pomegranate Seeds of Abundance",
-    benefits: "The sacred fruit of Persephone, pomegranate represents fertility, abundance, and the divine feminine mysteries. Rich in antioxidants and phytoestrogens, pomegranate supports hormonal balance and reproductive health. The ruby-red seeds mirror your life-giving menstrual blood, honoring the sacred cycle of death and rebirth that flows through your body each month. Eating pomegranate during menstruation connects you to ancient goddess wisdom and celebrates your power as a life-bringer.",
-    season: "Fall and winter fruit, perfect for nourishing your body during the darker months when your inner wisdom is most accessible"
+  crystal: {
+    name: "Carnelian - Sacred Womb Stone",
+    image: "https://images.unsplash.com/photo-1518398046578-8cca57782e17",
+    meaning: "The ultimate stone for sacred sexuality and creative life force energy, carnelian ignites the fire within your womb and connects you to your primal feminine power. This vibrant orange stone has been revered since ancient times as the stone of fertility, passion, and creative manifestation. It awakens your sensual goddess energy and helps you reclaim your sexual sovereignty.",
+    benefits: {
+      mental: "Boosts confidence in your creative abilities, enhances focus for manifesting desires, and clears mental blocks around sexuality and self-worth. Stimulates innovative thinking.",
+      spiritual: "Activates your sacral chakra and connects you to the ancient lineage of sacred priestesses. Opens channels for receiving divine creative inspiration and spiritual fertility.",
+      emotional: "Releases shame around sexuality and sensuality, promotes courage to express authentic desires, and heals emotional wounds related to femininity and creative expression.",
+      physical: "Supports reproductive health, enhances fertility, regulates menstrual cycles, and increases physical vitality and sexual energy. Boosts circulation to reproductive organs.",
+      financial: "Carnelian is known as the merchant's stone for creativity-based abundance. It helps you monetize your creative gifts and attracts opportunities for financial growth through artistic expression."
+    },
+    wombConnection: "Place carnelian directly on your lower belly during meditation to send healing energy to your womb. This stone speaks the language of your reproductive center, awakening dormant creative potential and helping you understand your womb as the sacred cauldron of manifestation. It helps heal trauma stored in the womb and reconnects you to your innate creative and sexual power.",
+    placement: "Wear as jewelry over your sacral chakra, place on your womb during moon rituals, or carry during ovulation to enhance fertility energy",
+    chakra: "Sacral Chakra - Center of Creativity and Sexuality",
+    properties: ["Creative Fire", "Sexual Healing", "Fertility", "Abundance", "Courage", "Manifestation"]
   },
-  quote: "You are a divine feminine being, connected to the sacred cycles of nature and the infinite wisdom of the moon. Your menstrual blood is not a curse but a blessing - it is the same blood that would nourish new life. Honor this sacred time of renewal and remember that you carry the mysteries of creation within your very cells."
+  tarot: {
+    name: "The Empress - Gold Foil Sacred Deck",
+    image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96",
+    cardImage: "https://images.unsplash.com/photo-1621504450181-5d356f61d307", // Gold foil tarot card
+    meaning: "The ultimate embodiment of divine feminine creative power and maternal wisdom, The Empress represents your connection to Mother Earth, fertility, abundance, and the nurturing aspects of the sacred feminine. She is the pregnant goddess, the fertile earth, the creative womb of the universe. This golden card calls you to step fully into your role as creator and nurturer.",
+    benefits: {
+      mental: "Encourages abundance thinking, promotes patience with natural timing, and enhances your ability to nurture ideas from conception to manifestation. Develops maternal wisdom and strategic planning abilities.",
+      spiritual: "Connects you to the Divine Mother archetype, awakens your inner goddess, and helps you channel earth-based spiritual wisdom. Opens you to receiving guidance from nature spirits and ancestral mothers.",
+      emotional: "Heals mother wounds, promotes self-nurturing, and helps you embrace both giving and receiving love. Encourages emotional abundance and teaches healthy emotional boundaries.",
+      physical: "Supports fertility, healthy pregnancy, hormonal balance, and overall physical abundance. Encourages you to treat your body as a sacred temple worthy of the finest care and nourishment.",
+      financial: "The Empress brings material abundance through creative ventures. She teaches sustainable wealth-building through nurturing your gifts and investing in long-term growth rather than quick gains."
+    },
+    wombConnection: "The Empress IS the womb - she represents the cosmic womb from which all life emerges. Working with this card helps you understand your womb as a portal to the creative forces of the universe. She teaches you to honor your menstrual cycle as a monthly opportunity to birth new realities into existence. The Empress helps you see your womb not just as a reproductive organ, but as the sacred space where dreams become reality.",
+    guidance: "Today, channel The Empress by nurturing something you want to grow - whether it's a creative project, a relationship, or your own self-care practice. Trust in the natural timing of your desires and remember that you have the power to create abundance in all areas of your life.",
+    deckType: "Sacred Sisterhood Gold Foil Deck - Each card shimmers with real gold foil accents",
+    reversed: false,
+    element: "Earth - Grounded Manifestation",
+    keywords: ["Divine Feminine", "Fertility", "Abundance", "Nurturing", "Creative Power", "Mother Earth", "Sacred Womb"]
+  },
+  quote: "Your womb is not just an organ - it's a sacred portal, a creative cauldron, and a direct connection to the cosmic forces of creation. Honor it, listen to it, and let it guide you to your highest manifestation."
 };
 
 export const mockUserProfile = {
