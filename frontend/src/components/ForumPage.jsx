@@ -11,8 +11,6 @@ const ForumPage = ({ theme = 'light' }) => {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [showNewTopic, setShowNewTopic] = useState(false);
-  const [newTopicTitle, setNewTopicTitle] = useState('');
-  const [newTopicContent, setNewTopicContent] = useState('');
   const [topics, setTopics] = useState(mockForumTopics);
 
   const founderTopics = topics.filter(topic => topic.author === 'EmpressNicole');
