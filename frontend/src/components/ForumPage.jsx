@@ -31,22 +31,21 @@ const ForumPage = ({ theme = 'light' }) => {
      topic.author.toLowerCase().includes(searchQuery.toLowerCase()))
   );
 
-  const handleCreateTopic = () => {
-    if (newTopicTitle.trim() && newTopicContent.trim()) {
-      const newTopic = {
-        id: topics.length + 1,
-        title: newTopicTitle,
-        category: selectedCategory === 'All' ? 'General' : selectedCategory,
-        author: 'current_user',
-        replies: 0,
-        lastActivity: 'Just now',
-        isPinned: false
-      };
-      setTopics([newTopic, ...topics]);
-      setNewTopicTitle('');
-      setNewTopicContent('');
-      setShowNewTopic(false);
-    }
+  const handleCreateTopic = async (postData) => {
+    const newTopic = {
+      id: topics.length + 1,
+      title: postData.content.split('\n')[0] || 'New Topic', // Use first line as title
+      content: postData.content,
+      gifs: postData.gifs || [],
+      links: postData.links || [],
+      category: selectedCategory === 'All' ? 'General' : selectedCategory,
+      author: 'current_user',
+      replies: 0,
+      lastActivity: 'Just now',
+      isPinned: false
+    };
+    setTopics([newTopic, ...topics]);
+    setShowNewTopic(false);
   };
 
   return (
