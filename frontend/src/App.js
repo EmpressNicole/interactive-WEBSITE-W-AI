@@ -181,9 +181,9 @@ const HomePage = () => {
             <BlogSystem theme={theme} isAdmin={mockUserProfile.isAdmin} />
           </TabsContent>
 
-          {/* Elemental Healing Forums Tab */}
+          {/* Healing Tab - Comprehensive Healing Arts */}
           <TabsContent value="elemental">
-            <ElementalHealing theme={theme} />
+            <ComprehensiveHealing theme={theme} />
           </TabsContent>
 
           {/* Community Tab */}
