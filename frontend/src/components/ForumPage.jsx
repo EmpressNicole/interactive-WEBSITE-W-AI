@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
-import { Textarea } from './ui/textarea';
 import { Badge } from './ui/badge';
-import { MessageCircle, Users, Pin, Search, Plus, Flame, Heart, Crown, Send, Eye } from 'lucide-react';
+import { MessageCircle, Users, Pin, Search, Plus, Flame, Heart, Crown, Eye } from 'lucide-react';
 import { mockForumTopics } from '../mockData';
+import EnhancedTextEditor from './EnhancedTextEditor';
 
 const ForumPage = ({ theme = 'light' }) => {
   const [selectedCategory, setSelectedCategory] = useState('All');
