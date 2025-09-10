@@ -12,7 +12,7 @@ from datetime import datetime
 from typing import Dict, Any, Optional
 
 # Configuration
-BACKEND_URL = "https://lunar-community.preview.emergentagent.com/api"
+BACKEND_URL = "https://cycleinsights.preview.emergentagent.com/api"
 TEST_USER_EMAIL = "luna.goddess@example.com"
 TEST_USER_PASSWORD = "SecureLunarPass123!"
 TEST_USERNAME = "luna_goddess_test"
@@ -170,7 +170,7 @@ class LunarSistersAPITester:
         try:
             checkout_data = {
                 "package_id": "monthly",
-                "origin_url": "https://lunar-community.preview.emergentagent.com",
+                "origin_url": "https://cycleinsights.preview.emergentagent.com",
                 "user_email": TEST_USER_EMAIL
             }
             
