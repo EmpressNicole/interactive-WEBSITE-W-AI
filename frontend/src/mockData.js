@@ -300,6 +300,161 @@ export const getTodaysTarot = (userId = null) => {
 
 export const getWaterIntakeGoal = () => 2500;
 
+// Community Members with their personalized daily guidance
+export const mockCommunityMembers = [
+  {
+    id: "1",
+    username: "EmpressNicole",
+    avatar: "https://images.unsplash.com/photo-1503957572538-b54b4d85388b",
+    cycleDay: 5,
+    phase: "Menstrual",
+    isFounder: true,
+    dailyGuidance: {
+      tea: {
+        name: "Red Raspberry Leaf & Rose Hips Sacred Blend",
+        image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc",
+        wombMessage: "Today your womb calls for deep nourishment and grounding."
+      },
+      crystal: {
+        name: "Carnelian - Sacred Womb Stone", 
+        image: "https://images.unsplash.com/photo-1518398046578-8cca57782e17",
+        wombMessage: "Ignite your creative fire and honor your sacred sexuality."
+      },
+      tarot: {
+        name: "The Empress",
+        image: "https://images.unsplash.com/photo-1621504450181-5d356f61d307",
+        goldFoil: true,
+        wombMessage: "You are the cosmic womb - birth your dreams into reality."
+      }
+    }
+  },
+  {
+    id: "2", 
+    username: "moon_goddess",
+    avatar: "https://images.unsplash.com/photo-1612659513025-fe37f67574d6",
+    cycleDay: 14,
+    phase: "Ovulatory",
+    dailyGuidance: {
+      tea: {
+        name: "Rose Petal & Hibiscus Passion Blend",
+        image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b",
+        wombMessage: "Your womb radiates magnetic energy - you are irresistible."
+      },
+      crystal: {
+        name: "Rose Quartz - Heart Womb Connection",
+        image: "https://images.unsplash.com/photo-1585383234137-2367d3c5302d", 
+        wombMessage: "Open your heart and womb to receive infinite love."
+      },
+      tarot: {
+        name: "Queen of Cups",
+        image: "https://images.unsplash.com/photo-1623230951203-1f8fa5298426",
+        goldFoil: true,
+        wombMessage: "Your emotional wisdom flows from your sacred center."
+      }
+    }
+  },
+  {
+    id: "3",
+    username: "crystal_queen", 
+    avatar: "https://images.unsplash.com/photo-1597206380158-1e9410c098e3",
+    cycleDay: 21,
+    phase: "Luteal",
+    dailyGuidance: {
+      tea: {
+        name: "Chamomile & Lavender Wisdom Tea",
+        image: "https://images.unsplash.com/photo-1587080135078-a64fb6d37e5c",
+        wombMessage: "Your womb whispers ancient wisdom - listen deeply."
+      },
+      crystal: {
+        name: "Moonstone - Lunar Womb Medicine",
+        image: "https://images.unsplash.com/photo-1635496936906-b0d28b5c5b9a",
+        wombMessage: "Sync your womb with lunar rhythms for deep healing."
+      },
+      tarot: {
+        name: "The High Priestess", 
+        image: "https://images.unsplash.com/photo-1600429991827-5224817554f8",
+        goldFoil: true,
+        wombMessage: "Your womb holds the mysteries - trust your inner knowing."
+      }
+    }
+  },
+  {
+    id: "4",
+    username: "sacred_waters",
+    avatar: "https://images.unsplash.com/photo-1588527962980-72746d95973e",
+    cycleDay: 7,
+    phase: "Follicular", 
+    dailyGuidance: {
+      tea: {
+        name: "Nettle & Red Clover Vitality Brew",
+        image: "https://images.unsplash.com/photo-1563822249366-d7b5ed632d90",
+        wombMessage: "Your womb awakens with spring energy - plant new seeds."
+      },
+      crystal: {
+        name: "Citrine - Solar Womb Power",
+        image: "https://images.pexels.com/photos/4040567/pexels-photo-4040567.jpeg",
+        wombMessage: "Your womb radiates golden light - manifest abundance."
+      },
+      tarot: {
+        name: "The Star",
+        image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96", 
+        goldFoil: true,
+        wombMessage: "Your womb is connected to cosmic guidance - wish upon your star."
+      }
+    }
+  },
+  {
+    id: "5",
+    username: "divine_frequency",
+    avatar: "https://images.unsplash.com/photo-1634052117820-f031394e823d",
+    cycleDay: 28,
+    phase: "Late Luteal",
+    dailyGuidance: {
+      tea: {
+        name: "Mugwort & Sage Dreaming Tea", 
+        image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574",
+        wombMessage: "Your womb prepares for sacred release - honor the ending."
+      },
+      crystal: {
+        name: "Amethyst - Third Eye Womb Wisdom",
+        image: "https://images.unsplash.com/photo-1679395283817-39f56e249ea6",
+        wombMessage: "Your womb and third eye unite - receive prophetic visions."
+      },
+      tarot: {
+        name: "Death (Transformation)",
+        image: "https://images.unsplash.com/photo-1601043346821-7c5ac45b84c6",
+        goldFoil: true, 
+        wombMessage: "Your womb teaches you that all endings birth new beginnings."
+      }
+    }
+  },
+  {
+    id: "6",
+    username: "empress_of_light",
+    avatar: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4",
+    cycleDay: 12,
+    phase: "Pre-Ovulatory",
+    dailyGuidance: {
+      tea: {
+        name: "Damiana & Cacao Love Elixir",
+        image: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f",
+        wombMessage: "Your womb opens to pleasure and passion - embrace your desires."
+      },
+      crystal: {
+        name: "Garnet - Blood of Life Stone",
+        image: "https://images.unsplash.com/photo-1607796803041-0011fcacaa4a",
+        wombMessage: "Your womb blood is sacred life force - honor its power."
+      },
+      tarot: {
+        name: "The Lovers",
+        image: "https://images.unsplash.com/photo-1598300042247-d088f8ab3a91",
+        goldFoil: true,
+        wombMessage: "Your womb knows how to love - choose what serves your highest good."
+      }
+    }
+  }
+];
+
 // Community Posts Data
 export const mockCommunityPosts = [
   {
