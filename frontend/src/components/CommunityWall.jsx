@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader } from './ui/card';
 import { Button } from './ui/button';
-import { Textarea } from './ui/textarea';
 import { Badge } from './ui/badge';
-import { Heart, MessageCircle, Share2, Image as ImageIcon, Send, UserPlus, Users, Camera } from 'lucide-react';
+import { Heart, MessageCircle, Share2, UserPlus, Users } from 'lucide-react';
 import { mockCommunityPosts } from '../mockData';
+import EnhancedTextEditor from './EnhancedTextEditor';
 
 const CommunityWall = ({ theme = 'light' }) => {
   const [newPost, setNewPost] = useState('');
