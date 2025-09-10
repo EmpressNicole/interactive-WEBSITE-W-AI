@@ -43,18 +43,15 @@ const DynamicHomepage = ({ theme = 'light' }) => {
           <CardHeader className="text-center pb-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <img 
-                  src={member.avatar} 
-                  alt={member.username}
-                  className="w-12 h-12 rounded-full border-2 border-gold-400"
-                />
+                <div className={`bg-gradient-to-r ${lifePhase.color} p-3 rounded-full text-white`}>
+                  {getPhaseIcon(lifePhase.phase)}
+                </div>
                 <div>
                   <h3 className={`text-xl font-bold ${theme === 'light' ? 'text-gray-800' : 'text-gold-200'}`}>
-                    {member.username}
-                    {member.isFounder && <Crown className="inline h-5 w-5 ml-2 text-gold-500" />}
+                    {lifePhase.name}
                   </h3>
-                  <Badge className={`bg-gradient-to-r ${getPhaseColor(member.phase)} text-white`}>
-                    Day {member.cycleDay} - {member.phase}
+                  <Badge className={`bg-gradient-to-r ${lifePhase.color} text-white`}>
+                    {lifePhase.ageRange}
                   </Badge>
                 </div>
               </div>
@@ -62,6 +59,9 @@ const DynamicHomepage = ({ theme = 'light' }) => {
                 ✕
               </Button>
             </div>
+            <p className={`mt-4 text-center ${theme === 'light' ? 'text-gray-600' : 'text-pink-200'}`}>
+              {lifePhase.description}
+            </p>
           </CardHeader>
 
           <CardContent className="space-y-8">
