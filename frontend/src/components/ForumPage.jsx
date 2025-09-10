@@ -208,33 +208,17 @@ const ForumPage = ({ theme = 'light' }) => {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4 relative">
-                <Input
-                  placeholder="What would you like to discuss?"
-                  value={newTopicTitle}
-                  onChange={(e) => setNewTopicTitle(e.target.value)}
-                  className={theme === 'light' 
-                    ? 'border-green-200 focus:border-green-400' 
-                    : 'border-gold-300/30 bg-green-900/50 text-white placeholder-teal-300'
-                  }
-                />
-                <Textarea
-                  placeholder="Share your thoughts, questions, or experiences..."
-                  value={newTopicContent}
-                  onChange={(e) => setNewTopicContent(e.target.value)}
-                  rows={4}
-                  className={theme === 'light' 
-                    ? 'border-green-200 focus:border-green-400' 
-                    : 'border-gold-300/30 bg-green-900/50 text-white placeholder-teal-300'
-                  }
+                <EnhancedTextEditor
+                  onSubmit={handleCreateTopic}
+                  placeholder="Share your topic title on the first line, then describe what you'd like to discuss..."
+                  context="forum"
+                  theme={theme === 'light' ? 'light' : 'dark'}
+                  allowGifs={true}
+                  allowEmojis={true}
+                  allowLinks={true}
+                  maxLength={5000}
                 />
                 <div className="flex gap-2">
-                  <Button 
-                    onClick={handleCreateTopic}
-                    className="bg-gradient-to-r from-green-500 to-teal-500 hover:from-green-600 hover:to-teal-600 text-white"
-                  >
-                    <Send className="h-4 w-4 mr-2" />
-                    Post Topic
-                  </Button>
                   <Button 
                     onClick={() => setShowNewTopic(false)}
                     variant="outline"
