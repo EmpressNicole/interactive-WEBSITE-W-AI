@@ -7,7 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/ui/tabs";
 import { Badge } from "./components/ui/badge";
 import { 
   Moon, Droplets, BookOpen, Sparkles, Heart, Leaf, Crown, Flame, Sun, 
-  User, MessageCircle, Users, Calendar, Zap, Menu
+  User, MessageCircle, Users, Calendar, Zap, Menu, Plus
 } from "lucide-react";
 import MoonCycleTracker from "./components/MoonCycleTracker";
 import PersonalizedGuidance from "./components/PersonalizedGuidance";
@@ -19,10 +19,6 @@ import CommunityWall from "./components/CommunityWall";
 import BlogSystem from "./components/BlogSystem";
 import SubscriptionPage from "./components/SubscriptionPage";
 import ComprehensiveHealing from "./components/ComprehensiveHealing";
-import PersonalizedGuidance from "./components/PersonalizedGuidance";
-import WaterTracker from "./components/WaterTracker";
-import MoonCycleTracker from "./components/MoonCycleTracker";
-import CommunityWall from "./components/CommunityWall";
 import ForumPage from "./components/ForumPage";
 import ProfilePage from "./components/ProfilePage";
 import { mockVeganRecipes, getCurrentMoonPhase, mockUserProfile } from "./mockData";
