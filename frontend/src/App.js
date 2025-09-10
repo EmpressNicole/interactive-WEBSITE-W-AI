@@ -193,7 +193,7 @@ const HomePage = () => {
               <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/80"></div>
               <div className="relative text-center space-y-6 py-20 px-8">
                 <h2 className="text-6xl font-bold text-white drop-shadow-lg">
-                  Sacred Collective Hub
+                  Sacred Circle Collective Hub
                 </h2>
                 <p className="text-xl text-white/90 max-w-4xl mx-auto leading-relaxed drop-shadow-lg">
                   Every phase of our feminine journey is sacred. From first moon to wise woman, 
