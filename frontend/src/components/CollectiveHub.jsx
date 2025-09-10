@@ -178,7 +178,7 @@ const DynamicHomepage = ({ theme = 'light' }) => {
               <div className="flex items-center gap-2">
                 <Star className="h-6 w-6 text-gold-600" />
                 <h4 className={`text-2xl font-bold ${theme === 'light' ? 'text-gray-800' : 'text-gold-200'}`}>
-                  Sacred Tarot of the Day
+                  Sacred Tarot for This Life Phase
                 </h4>
                 <Badge className="bg-gradient-to-r from-gold-500 to-amber-500 text-white">
                   ✨ Gold Foil Deck ✨
