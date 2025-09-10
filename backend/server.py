@@ -80,7 +80,6 @@ api_router.include_router(auth_router)
 api_router.include_router(social_router)
 api_router.include_router(community_router)
 api_router.include_router(payments_router)
-api_router.include_router(payments_router)
 
 # Include the main API router in the app
 app.include_router(api_router)
