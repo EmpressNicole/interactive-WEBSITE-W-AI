@@ -19,7 +19,7 @@ import CommunityWall from "./components/CommunityWall";
 import BlogSystem from "./components/BlogSystem";
 import SubscriptionPage from "./components/SubscriptionPage";
 import DynamicHomepage from "./components/CollectiveHub";
-import ElementalHealing from "./components/ElementalHealingForums";
+import ComprehensiveHealing from "./components/ComprehensiveHealing";
 import { mockVeganRecipes, getCurrentMoonPhase, mockUserProfile } from "./mockData";
 
 const HomePage = () => {
