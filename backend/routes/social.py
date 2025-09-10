@@ -59,6 +59,11 @@ async def create_post(
     db: AsyncIOMotorDatabase = Depends(get_db)
 ):
     """Create a new post."""
+    # Handle None database dependency
+    if db is None:
+        from server import db as fallback_db
+        db = fallback_db
+        
     current_user = await get_current_user(credentials, db)
     
     post = Post(
