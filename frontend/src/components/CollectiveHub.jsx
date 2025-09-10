@@ -245,25 +245,30 @@ const DynamicHomepage = ({ theme = 'light' }) => {
 
   return (
     <div className="space-y-8">
-      {/* Hero Section */}
+      {/* Hero Section - Diverse Women Collective */}
       <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-        <div 
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1503957572538-b54b4d85388b')`,
-          }}
-        ></div>
-        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-transparent"></div>
+        <div className="absolute inset-0 grid grid-cols-3 gap-1 opacity-60">
+          {mockDiverseWomen.slice(0, 6).map((woman) => (
+            <div key={woman.id} className="relative">
+              <img 
+                src={woman.image} 
+                alt="Divine Feminine"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          ))}
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/80"></div>
         <div className="relative text-center space-y-6 py-20 px-8">
           <h2 className="text-6xl font-bold text-white drop-shadow-lg">
-            Sacred Collective Hub
+            Every Phase is Sacred
           </h2>
-          <p className="text-xl text-white/90 max-w-3xl mx-auto leading-relaxed drop-shadow-lg">
-            Witness the divine feminine in all her phases. Each sister's personalized tea, crystal, and tarot card 
-            reflects her unique journey through the sacred cycle. We are all connected by the same moon.
+          <p className="text-xl text-white/90 max-w-4xl mx-auto leading-relaxed drop-shadow-lg">
+            From first moon to wise woman, every phase of our feminine journey deserves honor. 
+            Explore personalized tea, crystal, and tarot guidance for each sacred stage of womanhood.
           </p>
           <Badge className="bg-gradient-to-r from-gold-500 to-amber-500 text-white text-lg px-6 py-2">
-            🌙 Sacred Sisterhood Collective 🌙
+            🌙 Complete Feminine Journey 🌙
           </Badge>
         </div>
       </div>
