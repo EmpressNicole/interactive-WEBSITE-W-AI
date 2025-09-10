@@ -224,6 +224,11 @@ const HomePage = () => {
           <TabsContent value="profile">
             <ProfilePage theme={theme} />
           </TabsContent>
+
+          {/* Subscription Tab */}
+          <TabsContent value="subscription">
+            <SubscriptionPage theme={theme} />
+          </TabsContent>
         </Tabs>
       </main>
 
