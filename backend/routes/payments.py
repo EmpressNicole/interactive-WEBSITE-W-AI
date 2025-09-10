@@ -6,7 +6,7 @@ from datetime import datetime
 from motor.motor_asyncio import AsyncIOMotorDatabase
 
 from emergentintegrations.payments.stripe.checkout import StripeCheckout, CheckoutSessionResponse, CheckoutStatusResponse, CheckoutSessionRequest
-from ..models import PaymentTransaction, PaymentTransactionCreate, PaymentStatus
+from models import PaymentTransaction, PaymentTransactionCreate, PaymentStatus
 
 router = APIRouter(prefix="/api/payments", tags=["payments"])
 
