@@ -224,7 +224,7 @@ const HomePage = () => {
                       Cycle Day {userCycleData.day} - {userCycleData.phase} Phase
                     </Badge>
                     <p className={`text-sm mt-2 ${theme === 'light' ? 'text-gray-600' : 'text-pink-200'}`}>
-                      Aligned with your DOB (5.3.83) and last period date
+                      Personalized guidance aligned with your sacred cycle
                     </p>
                   </CardHeader>
                   <CardContent>
